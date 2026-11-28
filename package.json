@@ -11,7 +11,9 @@
     "test:php": "node tests/php-public-pages.mjs",
     "test:logiciels": "node tests/store-logiciels.cjs",
     "test:responsive": "node tests/responsive.mjs",
-    "test:confidentialite": "node tests/confidentialite-recrutement.cjs"
+    "test:confidentialite": "node tests/confidentialite-recrutement.cjs",
+    "test:candidatures": "node tests/cv.cjs && node tests/candidatures-php.mjs",
+    "test:candidatures:next": "node tests/candidatures-next.mjs"
   },
   "engines": {
     "node": ">=18"

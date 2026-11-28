@@ -149,6 +149,7 @@ $reglages = lk_store()->reglages();
         <button data-vue="logiciels">💻 Nos logiciels</button>
         <button data-vue="services">🧰 Services</button>
         <button data-vue="approche">🧭 Approche</button>
+        <button data-vue="candidatures">📄 Candidatures</button>
         <button data-vue="messages">✉️ Messages <span id="puce-messages" class="puce puce--inactif" hidden>0</span></button>
         <button data-vue="reglages">⚙️ Réglages</button>
         <button data-vue="securite">🔒 Sécurité</button>
@@ -441,6 +442,16 @@ $reglages = lk_store()->reglages();
         </section>
 
         <!-- ------------------------------ MESSAGES ----------------------------- -->
+        <section class="vue" id="vue-candidatures">
+          <h2 class="admin-titre">Candidatures — Travailler avec nous</h2>
+          <p>Les dossiers sont conservés ici, indépendamment des notifications par e-mail.</p>
+          <p id="candidatures-email-info" class="note"></p>
+          <div class="barre-actions"><button class="btn" id="actualiser-candidatures" type="button">Actualiser les candidatures</button></div>
+          <p id="candidatures-retour" role="status"></p>
+          <div class="champ"><label for="recherche-candidatures">Rechercher par nom, e-mail ou domaine</label><input id="recherche-candidatures" type="search"></div>
+          <div id="liste-candidatures"></div>
+        </section>
+
         <section class="vue" id="vue-messages">
           <h2 class="admin-titre">Messages reçus</h2>
           <p class="admin-sous-titre">Les demandes envoyées depuis le formulaire de contact.</p>
@@ -509,6 +520,6 @@ $reglages = lk_store()->reglages();
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>window.LK_BASE = "<?= $base ?>";</script>
   <script>window.LK_LOGICIELS_EXEMPLES = <?= json_encode(json_decode((string) file_get_contents(__DIR__ . '/../lib/logiciels-exemples.json'), true), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;</script>
-  <script src="<?= $base ?>/assets/js/admin.js?v=20261126-responsive"></script>
+  <script src="<?= $base ?>/assets/js/admin.js?v=20261126-candidatures"></script>
 </body>
 </html>

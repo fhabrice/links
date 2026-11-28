@@ -167,6 +167,8 @@
     fd.forEach(function (v, k) { payload[k] = typeof v === 'string' ? v.trim() : v; });
     const checkConsent = form.querySelector('[name="consentement"]');
     payload.consentement = Boolean(checkConsent && checkConsent.checked);
+    const cvFichier = fd.get('cvFichier');
+    delete payload.cvFichier;
 
     if (!payload.domaine) {
       showErreur('Merci de choisir le domaine / pôle souhaité.');
@@ -198,6 +200,16 @@
     }
 
     try {
+      if (cvFichier && cvFichier.size > 0) {
+        if (!/\.pdf$/i.test(cvFichier.name) || cvFichier.size > 2 * 1024 * 1024) throw new Error('Choisissez un CV PDF de 2 Mo maximum.');
+        const base64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(',')[1]);
+          reader.onerror = () => reject(new Error('Impossible de lire le CV. Sélectionnez de nouveau le fichier.'));
+          reader.readAsDataURL(cvFichier);
+        });
+        payload.cv = { nom: cvFichier.name, base64 };
+      }
       const res = await fetch(BASE + '/api/candidature', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -205,7 +217,7 @@
       });
       const data = await res.json().catch(function () { return {}; });
       if (!res.ok) throw new Error(data.erreur || data.message || 'Erreur lors de l’envoi de la candidature.');
-      let msg = data.message || 'Merci ! Votre candidature a bien été enregistrée. Notre équipe vous recontacte sous 48 h.';
+      let msg = data.message || 'Merci ! Votre candidature a bien été enregistrée. Notre équipe examinera votre dossier.';
       if (data.googleForm && data.googleForm.ok) {
         msg += ' (Synchronisée avec Google Form)';
       }

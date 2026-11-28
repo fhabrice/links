@@ -3,12 +3,14 @@
 import { useEffect, useState, useCallback } from 'react';
 import { api } from './api-client';
 import OngletMessages from './OngletMessages';
+import OngletCandidatures from './OngletCandidatures';
 import OngletProduits from './OngletProduits';
 import OngletContenu from './OngletContenu';
 import OngletLogiciels from './OngletLogiciels';
 import OngletReglages from './OngletReglages';
 
 const ONGLETS = [
+  ['candidatures', '📄 Candidatures'],
   ['messages', '📨 Messages'],
   ['produits', '🛒 Produits'],
   ['logiciels', '🧩 Logiciels'],
@@ -20,7 +22,7 @@ export default function Admin() {
   const [session, setSession] = useState('chargement');
   const [etat, setEtat] = useState(null);
   const [erreur, setErreur] = useState('');
-  const [onglet, setOnglet] = useState('contenu');
+  const [onglet, setOnglet] = useState('candidatures');
 
   const chargerEtat = useCallback(async () => {
     const { ok, donnees } = await api('/api/admin/state');
@@ -53,7 +55,7 @@ export default function Admin() {
       return;
     }
     setSession('connecte');
-    setOnglet('contenu');
+    setOnglet('candidatures');
     await chargerEtat();
   }
 
@@ -165,6 +167,7 @@ export default function Admin() {
             ))}
           </div>
 
+          {onglet === 'candidatures' && <OngletCandidatures />}
           {onglet === 'messages' && <OngletMessages />}
           {onglet === 'produits' && <OngletProduits rafraichir={chargerEtat} />}
           {onglet === 'logiciels' && (

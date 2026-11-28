@@ -560,6 +560,6 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <script>window.LK_SECOURS = "<?= $base ?>/assets/data/site.json";</script>
   <script src="<?= $base ?>/assets/i18n/traductions.js?v=20261126"></script>
   <script src="<?= $base ?>/assets/js/site.js?v=20261126"></script>
-  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126"></script>
+  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126-cv"></script>
 </body>
 </html>

@@ -469,6 +469,12 @@ $polesRecrutement = [
               </div>
 
               <div class="champ">
+                <label for="cand-cvfichier">Joindre votre CV depuis cet appareil (facultatif)</label>
+                <input id="cand-cvfichier" name="cvFichier" type="file" accept=".pdf,application/pdf" aria-describedby="cand-cv-aide">
+                <small id="cand-cv-aide">PDF uniquement, 2 Mo maximum. Le fichier joint remplace le lien ci-dessous et reste réservé à notre équipe.</small>
+              </div>
+
+              <div class="champ">
                 <label for="cand-liencv">Lien CV / Portfolio (Google Drive, LinkedIn, GitHub…)</label>
                 <input id="cand-liencv" name="lienCv" type="url" placeholder="https://drive.google.com/… ou https://linkedin.com/in/…">
               </div>
@@ -521,6 +527,6 @@ $polesRecrutement = [
   <script>window.LK_BASE = "<?= $base ?>"; window.LK_SECOURS = "<?= $base ?>/assets/data/site.json";</script>
   <script src="<?= $base ?>/assets/i18n/traductions.js?v=20261126"></script>
   <script src="<?= $base ?>/assets/js/site.js?v=20261126"></script>
-  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126"></script>
+  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126-cv"></script>
 </body>
 </html>
