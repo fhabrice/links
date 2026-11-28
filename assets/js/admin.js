@@ -24,6 +24,7 @@
       body: options.body ? JSON.stringify(options.body) : undefined
     });
     const resultat = await reponse.json().catch(() => ({}));
+    if (reponse.status === 401) window.location.replace(BASE + '/admin/connexion.php');
     if (!reponse.ok) throw new Error(resultat.erreur || `Erreur ${reponse.status}`);
     return resultat;
   }
@@ -65,25 +66,14 @@
 
   /* ------------------------------ session -------------------------------- */
 
-  async function verifierSession() {
-    try {
-      const { connecte } = await api('/api/admin/session');
-      if (connecte) await afficherAdmin();
-      else afficherConnexion();
-    } catch {
-      afficherConnexion();
+  async function initialiserAdmin() {
+    const erreur = $('#admin-chargement-erreur');
+    erreur.hidden = true;
+    try { await chargerEtat(); }
+    catch (e) {
+      $('#admin-chargement-message').textContent = 'Impossible de charger l’administration. ' + e.message;
+      erreur.hidden = false;
     }
-  }
-
-  function afficherConnexion() {
-    $('#vue-connexion').hidden = false;
-    $('#vue-admin').hidden = true;
-  }
-
-  async function afficherAdmin() {
-    $('#vue-connexion').hidden = true;
-    $('#vue-admin').hidden = false;
-    await chargerEtat();
   }
 
   async function chargerEtat() {
@@ -830,34 +820,14 @@
   /* ------------------------------ évènements ----------------------------- */
 
   function brancherEvenements() {
-    // Connexion / déconnexion
-    $('#formulaire-connexion').addEventListener('submit', async (evenement) => {
-      evenement.preventDefault();
-      const erreur = $('#connexion-erreur');
-      const bouton = $('#bouton-connexion');
-      erreur.classList.remove('visible');
-      bouton.disabled = true;
-      bouton.textContent = 'Connexion…';
-      try {
-        await api('/api/admin/login', {
-          method: 'POST',
-          body: { identifiant: $('#identifiant').value.trim(), motDePasse: $('#motDePasse').value }
-        });
-        $('#motDePasse').value = '';
-        await afficherAdmin();
-      } catch (e) {
-        erreur.textContent = e.message;
-        erreur.classList.add('visible');
-      } finally {
-        bouton.disabled = false;
-        bouton.textContent = 'Se connecter';
-      }
-    });
-
+    // La connexion est une page distincte : aucun formulaire sous le tableau de bord.
     $('#bouton-deconnexion').addEventListener('click', async () => {
-      await api('/api/admin/logout', { method: 'POST' });
-      afficherConnexion();
+      try {
+        await api('/api/admin/logout', { method: 'POST' });
+        window.location.replace(BASE + '/admin/connexion.php');
+      } catch (e) { toast(e.message); }
     });
+    $('#admin-reessayer').addEventListener('click', initialiserAdmin);
 
     // Navigation
     $$('#menu-admin button').forEach((bouton) => {
@@ -997,5 +967,8 @@
   /* --------------------------------- init --------------------------------- */
 
   brancherEvenements();
-  verifierSession();
+  initialiserAdmin();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) window.location.reload();
+  });
 })();

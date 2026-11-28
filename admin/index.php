@@ -11,6 +11,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/../app/bootstrap.php';
 
 $base = base_url();
+header('Cache-Control: private, no-store');
+if (lk_auth()->utilisateur() === null) {
+    header('Location: ' . $base . '/admin/connexion.php', true, 302);
+    exit;
+}
 $contenu = lk_store()->contenu();
 $identite = $contenu['identite'] ?? [];
 $reglages = lk_store()->reglages();
@@ -24,111 +29,18 @@ $reglages = lk_store()->reglages();
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="<?= $base ?>/assets/img/favicon.svg">
   <link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css">
-  <style>
-    /* ------------------------ Styles de l'administration ------------------------ */
-    body { background: #f1f5f9; }
-    .admin-entete { background: var(--ardoise-900); color: #fff; position: sticky; top: 0; z-index: 40; }
-    .admin-entete__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1.25rem; }
-    .admin-marque { display: flex; align-items: center; gap: .7rem; font-weight: 800; letter-spacing: -.02em; }
-    .admin-marque img { width: 38px; height: 38px; border-radius: 10px; background: #fff; }
-    .admin-corps { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 60px); }
-    @media (max-width: 900px) { .admin-corps { grid-template-columns: 1fr; } }
-
-    .admin-menu { background: #fff; border-right: 1px solid var(--ardoise-200); padding: 1rem .75rem; display: flex; flex-direction: column; gap: .25rem; }
-    @media (max-width: 900px) { .admin-menu { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--ardoise-200); } }
-    .admin-menu button {
-      display: flex; align-items: center; gap: .6rem; width: 100%; text-align: left;
-      background: none; border: 0; border-radius: 10px; padding: .7rem .85rem;
-      font-size: .9rem; font-weight: 600; color: var(--ardoise-700); cursor: pointer; white-space: nowrap;
-    }
-    .admin-menu button:hover { background: var(--ardoise-100); }
-    .admin-menu button.actif { background: var(--primaire); color: #fff; }
-
-    .admin-zone { padding: 1.75rem 1.5rem 4rem; max-width: 1080px; }
-    .admin-titre { font-size: 1.5rem; font-weight: 800; margin-bottom: .35rem; }
-    .admin-sous-titre { color: var(--ardoise-500); margin-bottom: 1.75rem; font-size: .92rem; }
-
-    .panneau { background: #fff; border: 1px solid var(--ardoise-200); border-radius: var(--rayon); padding: 1.5rem; margin-bottom: 1.5rem; }
-    .panneau h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; }
-
-    .grille-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    .stat { background: #fff; border: 1px solid var(--ardoise-200); border-radius: var(--rayon); padding: 1.15rem; }
-    .stat strong { display: block; font-size: 1.9rem; font-weight: 800; color: var(--primaire); line-height: 1.1; }
-    .stat span { font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color: var(--ardoise-500); font-weight: 700; }
-
-    .vue { display: none; }
-    .vue.active { display: block; }
-
-    .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    @media (max-width: 720px) { .grille-2 { grid-template-columns: 1fr; } }
-
-    .tableau { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    .tableau th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ardoise-500); padding: .6rem .5rem; border-bottom: 1px solid var(--ardoise-200); }
-    .tableau td { padding: .7rem .5rem; border-bottom: 1px solid var(--ardoise-100); vertical-align: middle; }
-    .tableau img { width: 54px; height: 42px; object-fit: cover; border-radius: 8px; background: var(--ardoise-100); }
-    .puce { display: inline-block; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: .22rem .5rem; border-radius: 999px; }
-    .puce--actif { background: #dcfce7; color: #166534; }
-    .puce--inactif { background: #fee2e2; color: #991b1b; }
-    .puce--info { background: #e0e7ff; color: #3730a3; }
-
-    .barre-actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem; }
-    .note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: var(--rayon-sm); padding: .9rem 1rem; font-size: .86rem; }
-    .note--succes { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-
-    /* Écran de connexion */
-    .connexion-fond { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
-      background: radial-gradient(900px 460px at 15% 0%, rgba(46,158,91,.28), transparent 60%), linear-gradient(135deg,#0a1120,#0d1729 45%,#16233F); }
-    .connexion-carte { background: #fff; border-radius: 18px; padding: 2.25rem; width: min(420px, 100%); box-shadow: var(--ombre-forte); }
-    .connexion-carte img { width: 54px; height: 54px; border-radius: 14px; margin-bottom: 1rem; }
-    .connexion-carte h1 { font-size: 1.35rem; font-weight: 800; margin-bottom: .25rem; }
-    .connexion-carte p { color: var(--ardoise-500); font-size: .88rem; margin-bottom: 1.5rem; }
-    .rappel { background: var(--ardoise-100); border-radius: var(--rayon-sm); padding: .75rem .9rem; font-size: .8rem; color: var(--ardoise-700); margin-bottom: 1.1rem; }
-    .lien-discret { font-size: .82rem; color: var(--ardoise-500); }
-    .lien-discret:hover { color: var(--primaire); }
-    .badge-pilote { display: inline-flex; align-items: center; gap: .45rem; font-size: .78rem; font-weight: 700; padding: .35rem .7rem; border-radius: 999px; background: rgba(255,255,255,.12); }
-  </style>
-<link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/admin.css?v=20261126-navigation">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
 </head>
 <body>
 
-  <!-- ============================ CONNEXION ============================ -->
-  <div class="connexion-fond" id="vue-connexion">
-    <form class="connexion-carte" id="formulaire-connexion">
-      <img src="<?= $base ?>/assets/img/logo.svg" alt="Logo LK-TECH">
-      <h1>Espace d'administration</h1>
-      <p>Gérez le contenu du site LK-TECH.</p>
-
-      <div class="rappel">
-        <strong>Aucune base de données à configurer.</strong><br>
-        Le site enregistre automatiquement son contenu : rien à installer, aucun identifiant MySQL à saisir.
-      </div>
-
-      <div class="alerte alerte--erreur" id="connexion-erreur"></div>
-
-      <div class="champ" style="margin-bottom:1rem">
-        <label for="identifiant">Identifiant</label>
-        <input id="identifiant" name="identifiant" type="text" autocomplete="username" required autocapitalize="none" spellcheck="false">
-      </div>
-      <div class="champ" style="margin-bottom:1.25rem">
-        <label for="motDePasse">Mot de passe</label>
-        <input id="motDePasse" name="motDePasse" type="password" autocomplete="current-password" required>
-      </div>
-
-      <button class="btn btn--bloc" type="submit" id="bouton-connexion">Se connecter</button>
-      <p class="lien-discret" style="margin-top:1rem;text-align:center">
-        Accès réservé aux personnes autorisées. Utilisez vos identifiants personnels.
-      </p>
-      <p class="lien-discret" style="text-align:center"><a href="<?= $base ?>/">← Retour au site</a></p>
-    </form>
-  </div>
-
   <!-- =========================== TABLEAU DE BORD ======================== -->
-  <div id="vue-admin" hidden>
+  <div id="vue-admin">
     <header class="admin-entete">
       <div class="admin-entete__inner">
         <div class="admin-marque">
           <img src="<?= $base ?>/assets/img/logo.svg" alt="">
-          <span>LK<i style="color:#3FBF74;font-style:normal">-</i>TECH · Admin</span>
+          <h1>LK<i style="color:#3FBF74;font-style:normal">-</i>TECH · Admin</h1>
         </div>
         <div class="admin-entete-actions">
           <span class="badge-pilote" id="badge-pilote">Stockage : …</span>
@@ -157,6 +69,10 @@ $reglages = lk_store()->reglages();
       </nav>
 
       <main class="admin-zone">
+        <div id="admin-chargement-erreur" class="note" role="alert" hidden>
+          <p id="admin-chargement-message"></p>
+          <button class="btn btn--petit" id="admin-reessayer" type="button">Réessayer le chargement</button>
+        </div>
 
         <!-- ------------------------------ TABLEAU ------------------------------ -->
         <section class="vue active" id="vue-tableau">
@@ -520,6 +436,6 @@ $reglages = lk_store()->reglages();
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>window.LK_BASE = "<?= $base ?>";</script>
   <script>window.LK_LOGICIELS_EXEMPLES = <?= json_encode(json_decode((string) file_get_contents(__DIR__ . '/../lib/logiciels-exemples.json'), true), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;</script>
-  <script src="<?= $base ?>/assets/js/admin.js?v=20261126-candidatures"></script>
+  <script src="<?= $base ?>/assets/js/admin.js?v=20261126-navigation"></script>
 </body>
 </html>

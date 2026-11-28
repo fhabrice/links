@@ -22,7 +22,7 @@ function base_url(): string
     }
 
     $script = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
-    $script = (string) preg_replace('#/(api|admin)/index\.php$#', '', $script);
+    $script = (string) preg_replace('#/(?:api/index|admin/(?:index|connexion))\.php$#', '', $script);
     $script = (string) preg_replace('#/(index|a-propos|opportunites|travailler-avec-nous|inscription|connexion|mon-espace|verifier-email)\.php$#', '', $script);
 
     $base = rtrim($script, '/');

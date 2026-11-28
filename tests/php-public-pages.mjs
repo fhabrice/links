@@ -60,9 +60,12 @@ try {
   }
   const admin = await php.run({scriptPath: '/site/admin/index.php', $_SERVER: {SCRIPT_NAME: '/admin/index.php'}});
   assert.equal(admin.exitCode, 0, admin.errors);
-  assert.ok(admin.text.includes('type="password"'));
-  assert.doesNotMatch(admin.text, /Première connexion\s*:/);
-  assert.doesNotMatch(admin.text, /value="admin"/);
+  assert.equal(admin.httpStatusCode, 302);
+  assert.equal(admin.headers.location[0], '/admin/connexion.php');
+  assert.equal(admin.text, '');
+  const login = await php.run({scriptPath: '/site/admin/connexion.php', $_SERVER: {SCRIPT_NAME: '/admin/connexion.php'}});
+  assert.ok(login.text.includes('type="password"'));
+  assert.doesNotMatch(login.text, /id="vue-admin"|Première connexion\s*:|value="admin"/);
   const beforeReset = php.readFileAsText('/site/data/security.json');
   const reset = await php.run({scriptPath: '/site/reset-admin.php'});
   assert.equal(reset.httpStatusCode, 404);
