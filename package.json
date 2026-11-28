@@ -13,7 +13,8 @@
     "test:responsive": "node tests/responsive.mjs",
     "test:confidentialite": "node tests/confidentialite-recrutement.cjs",
     "test:candidatures": "node tests/cv.cjs && node tests/candidatures-php.mjs",
-    "test:candidatures:next": "node tests/candidatures-next.mjs"
+    "test:candidatures:next": "node tests/candidatures-next.mjs",
+    "test:admin-navigation": "node tests/admin-navigation.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -11,7 +11,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const seed = JSON.parse(fs.readFileSync(path.join(root, 'app/defaults.json')));
 const php = new PHP(await loadNodeRuntime('8.3', {emscriptenOptions: {processId: process.pid}}));
 const pages = ['index.php', 'a-propos.php', 'travailler-avec-nous.php', 'opportunites.php',
-  'connexion.php', 'inscription.php', 'verifier-email.php', 'mon-espace.php', 'admin/index.php'];
+  'connexion.php', 'inscription.php', 'verifier-email.php', 'mon-espace.php', 'admin/connexion.php', 'admin/index.php'];
 const fixtures = new Map();
 const messages = [{id:'message-test',nom:'Client'.repeat(25),email:'contact'.repeat(16)+'@example.invalid',sujet:'Projet'.repeat(30),message:'Détails du projet '.repeat(40),recuLe:new Date().toISOString()}];
 let browser;
@@ -28,11 +28,13 @@ try {
   php.writeFile('/site/config/database.php', '<?php return ["enabled"=>false];');
   php.mkdir('/site/data');
   php.writeFile('/site/data/utilisateurs.json', JSON.stringify([{id:'test',nom:'Membre test',email:'test@example.invalid'}]));
+  const session = await php.run({code:`<?php require '/site/app/bootstrap.php'; lk_store()->ecrireSecurite(['utilisateurs'=>[['id'=>'test','identifiant'=>'test','motDePasse'=>password_hash('test-only-password',PASSWORD_DEFAULT),'role'=>'proprietaire']]]); echo lk_auth()->connecter('test','test-only-password')['jeton'];`});
+  assert.equal(session.exitCode, 0, session.errors);
   for (const file of pages) {
     if (!file.startsWith('admin/')) copy(file);
     const auth = file === 'mon-espace.php'
       ? "require '/site/app/bootstrap.php'; $_COOKIE['lm_user']=(new UtilisateurAuth(lk_store()))->creerSession(['id'=>'test','email'=>'test@example.invalid']);"
-      : '';
+      : file === 'admin/index.php' ? `require '/site/app/bootstrap.php'; $_COOKIE['lm_session']='${session.text}';` : '';
     const result = await php.run({code:`<?php ${auth} require '/site/${file}';`, $_SERVER:{SCRIPT_NAME:`/${file}`,REQUEST_URI:`/${file}`}});
     assert.equal(result.exitCode, 0, result.errors);
     fixtures.set(`/${file}`, result.text);
@@ -83,14 +85,14 @@ try {
   for (const width of [320,375,768,1024,1440]) {
     await page.setViewportSize({width,height:900});
     connected = false;
-    for (const file of pages) {
+    for (const file of pages.filter(file => file !== 'admin/index.php')) {
       await page.goto(`http://php.test/${file}`);
       await fits(`PHP ${file} ${width}`);
       if (process.env.RESPONSIVE_SCREENSHOTS && file === 'index.php' && width === 375) {
         fs.mkdirSync(process.env.RESPONSIVE_SCREENSHOTS, {recursive:true});
         await page.screenshot({path:path.join(process.env.RESPONSIVE_SCREENSHOTS, 'php-mobile.png')});
       }
-      if (file === 'admin/index.php') {
+      if (file === 'admin/connexion.php') {
         assert.equal(await page.locator('#motDePasse').getAttribute('type'),'password');
         assert.equal(await page.locator('#motDePasse').inputValue(),'');
       }
