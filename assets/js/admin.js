@@ -120,6 +120,40 @@
     remplirApproche();
     remplirMessages();
     remplirReglages();
+    chargerCandidatures().catch(e => { $('#candidatures-retour').textContent = e.message; });
+  }
+
+  let candidatures = [];
+  let notifications = {};
+  async function chargerCandidatures() {
+    const d = await api('/api/admin/candidatures');
+    candidatures = d.candidatures || [];
+    notifications = d.notifications || {};
+    $('#candidatures-email-info').textContent = d.email?.info || 'Les dossiers reçus sont conservés dans cet espace.';
+    rendreCandidatures();
+  }
+  function rendreCandidatures() {
+    const recherche = $('#recherche-candidatures').value.toLowerCase();
+    const liste = candidatures.filter(c => `${c.nom} ${c.prenom} ${c.email} ${c.domaine}`.toLowerCase().includes(recherche));
+    $('#liste-candidatures').innerHTML = liste.map(c => {
+      const cv = String(c.lienCv || '');
+      const notification = notifications[c.id];
+      const statut = notification ? (notification.ok ? 'acceptée par le transport e-mail' : 'non envoyée — dossier conservé ici') : 'statut inconnu pour ce dossier';
+      const fichier = cv.startsWith('cv:') ? `<a class="btn btn--petit" href="${BASE}/api/admin/candidatures/${encodeURIComponent(c.id)}/cv">Télécharger le CV PDF</a>` : /^https?:\/\//i.test(cv) ? `<a class="btn btn--petit" href="${echapper(cv)}" target="_blank" rel="noopener noreferrer">Ouvrir le CV / portfolio</a>` : '';
+      return `<article class="panneau">
+        <h3>${echapper(c.prenom)} ${echapper(c.nom)} — ${c.lu ? 'Lu' : 'Nouveau'}</h3>
+        <p>${echapper(c.domaine)} · ${echapper(c.typeCollaboration)} · ${echapper(c.recuLe)}</p>
+        <p>${echapper(c.email)} · ${echapper(c.telephone)} · ${echapper(c.ville)}</p>
+        <p>Expérience : ${echapper(c.experience)} · Disponibilité : ${echapper(c.disponibilite)}</p>
+        <p style="white-space:pre-wrap">${echapper(c.message)}</p>
+        <p>Notification : ${statut}</p>
+        <div class="actions-message">${fichier}
+          <button class="btn btn--petit" data-cand="${echapper(c.id)}" data-action="lu">${c.lu ? 'Marquer non lu' : 'Marquer lu'}</button>
+          <button class="btn btn--petit" data-cand="${echapper(c.id)}" data-action="renvoyer">Renvoyer la notification</button>
+          <button class="btn btn--petit" data-cand="${echapper(c.id)}" data-action="supprimer">Supprimer le dossier</button>
+        </div>
+      </article>`;
+    }).join('') || '<p>Aucune candidature correspondant à la recherche.</p>';
   }
 
   /* ------------------------------ identité ------------------------------- */
@@ -833,6 +867,28 @@
         $$('.vue').forEach((vue) => vue.classList.remove('active'));
         $(`#vue-${bouton.dataset.vue}`).classList.add('active');
       });
+    });
+
+    $('#actualiser-candidatures').addEventListener('click', () => chargerCandidatures().catch(e => { $('#candidatures-retour').textContent = e.message; }));
+    $('#recherche-candidatures').addEventListener('input', rendreCandidatures);
+    $('#liste-candidatures').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-cand]');
+      if (!btn) return;
+      const c = candidatures.find(c => c.id === btn.dataset.cand);
+      if (!c) return;
+      const action = btn.dataset.action;
+      if (action === 'supprimer' && !confirm('Supprimer cette candidature et son CV joint ?')) return;
+      btn.disabled = true;
+      try {
+        const chemin = '/api/admin/candidatures/' + encodeURIComponent(c.id);
+        const resultat = await api(action === 'renvoyer' ? chemin + '/renvoyer' : chemin, {
+          method: action === 'supprimer' ? 'DELETE' : action === 'renvoyer' ? 'POST' : 'PATCH',
+          ...(action === 'lu' ? {body: {lu: !c.lu}} : {})
+        });
+        $('#candidatures-retour').textContent = resultat.message || 'Dossier mis à jour.';
+        await chargerCandidatures();
+      } catch (err) { $('#candidatures-retour').textContent = err.message; }
+      finally { btn.disabled = false; }
     });
 
     // Identité

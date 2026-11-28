@@ -331,9 +331,7 @@ final class Store
             ]);
             return $complet;
         }
-        $list = $this->candidatures();
-        array_unshift($list, $complet);
-        ecrire_json($this->dossierData . '/candidatures.json', array_slice($list, 0, 1000));
+        $this->modifierCandidaturesLocales(static function (&$list) use ($complet) { array_unshift($list, $complet); });
         return $complet;
     }
 
@@ -344,16 +342,12 @@ final class Store
             $requete->execute([':lu' => $lu ? 1 : 0, ':id' => $id]);
             return ['id' => $id, 'lu' => $lu];
         }
-        $list = $this->candidatures();
-        $trouve = null;
-        foreach ($list as $index => $c) {
-            if (($c['id'] ?? null) === $id) {
-                $list[$index]['lu'] = $lu;
-                $trouve = $list[$index];
+        return $this->modifierCandidaturesLocales(static function (&$list) use ($id, $lu) {
+            foreach ($list as &$c) {
+                if (($c['id'] ?? null) === $id) { $c['lu'] = $lu; return $c; }
             }
-        }
-        ecrire_json($this->dossierData . '/candidatures.json', $list);
-        return $trouve;
+            return null;
+        });
     }
 
     public function supprimerCandidature(string $id): bool
@@ -363,9 +357,23 @@ final class Store
             $requete->execute([':id' => $id]);
             return true;
         }
-        $list = array_values(array_filter($this->candidatures(), static fn (array $c): bool => ($c['id'] ?? null) !== $id));
-        ecrire_json($this->dossierData . '/candidatures.json', $list);
+        $this->modifierCandidaturesLocales(static function (&$list) use ($id) {
+            $list = array_values(array_filter($list, static fn ($c): bool => ($c['id'] ?? null) !== $id));
+        });
         return true;
+    }
+
+    private function modifierCandidaturesLocales(callable $modifier)
+    {
+        // Verrouiller toute la lecture-modification-écriture, pas seulement l'écriture.
+        $verrou = fopen($this->dossierData . '/candidatures.lock', 'c');
+        if (!$verrou || !flock($verrou, LOCK_EX)) throw new RuntimeException('Stockage des candidatures indisponible.');
+        try {
+            $list = $this->candidatures();
+            $resultat = $modifier($list);
+            if (!ecrire_json($this->dossierData . '/candidatures.json', $list)) throw new RuntimeException('Enregistrement des candidatures impossible.');
+            return $resultat;
+        } finally { flock($verrou, LOCK_UN); fclose($verrou); }
     }
 
     /* ------------------------------------------------------------------ */
@@ -541,34 +549,77 @@ final class Store
         $all=array_values(array_filter(lire_json($this->dossierData . '/annonces.json', []), fn($a)=>($a['id']??null)!==$id)); ecrire_json($this->dossierData . '/annonces.json', $all); return true;
     }
 
+    private function configEmail(): array
+    {
+        $file = $this->racine . '/config/mail.php';
+        $cfg = is_file($file) ? (array) require $file : [];
+        foreach (['host'=>'SMTP_HOST','port'=>'SMTP_PORT','user'=>'SMTP_USER','pass'=>'SMTP_PASS','from'=>'EMAIL_FROM','to'=>'CANDIDATURE_EMAIL_TO'] as $key=>$env) {
+            if (getenv($env) !== false && getenv($env) !== '') $cfg[$key] = getenv($env);
+        }
+        return $cfg;
+    }
+    public function configurationEmail(): array
+    {
+        $cfg = $this->configEmail();
+        $smtp = !empty($cfg['host']);
+        if ($smtp && !empty($cfg['user']) && empty($cfg['pass'])) {
+            return ['configure'=>false, 'transport'=>'SMTP', 'info'=>'Configuration SMTP incomplète : renseignez le mot de passe de la boîte d’expédition directement dans config/mail.php sur l’hébergement. Les dossiers restent consultables ici.'];
+        }
+        return ['configure'=>$smtp || function_exists('mail'), 'transport'=>$smtp ? 'SMTP' : 'mail()', 'info'=>$smtp ? 'SMTP configuré. Vérifiez ci-dessous l’acceptation des notifications par le serveur.' : 'Transport mail() de l’hébergeur. En cas d’échec, configurez SMTP dans config/mail.php. Les dossiers restent consultables ici.'];
+    }
+    public function notificationsCandidatures(): array
+    {
+        if ($this->pdo !== null) {
+            $rows = $this->pdo->query("SELECT date, details FROM lm_journal WHERE action = 'candidature-email' ORDER BY id DESC LIMIT 1000")->fetchAll();
+            $rows = array_map(static fn($r)=>array_merge(['date'=>$r['date']], json_decode($r['details'],true) ?: []),$rows);
+        } else $rows = lire_json($this->dossierData . '/journal.json', []);
+        $out = [];
+        foreach ($rows as $row) {
+            if (isset($row['action']) && $row['action'] !== 'candidature-email') continue;
+            if (!empty($row['id']) && !isset($out[$row['id']])) $out[$row['id']] = ['ok'=>!empty($row['ok']), 'date'=>$row['date'] ?? ''];
+        }
+        return $out;
+    }
     public function envoyerCandidatureParEmail(array $candidature): array
     {
         $contenu = $this->contenu();
-        $dest = trim((string)($contenu['travaillerAvecNous']['emailDestination'] ?? $contenu['travaillerAvecNous']['googleForm']['gmailDestination'] ?? 'fabricenzarubara@gmail.com'));
-        if ($dest === '') $dest = 'fabricenzarubara@gmail.com';
-        $sujet = 'Nouvelle candidature LK-TECH : ' . ($candidature['prenom'] ?? '') . ' ' . ($candidature['nom'] ?? '') . ' — ' . ($candidature['domaine'] ?? 'Candidature');
+        $cfg = $this->configEmail();
+        $dest = trim((string)($cfg['to'] ?? $contenu['travaillerAvecNous']['emailDestination'] ?? $contenu['travaillerAvecNous']['googleForm']['gmailDestination'] ?? ''));
+        $sujet = 'Nouvelle candidature LK-TECH : ' . ($candidature['prenom'] ?? '') . ' ' . ($candidature['nom'] ?? '');
         $corps = "Nouvelle candidature reçue via le site LK-TECH\n\n";
-        foreach (['civilite','nom','prenom','email','telephone','ville','dateNaissance','domaine','typeCollaboration','experience','disponibilite','message','lienCv'] as $k) {
-            $v = $candidature[$k] ?? '';
-            if ($v !== '') $corps .= ucfirst($k) . " : " . $v . "\n";
+        foreach (['civilite','nom','prenom','email','telephone','ville','dateNaissance','domaine','typeCollaboration','experience','disponibilite','message'] as $key) {
+            $corps .= ucfirst($key) . ' : ' . ($candidature[$key] ?? '') . "\n";
         }
-        $corps .= "\nReçu le : " . date('c') . "\nID : " . ($candidature['id'] ?? '') . "\n";
-        $corps .= "\n—\nCeci est un message automatique du site LK-TECH (Travailler avec nous).\n";
-        $headers = "From: LK-TECH <no-reply@linksmartec.com>\r\n";
-        $headers .= "Reply-To: " . ($candidature['email'] ?? $dest) . "\r\n";
-        $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-        $headers .= "X-Mailer: LK-TECH PHP\r\n";
-        // Tentative d'envoi via mail() — fonctionne sur la plupart des hébergements cPanel
-        $ok = false;
-        $err = '';
-        if (function_exists('mail')) {
-            $ok = @mail($dest, $sujet, $corps, $headers);
-            if (!$ok) $err = 'mail() a échoué (vérifiez la config SMTP de l hébergeur)';
-        } else {
-            $err = 'mail() non disponible sur ce serveur';
-        }
-        $this->journaliser('candidature-email', ['dest' => $dest, 'ok' => $ok, 'id' => $candidature['id'] ?? '', 'erreur' => $err]);
-        return ['ok' => $ok, 'dest' => $dest, 'erreur' => $err];
+        $cv = Cv::lire($candidature['lienCv'] ?? '', $this->dossierData);
+        if (!$cv && preg_match('#^https?://#i', $candidature['lienCv'] ?? '')) $corps .= "CV / portfolio : " . $candidature['lienCv'] . "\n";
+        $cfg = $this->configEmail();
+        $ok = false; $err = '';
+        try {
+            if (!filter_var($dest,FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Destinataire de recrutement non configuré.');
+            if (!empty($cfg['host'])) {
+                foreach (['Exception','PHPMailer','SMTP'] as $class) require_once $this->racine . '/app/vendor/phpmailer/' . $class . '.php';
+                $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+                $mail->isSMTP(); $mail->Host = $cfg['host']; $mail->Port = (int)($cfg['port'] ?? 587);
+                $mail->SMTPAuth = !empty($cfg['user']); $mail->Username = $cfg['user'] ?? ''; $mail->Password = $cfg['pass'] ?? '';
+                $mail->SMTPSecure = $mail->Port === 465 ? 'ssl' : 'tls'; $mail->Timeout = 15; $mail->CharSet = 'UTF-8';
+                $mail->setFrom($cfg['from'] ?? $cfg['user'] ?? 'no-reply@linksmartec.com','LK-TECH');
+                $mail->addAddress($dest); $mail->addReplyTo($candidature['email']);
+                $mail->Subject = $sujet; $mail->Body = $corps;
+                if ($cv) $mail->addStringAttachment($cv['contenu'],$cv['nom'],'base64','application/pdf');
+                $ok = $mail->send();
+            } elseif (function_exists('mail')) {
+                $headers = "From: LK-TECH <no-reply@linksmartec.com>\r\nReply-To: " . str_replace(["\r","\n"],'',$candidature['email']) . "\r\nMIME-Version: 1.0\r\n";
+                if ($cv) {
+                    $boundary = 'lk-' . bin2hex(random_bytes(12));
+                    $headers .= 'Content-Type: multipart/mixed; boundary="' . $boundary . '"';
+                    $corps = '--' . $boundary . "\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n" . $corps . "\r\n--" . $boundary . "\r\nContent-Type: application/pdf\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"" . $cv['nom'] . "\"\r\n\r\n" . chunk_split(base64_encode($cv['contenu'])) . '--' . $boundary . "--\r\n";
+                } else $headers .= 'Content-Type: text/plain; charset=UTF-8';
+                $ok = @mail($dest, '=?UTF-8?B?' . base64_encode($sujet) . '?=', $corps, $headers);
+                if (!$ok) $err = 'Le transport mail() a refusé la notification. Configurez SMTP.';
+            } else $err = 'Aucun transport e-mail configuré.';
+        } catch (Throwable $e) { $err = $e->getMessage(); }
+        try { $this->journaliser('candidature-email',['id'=>$candidature['id'] ?? '', 'ok'=>$ok, 'erreur'=>$err]); } catch (Throwable $e) {}
+        return ['ok'=>$ok];
     }
 
     public function transfererVersGoogleForm(array $candidature): array
