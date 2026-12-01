@@ -24,7 +24,7 @@ class ExamenPDF(FPDF):
         self.set_y(-8)
         self.set_font("DejaVu", "", 6.5)
         self.set_text_color(*GRIS)
-        self.cell(0, 5, f"{SCHOOL} — Examen {MATIERE} — Année scolaire 2025-2026",
+        self.cell(0, 5, f"{SCHOOL} — Examen {MATIERE} — Année scolaire 2026-2027",
                   align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.set_text_color(*NOIR)
 
@@ -43,6 +43,7 @@ def en_tete(pdf, classe, titre_examen):
     titre_centre(pdf, f"Examen de {MATIERE} — {classe}", 10.5, apres=0.5)
     titre_centre(pdf, "EXAMEN PREMIER TRIMESTRE — ANNÉE 2026-2027", 9.5, apres=0.5)
     titre_centre(pdf, titre_examen, 9, gras=False, apres=2)
+    bloc_identite(pdf)
 
 
 def bonne_chance(pdf):
@@ -52,10 +53,13 @@ def bonne_chance(pdf):
     pdf.cell(0, 6, "Bonne chance !", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*NOIR)
 
+
+def bloc_identite(pdf):
+    """Bloc identité en haut de la feuille (rempli par l'élève)."""
     pdf.set_font("DejaVu", "", 8)
     ligs = [
         [("Nom et prénom de l'élève", "", "Numéro", "")],
-        [("Classe", "", "Lieu de l'examen", "")],
+        [("Classe", "", "Lieu de l'examen", "Labo informatique")],
     ]
     for lig in ligs:
         y = pdf.get_y()
@@ -147,7 +151,7 @@ build(
         (3, "Dessiner et colorier un rectangle", [
             "Choisis l'outil 'Rectangle' dans la barre d'outils.",
             "Dessine un grand rectangle au milieu de la page.",
-            "Choisis une couleur dans la palette et remplis le rectangle.",
+            "Choisis la couleur BLEUE dans la palette et remplis le rectangle en bleu.",
         ], 6),
         (4, "Dessiner et colorier un cœur (forme 'love')", [
             "Cherche l'outil qui dessine un cœur (ou utilise les formes).",
@@ -182,7 +186,7 @@ build(
         (3, "Dessiner et colorier un rectangle", [
             "Sélectionne l'outil 'Rectangle'.",
             "Dessine un rectangle en haut de la page.",
-            "Choisis une couleur et remplis-le.",
+            "Choisis la couleur BLEUE et remplis le rectangle en bleu.",
         ], 4),
         (4, "Dessiner et colorier un cœur (forme 'love')", [
             "Sélectionne l'outil 'Cœur' (formes).",

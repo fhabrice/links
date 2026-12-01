@@ -44,6 +44,7 @@ def en_tete(doc, classe, titre_examen):
     titre_centre(doc, f"Examen de {MATIERE} — {classe}", 13, espace_apres=2)
     titre_centre(doc, "EXAMEN PREMIER TRIMESTRE — ANNÉE 2026-2027", 11, espace_apres=2)
     titre_centre(doc, titre_examen, 12, gras=False, espace_apres=8)
+    bloc_identite(doc)
 
 
 def bonne_chance(doc):
@@ -55,13 +56,15 @@ def bonne_chance(doc):
     r.font.size = Pt(12)
     r.font.color.rgb = NOIR
 
-    # Bloc identité élève (à remplir par l'enfant)
+
+def bloc_identite(doc):
+    """Bloc identité en haut de la feuille (rempli par l'élève)."""
     tbl = doc.add_table(rows=2, cols=4)
     tbl.style = 'Table Grid'
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     ident = [
         ("Nom et prénom de l'élève", "", "Numéro", ""),
-        ("Classe", "", "Lieu de l'examen", ""),
+        ("Classe", "", "Lieu de l'examen", "Labo informatique"),
     ]
     for i, (lib1, val1, lib2, val2) in enumerate(ident):
         c0 = tbl.rows[i].cells[0]
@@ -123,7 +126,7 @@ def ajouter_pied(doc):
     footer = section.footer
     p = footer.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run(f"{SCHOOL} — Examen {MATIERE} — Année scolaire 2025-2026")
+    r = p.add_run(f"{SCHOOL} — Examen {MATIERE} — Année scolaire 2026-2027")
     r.font.size = Pt(8)
     r.font.color.rgb = NOIR
 
@@ -159,7 +162,7 @@ def doc_1ere():
     tache(doc, 3, "Dessiner et colorier un rectangle", [
         "Choisis l'outil 'Rectangle' dans la barre d'outils.",
         "Dessine un grand rectangle au milieu de la page.",
-        "Choisis une couleur dans la palette et remplis le rectangle.",
+        "Choisis la couleur BLEUE dans la palette et remplis le rectangle en bleu.",
     ], 6)
 
     tache(doc, 4, "Dessiner et colorier un cœur (forme 'love')", [
@@ -205,7 +208,7 @@ def doc_2eme():
     tache(doc, 3, "Dessiner et colorier un rectangle", [
         "Sélectionne l'outil 'Rectangle'.",
         "Dessine un rectangle en haut de la page.",
-        "Choisis une couleur et remplis-le.",
+        "Choisis la couleur BLEUE et remplis le rectangle en bleu.",
     ], 4)
 
     tache(doc, 4, "Dessiner et colorier un cœur (forme 'love')", [
