@@ -108,9 +108,39 @@ def appreciation(pct):
     return "Insuffisant"
 
 
+def appliquer_corrections(data):
+    """Applique grilles/corrections.json (cotes corrigées par l'enseignant).
+
+    Format : [{"classe": "1ère A", "nom": "NOM COMPLET", "champ": "p1",
+               "valeur": "6"}, ...]   champ ∈ p1, p2, ex10, ex20, sexe
+    Ce fichier contient des données d'élèves : il n'est pas publié (.gitignore).
+    """
+    chemin = os.path.join(ICI, "corrections.json")
+    if not os.path.exists(chemin):
+        return
+    with open(chemin, encoding="utf-8") as f:
+        corrections = json.load(f)
+    for c in corrections:
+        cibles = [e for e in data
+                  if e["classe"] == c["classe"] and e["nom"] == c["nom"]]
+        if len(cibles) != 1:
+            raise ValueError(f"Correction introuvable ou ambiguë : {c}")
+        e = cibles[0]
+        if c["champ"] == "ex10" and e["ex10"] is None:
+            raise ValueError(f"Pas de colonne Examen /10 pour {c['classe']} : {c}")
+        ancien = e[c["champ"]]
+        e[c["champ"]] = c["valeur"]
+        if c["champ"] == "ex10":  # garder l'examen /20 cohérent
+            n = _num(c["valeur"])
+            e["ex20"] = fmt(n * 2) if n is not None else c["valeur"]
+        print(f"Correction : {c['classe']} — {c['nom']} — {c['champ']} : "
+              f"{ancien or '(vide)'} -> {c['valeur']}")
+
+
 def charger():
     with open(os.path.join(ICI, "donnees_classes.json"), encoding="utf-8") as f:
         data = json.load(f)
+    appliquer_corrections(data)
     classes = OrderedDict()
     for e in data:
         classes.setdefault(e["classe"], []).append(normaliser(e))

@@ -27,6 +27,7 @@ npm-debug.log*
 
 # Grilles de cotes : données personnelles d'élèves (noms + cotes) — ne pas publier
 grilles/donnees_classes.json
+grilles/corrections.json
 Grilles_de_cotes_*.pdf
 Grilles_de_cotes_*.xlsx
 examens/
