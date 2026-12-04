@@ -24,3 +24,9 @@ Thumbs.db
 npm-debug.log*
 .tmp/
 .cache/
+
+# Grilles de cotes : données personnelles d'élèves (noms + cotes) — ne pas publier
+grilles/donnees_classes.json
+Grilles_de_cotes_*.pdf
+Grilles_de_cotes_*.xlsx
+examens/
