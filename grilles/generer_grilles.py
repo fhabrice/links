@@ -156,15 +156,13 @@ class GrillePDF(FPDF):
 
 
 COLS = [  # (titre, sous-titre, largeur mm, alignement)
-    ("N°", "", 8, "C"),
-    ("Nom complet de l'élève", "", 70, "L"),
-    ("Sexe", "", 10, "C"),
-    ("1ère P.", "/10", 14, "C"),
-    ("2ème P.", "/10", 14, "C"),
-    ("Examen", "/20", 15, "C"),
-    ("Total", "/40", 15, "C"),
-    ("%", "", 12, "C"),
-    ("Appréciation", "", 32, "C"),
+    ("N°", "", 9, "C"),
+    ("Nom complet de l'élève", "", 82, "L"),
+    ("Sexe", "", 12, "C"),
+    ("1ère période", "/10", 20, "C"),
+    ("2ème période", "/10", 20, "C"),
+    ("Examen", "/20", 20, "C"),
+    ("Appréciation", "", 27, "C"),
 ]
 
 
@@ -225,7 +223,11 @@ def page_classe(pdf, classe, eleves):
         pdf.set_xy(x, ytab)
         pdf.cell(w, 9, "", border=1, fill=True)
         pdf.set_xy(x, ytab + (1.4 if sous else 2.6))
-        pdf.set_font("DejaVu", "B", 7.3)
+        taille = 7.3
+        pdf.set_font("DejaVu", "B", taille)
+        while pdf.get_string_width(titre) > w - 2 and taille > 5.5:
+            taille -= 0.2
+            pdf.set_font("DejaVu", "B", taille)
         pdf.cell(w, 3.6, titre, align="C")
         if sous:
             pdf.set_xy(x, ytab + 5)
@@ -241,13 +243,11 @@ def page_classe(pdf, classe, eleves):
         zebre = i % 2 == 1
         pdf.set_fill_color(*GRIS_ZEBRE)
         vals = [str(i + 1), e["nom"], e["sexe"], e["p1_txt"], e["p2_txt"], e["ex_txt"],
-                fmt(e["total"]), f"{e['pct']:.0f}" if e["complet"] else "—",
                 e["appreciation"]]
         x = L
         for k, ((_, _, w, al), v) in enumerate(zip(COLS, vals)):
             pdf.set_xy(x, y)
-            gras = k in (6,)
-            pdf.set_font("DejaVu", "B" if gras else "", fs)
+            pdf.set_font("DejaVu", "", fs)
             txt = v
             if k == 1:
                 # réduire si le nom est trop long
@@ -256,7 +256,7 @@ def page_classe(pdf, classe, eleves):
                     size -= 0.2
                     pdf.set_font("DejaVu", "", size)
                 txt = " " + txt
-            if k == 8 and not e["complet"]:
+            if k == 6 and not e["complet"]:
                 pdf.set_font("DejaVu", "", fs - 0.6)
             pdf.cell(w, rh, txt, border=1, align=al, fill=zebre)
             x += w
@@ -274,12 +274,12 @@ def page_classe(pdf, classe, eleves):
     pdf.set_font("DejaVu", "B", 8)
     pdf.cell(0, 4.5, "RÉSUMÉ DE LA CLASSE", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     stats = [
-        ("Élèves cotés", f"{st['complets']} / {st['effectif']}"),
-        ("Réussites (≥ 50 %)", f"{st['reussis']}"),
-        ("Échecs (< 50 %)", f"{st['echecs']}"),
-        ("Taux de réussite", f"{st['taux']:.1f} %".replace(".", ",")),
-        ("Moyenne de la classe", f"{fmt(round(st['moyenne'], 1))} / 40"),
-        ("Cote max. / min.", f"{fmt(st['maxi'])} / {fmt(st['mini'])}"),
+        ("Effectif", f"{st['effectif']}"),
+        ("Garçons", f"{st['garcons']}"),
+        ("Filles", f"{st['filles']}"),
+        ("Élèves cotés", f"{st['complets']}"),
+        ("Réussites", f"{st['reussis']}"),
+        ("Échecs", f"{st['echecs']}"),
     ]
     wcell = W / len(stats)
     y = pdf.get_y()
@@ -297,35 +297,27 @@ def page_classe(pdf, classe, eleves):
     pdf.set_font("DejaVu", "", 6.3)
     pdf.set_text_color(*GRIS_FONCE)
     pdf.multi_cell(0, 3, "Légende : A = absent(e) ; X = non évalué(e) ; — = cote non "
-                         "communiquée. Les statistiques portent sur les élèves ayant "
-                         "toutes leurs cotes. Appréciation : Excellent ≥ 80 % ; "
-                         "Très bien 70–79 % ; Bien 60–69 % ; Assez bien 50–59 % ; "
-                         "Insuffisant < 50 %.",
+                         "communiquée.",
                    new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*NOIR)
 
-    # --- Signatures --------------------------------------------------------
+    # --- Signature (enseignant uniquement) --------------------------------
     pdf.ln(2)
     y = pdf.get_y()
-    demi = W / 2
     pdf.set_font("DejaVu", "", 8)
     pdf.set_xy(L, y)
-    pdf.cell(demi, 4.5, "Fait à ......................................, "
-                        "le ....... / ....... / ...........")
-    pdf.set_xy(L, y + 6)
+    pdf.cell(W, 4.5, "Fait à ......................................, "
+                     "le ....... / ....... / ...........")
+    bloc = 80
+    xs = L + W - bloc
+    pdf.set_xy(xs, y + 6)
     pdf.set_font("DejaVu", "B", 8.5)
-    pdf.cell(demi, 4.5, "L'enseignant", align="C")
-    pdf.set_xy(L + demi, y + 6)
-    pdf.cell(demi, 4.5, "La Direction de l'école", align="C")
+    pdf.cell(bloc, 4.5, "L'enseignant", align="C")
     pdf.set_font("DejaVu", "", 8.5)
-    pdf.set_xy(L, y + 10.5)
-    pdf.cell(demi, 4.5, ENSEIGNANT, align="C")
-    pdf.set_xy(L + demi, y + 10.5)
-    pdf.cell(demi, 4.5, "Nom : ..........................................", align="C")
-    pdf.set_xy(L, y + 15.5)
-    pdf.cell(demi, 4.5, "Signature : ...................................", align="C")
-    pdf.set_xy(L + demi, y + 15.5)
-    pdf.cell(demi, 4.5, "Signature et sceau : ......................", align="C")
+    pdf.set_xy(xs, y + 10.5)
+    pdf.cell(bloc, 4.5, ENSEIGNANT, align="C")
+    pdf.set_xy(xs, y + 15.5)
+    pdf.cell(bloc, 4.5, "Signature : ...................................", align="C")
 
 
 def generer_pdf(classes, chemin):
@@ -363,34 +355,34 @@ def generer_xlsx(classes, chemin):
 
     for classe, eleves in classes.items():
         ws = wb.create_sheet(classe.replace("è", "e"))
-        largeurs = [6, 42, 7, 10, 10, 10, 10, 9, 18]
+        largeurs = [6, 44, 7, 12, 12, 12, 20]
         for i, w in enumerate(largeurs):
             ws.column_dimensions[chr(65 + i)].width = w
-        ws.merge_cells("A1:I1")
+        ws.merge_cells("A1:G1")
         ws["A1"] = SCHOOL
         ws["A1"].font = Font(name="Calibri", size=15, bold=True)
-        ws.merge_cells("A2:I2")
+        ws.merge_cells("A2:G2")
         ws["A2"] = f"GRILLE DE COTES — COURS D'{COURS}"
         ws["A2"].font = Font(size=12, bold=True)
-        ws.merge_cells("A3:I3")
+        ws.merge_cells("A3:G3")
         ws["A3"] = f"{PERIODE} — ANNÉE SCOLAIRE {ANNEE}"
         ws["A3"].font = Font(size=10)
         for r in (1, 2, 3):
             ws.cell(r, 1).alignment = centre
         st = statistiques(eleves)
         ws["A5"], ws["B5"] = "Classe :", classe
-        ws["D5"] = "Enseignant :"
-        ws.merge_cells("E5:G5")
-        ws["E5"] = ENSEIGNANT
-        ws["H5"] = "Effectif :"
-        ws["I5"] = f"{st['effectif']} (G {st['garcons']} / F {st['filles']})"
-        for c in ("A5", "D5", "H5"):
+        ws["C5"] = "Enseignant :"
+        ws.merge_cells("D5:E5")
+        ws["D5"] = ENSEIGNANT
+        ws["F5"] = "Effectif :"
+        ws["G5"] = f"{st['effectif']} (G {st['garcons']} / F {st['filles']})"
+        for c in ("A5", "C5", "F5"):
             ws[c].font = Font(bold=True)
-        for c in ("B5", "E5", "I5"):
+        for c in ("B5", "D5", "G5"):
             ws[c].font = Font(bold=True, size=11)
 
         entetes = ["N°", "Nom complet de l'élève", "Sexe", "1ère P.\n/10", "2ème P.\n/10",
-                   "Examen\n/20", "Total\n/40", "%", "Appréciation"]
+                   "Examen\n/20", "Appréciation"]
         r0 = 7
         for j, t in enumerate(entetes, 1):
             c = ws.cell(r0, j, t)
@@ -413,29 +405,31 @@ def generer_xlsx(classes, chemin):
                     ws.cell(r, j, txt)
                 else:
                     ws.cell(r, j).number_format = "0.0#"
-            ws.cell(r, 7, f"=SUM(D{r}:F{r})").number_format = "0.0#"
-            ws.cell(r, 8, f'=IF(COUNT(D{r}:F{r})=3,ROUND(G{r}/40*100,0),"—")')
-            ws.cell(r, 9, (
+            # Appréciation calculée sur la somme des cotes (sur 40), sans l'afficher
+            sm = f"SUM(D{r}:F{r})"
+            ws.cell(r, 7, (
                 f'=IF(COUNT(D{r}:F{r})<3,"{e["appreciation"] if not e["complet"] else "Incomplet"}",'
-                f'IF(H{r}>=80,"Excellent",IF(H{r}>=70,"Très bien",IF(H{r}>=60,"Bien",'
-                f'IF(H{r}>=50,"Assez bien","Insuffisant")))))'))
-            for j in range(1, 10):
+                f'IF({sm}>=32,"Excellent",IF({sm}>=28,"Très bien",IF({sm}>=24,"Bien",'
+                f'IF({sm}>=20,"Assez bien","Insuffisant")))))'))
+            for j in range(1, 8):
                 c = ws.cell(r, j)
                 c.border = bord
                 c.alignment = gauche if j == 2 else centre
                 if i % 2 == 1:
                     c.fill = zebre
-            ws.cell(r, 7).font = Font(bold=True)
         rl = r0 + len(eleves)
         rs = rl + 2
         ws.cell(rs, 2, "RÉSUMÉ DE LA CLASSE").font = Font(bold=True)
+        plage = f"G{r0+1}:G{rl}"
+        reussis = "+".join(f'COUNTIF({plage},"{a}")' for a in
+                           ("Excellent", "Très bien", "Bien", "Assez bien"))
         resume = [
-            ("Élèves cotés", f'=COUNTIF(H{r0+1}:H{rl},">=0")'),
-            ("Réussites (≥ 50 %)", f'=COUNTIF(H{r0+1}:H{rl},">=50")'),
-            ("Échecs (< 50 %)", f'=COUNTIF(H{r0+1}:H{rl},"<50")'),
-            ("Taux de réussite (%)", f'=IF(D{rs+1}=0,0,ROUND(D{rs+2}/D{rs+1}*100,1))'),
-            ("Moyenne de la classe /40",
-             f'=IFERROR(ROUND(SUMIF(H{r0+1}:H{rl},">=0",G{r0+1}:G{rl})/D{rs+1},1),0)'),
+            ("Effectif", f"=COUNTA(B{r0+1}:B{rl})"),
+            ("Garçons", f'=COUNTIF(C{r0+1}:C{rl},"G")'),
+            ("Filles", f'=COUNTIF(C{r0+1}:C{rl},"F")'),
+            ("Élèves cotés", f"=D{rs+5}+D{rs+6}"),
+            ("Réussites", f"={reussis}"),
+            ("Échecs", f'=COUNTIF({plage},"Insuffisant")'),
         ]
         for k, (lib, f) in enumerate(resume, 1):
             ws.cell(rs + k, 2, lib).font = Font(bold=True)
@@ -447,9 +441,7 @@ def generer_xlsx(classes, chemin):
             ws.cell(rs + k, 2).fill = gris
         rsig = rs + len(resume) + 2
         ws.cell(rsig, 2, "L'enseignant : " + ENSEIGNANT).font = Font(bold=True)
-        ws.cell(rsig, 6, "La Direction de l'école").font = Font(bold=True)
         ws.cell(rsig + 2, 2, "Signature : ............................")
-        ws.cell(rsig + 2, 6, "Signature et sceau : ....................")
         ws.cell(rsig + 4, 1, "Légende : A = absent(e) ; X = non évalué(e) ; — = cote non "
                              "communiquée.").font = Font(italic=True, size=8)
 
