@@ -3,16 +3,17 @@
 import { useState } from 'react';
 
 const FILTRES = [
-  { id: 'tous', label: 'Tout le catalogue', icone: '✦' },
-  { id: 'desktop', label: 'Logiciels Desktop', icone: '🖥️' },
-  { id: 'web-mobile', label: 'Web App & Mobile App', icone: '📱' },
-  { id: 'web', label: 'Plateformes Web & Cloud', icone: '🌐' }
+  { id: 'tous', label: 'Tout voir' },
+  { id: 'desktop', label: 'Logiciels Desktop' },
+  { id: 'web-mobile', label: 'Web & Mobile App' },
+  { id: 'web', label: 'Plateformes Web' }
 ];
 
-function libellePlateformeCourt(type) {
-  if (type === 'desktop') return '🖥️ Desktop';
-  if (type === 'web-mobile') return '📱 Web + Mobile App';
-  return '🌐 Application Web';
+function etiquettePlateforme(l) {
+  if (l.plateforme) return l.plateforme;
+  if (l.typePlateforme === 'desktop') return 'Logiciel Desktop';
+  if (l.typePlateforme === 'web-mobile') return 'Web App & Mobile App';
+  return 'Plateforme Web';
 }
 
 function demanderDemo(nomComplet, plateforme) {
@@ -49,9 +50,9 @@ export default function VitrineLogiciels({
 
   return (
     <div className="vitrine-logiciels">
-      {/* Barre de filtres centrée par plateforme */}
+      {/* Filtres sobres et alignés */}
       <div
-        className="logiciels-filtres"
+        className="log-filtres"
         role="tablist"
         aria-label="Filtrer les logiciels par plateforme"
       >
@@ -65,180 +66,133 @@ export default function VitrineLogiciels({
               type="button"
               role="tab"
               aria-selected={actif}
-              className={`logiciels-filtre-btn ${actif ? 'actif' : ''}`}
+              className={`log-filtre ${actif ? 'actif' : ''}`}
               onClick={() => setFiltre(f.id)}
             >
-              <span className="logiciels-filtre-icone" aria-hidden="true">
-                {f.icone}
-              </span>
-              <span>{f.label}</span>
-              <span className="logiciels-filtre-compteur">{nb}</span>
+              {f.label} <span className="log-filtre__nb">({nb})</span>
             </button>
           );
         })}
       </div>
 
-      {/* Fiche Phare ultra-détaillée (ex. Stricto · MEGASTRUCTURE) */}
+      {/* Logiciel phare Desktop : Stricto (MEGASTRUCTURE) */}
       {vedettes.map((l) => {
         const nomComplet = l.surnom ? `${l.nom} (${l.surnom})` : l.nom;
         const aPrixExplicite =
           l.prix !== null &&
           l.prix !== undefined &&
           String(l.prix).trim() !== '';
+        const specs = Array.isArray(l.specifications) ? l.specifications : [];
+        const modules = Array.isArray(l.modulesDetailles)
+          ? l.modulesDetailles
+          : [];
+        const fonc = Array.isArray(l.fonctionnalites) ? l.fonctionnalites : [];
 
         return (
-          <article key={l.id} className="logiciel-vedette">
-            <div className="logiciel-vedette-ruban">
-              <div className="logiciel-vedette-badges">
-                <span className="logiciel-tag logiciel-tag-desktop">
-                  🖥️ {l.plateforme || 'Logiciel Desktop'}
-                </span>
-                {l.categorie && (
-                  <span className="logiciel-tag logiciel-tag-cat">
-                    {l.categorie}
-                  </span>
-                )}
-                {l.badge && (
-                  <span className="logiciel-tag logiciel-tag-or">
-                    ★ {l.badge}
-                  </span>
-                )}
-              </div>
-              <span className="logiciel-vedette-dispo">
-                ● Exécution locale haute performance · 100 % Hors-ligne
+          <article key={l.id} className="log-phare">
+            <div className="log-phare__meta">
+              <span className="log-phare__kicker">
+                {l.badge || 'Logiciel Phare'} · {etiquettePlateforme(l)}
+              </span>
+              <span className="log-phare__statut">
+                Exécution locale · 100 % Hors-ligne
               </span>
             </div>
 
-            <div className="logiciel-vedette-corps">
-              <div className="logiciel-vedette-presentation">
-                <div className="logiciel-vedette-identite">
-                  <span className="logiciel-vedette-icone" aria-hidden="true">
-                    {l.icone || '🏛️'}
-                  </span>
-                  <div>
-                    <div className="logiciel-vedette-titres">
-                      <h3 className="logiciel-vedette-nom">{l.nom}</h3>
-                      {l.surnom && (
-                        <span className="logiciel-alias-pill">
-                          appelé aussi <strong>{l.surnom}</strong>
-                        </span>
-                      )}
-                    </div>
-                    {l.pitch && (
-                      <p className="logiciel-vedette-pitch">{l.pitch}</p>
-                    )}
-                  </div>
+            <div className="log-phare__corps">
+              <div className="log-phare__infos">
+                <div className="log-phare__titres">
+                  <h3 className="log-phare__nom">{l.nom}</h3>
+                  {l.surnom && (
+                    <span className="log-phare__alias">
+                      appelé aussi <strong>{l.surnom}</strong>
+                    </span>
+                  )}
                 </div>
 
+                {l.pitch && <p className="log-phare__pitch">{l.pitch}</p>}
+
                 {l.explication && (
-                  <p className="logiciel-vedette-explication">{l.explication}</p>
+                  <p className="log-phare__texte">{l.explication}</p>
                 )}
 
                 {l.publicCible && (
-                  <div className="logiciel-vedette-cible">
-                    <strong>Conçu pour :</strong> {l.publicCible}
-                  </div>
+                  <p className="log-phare__cible">
+                    <strong>Destiné aux :</strong> {l.publicCible}
+                  </p>
                 )}
-
-                {Array.isArray(l.specifications) &&
-                  l.specifications.length > 0 && (
-                    <div className="logiciel-specs-grille">
-                      {l.specifications.map((s, idx) => (
-                        <div key={idx} className="logiciel-spec-item">
-                          <span className="logiciel-spec-label">{s.label}</span>
-                          <strong className="logiciel-spec-valeur">
-                            {s.valeur}
-                          </strong>
-                        </div>
-                      ))}
-                    </div>
-                  )}
               </div>
 
-              {/* Modules d'ingénierie détaillés */}
-              {Array.isArray(l.modulesDetailles) &&
-                l.modulesDetailles.length > 0 && (
-                  <div className="logiciel-vedette-modules-bloc">
-                    <div className="logiciel-sous-entete">
-                      Architecture &amp; 4 modules intégrés au poste Desktop
+              {modules.length > 0 && (
+                <div className="log-phare__modules">
+                  {modules.map((m, idx) => (
+                    <div key={idx} className="log-phare__module">
+                      <span className="log-phare__num">0{idx + 1}</span>
+                      <h4>{m.titre}</h4>
+                      <p>{m.description}</p>
                     </div>
-                    <div className="logiciel-vedette-modules">
-                      {l.modulesDetailles.map((m, idx) => (
-                        <div key={idx} className="logiciel-module-carte">
-                          <div className="logiciel-module-num">
-                            MODULE 0{idx + 1}
-                          </div>
-                          <h4>{m.titre}</h4>
-                          <p>{m.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-            </div>
-
-            {/* Liste synthétique des capacités techniques */}
-            {Array.isArray(l.fonctionnalites) &&
-              l.fonctionnalites.length > 0 && (
-                <div className="logiciel-vedette-fonc-wrap">
-                  <div className="logiciel-sous-entete">
-                    Capacités clés incluses dans la licence
-                  </div>
-                  <ul className="logiciel-vedette-fonc">
-                    {l.fonctionnalites.map((f, idx) => (
-                      <li key={idx}>
-                        <span className="logiciel-check" aria-hidden="true">
-                          ✓
-                        </span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  ))}
                 </div>
               )}
+            </div>
 
-            {/* Pied d'action & licence */}
-            <div className="logiciel-vedette-pied">
-              <div className="logiciel-vedette-tarif">
-                <span className="logiciel-tarif-etiquette">
-                  Acquisition &amp; déploiement
-                </span>
-                <div className="logiciel-tarif-ligne">
-                  {aPrixExplicite ? (
-                    <>
-                      <strong className="logiciel-vedette-montant">
-                        {Number(l.prix).toLocaleString('fr-FR')}{' '}
-                        {l.devise || 'USD'}
-                      </strong>
-                      {l.typePrix && (
-                        <span className="logiciel-vedette-typeprix">
-                          / {l.typePrix}
-                        </span>
-                      )}
-                    </>
-                  ) : (
-                    <strong className="logiciel-vedette-montant">
-                      Sur devis
-                    </strong>
+            {(specs.length > 0 || fonc.length > 0) && (
+              <details className="log-phare__details">
+                <summary>
+                  Fiche technique complète — Spécifications Desktop &amp;
+                  capacités incluses
+                </summary>
+                <div className="log-phare__details-corps">
+                  {specs.length > 0 && (
+                    <div className="log-phare__specs">
+                      {specs.map((s, idx) => (
+                        <div key={idx} className="log-phare__spec">
+                          <span>{s.label}</span>
+                          <strong>{s.valeur}</strong>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {fonc.length > 0 && (
+                    <ul className="log-liste log-liste--clair">
+                      {fonc.map((f, idx) => (
+                        <li key={idx}>{f}</li>
+                      ))}
+                    </ul>
                   )}
                 </div>
+              </details>
+            )}
+
+            <div className="log-phare__pied">
+              <div className="log-phare__tarif">
+                {aPrixExplicite ? (
+                  <>
+                    <strong>
+                      {Number(l.prix).toLocaleString('fr-FR')}{' '}
+                      {l.devise || 'USD'}
+                    </strong>
+                    {l.typePrix && <span>/ {l.typePrix}</span>}
+                  </>
+                ) : (
+                  <strong>Sur devis</strong>
+                )}
               </div>
 
-              <div className="logiciel-vedette-actions">
+              <div className="log-phare__actions">
                 <a
                   href="#contact"
                   className="btn btn--accent"
                   onClick={() => demanderDemo(nomComplet, l.plateforme)}
                 >
-                  {texteBouton} · {l.nom}
-                  {l.surnom ? ` (${l.surnom})` : ''} ↗
+                  {texteBouton} · {l.nom} ↗
                 </a>
                 <a
                   href="#contact"
                   className="btn btn--contour-clair"
                   onClick={() =>
                     demanderDemo(
-                      `${nomComplet} — Licence multi-postes / Bureau d'études`,
+                      `${nomComplet} — Devis bureau d'études`,
                       l.plateforme
                     )
                   }
@@ -251,12 +205,11 @@ export default function VitrineLogiciels({
         );
       })}
 
-      {/* Grille harmonisée des autres logiciels (Smart Booking, Klaso, SAFISAHA, LITO FINANCE, Youpendimmoselect…) */}
-      {standards.length > 0 && (
-        <div className="logiciels-grille">
+      {/* Grille structurée 3 colonnes (Smart Booking, Klaso, SAFISAHA, LITO FINANCE, Youpendimmoselect + Sur mesure) */}
+      {(standards.length > 0 || filtre === 'tous') && (
+        <div className="log-grille">
           {standards.map((l) => {
             const nomComplet = l.surnom ? `${l.nom} (${l.surnom})` : l.nom;
-            const typePlat = l.typePlateforme || 'web';
             const aPrixExplicite =
               l.prix !== null &&
               l.prix !== undefined &&
@@ -264,77 +217,61 @@ export default function VitrineLogiciels({
             const toutesFonc = Array.isArray(l.fonctionnalites)
               ? l.fonctionnalites
               : [];
-            const foncPrincipales = toutesFonc.slice(0, 4);
-            const foncSupplementaires = toutesFonc.slice(4);
+            const foncCourtes = toutesFonc.slice(0, 3);
+            const foncReste = toutesFonc.slice(3);
             const modules = Array.isArray(l.modulesDetailles)
               ? l.modulesDetailles
               : [];
-            const aDetails = modules.length > 0 || foncSupplementaires.length > 0;
 
             return (
-              <article
-                key={l.id}
-                className={`logiciel-carte logiciel-plat-${typePlat}`}
-              >
-                <div className="logiciel-carte-meta">
-                  <span className={`logiciel-plat-badge plat-${typePlat}`}>
-                    {l.plateforme || libellePlateformeCourt(typePlat)}
+              <article key={l.id} className="log-carte">
+                <div className="log-carte__meta">
+                  <span className="log-carte__plat">
+                    {etiquettePlateforme(l)}
                   </span>
                   {l.categorie && (
-                    <span className="logiciel-cat-texte">{l.categorie}</span>
+                    <span className="log-carte__cat">{l.categorie}</span>
                   )}
                 </div>
 
-                <div className="logiciel-entete">
-                  <span className="logiciel-icone" aria-hidden="true">
-                    {l.icone || '💾'}
-                  </span>
-                  <div className="logiciel-titres">
-                    <div className="logiciel-nom-ligne">
-                      <h3>{l.nom}</h3>
-                      {l.surnom && (
-                        <span className="logiciel-surnom-badge">
-                          {l.surnom}
-                        </span>
-                      )}
-                    </div>
-                    {l.pitch && <p className="logiciel-pitch">{l.pitch}</p>}
-                  </div>
+                <div className="log-carte__entete">
+                  <h3>{l.nom}</h3>
+                  {l.surnom && (
+                    <span className="log-carte__alias">{l.surnom}</span>
+                  )}
                 </div>
 
+                {l.pitch && <p className="log-carte__pitch">{l.pitch}</p>}
+
                 {l.explication && (
-                  <p className="logiciel-explication">{l.explication}</p>
+                  <p className="log-carte__texte">{l.explication}</p>
                 )}
 
-                {foncPrincipales.length > 0 && (
-                  <ul className="logiciel-fonc">
-                    {foncPrincipales.map((f, idx) => (
+                {foncCourtes.length > 0 && (
+                  <ul className="log-liste">
+                    {foncCourtes.map((f, idx) => (
                       <li key={idx}>{f}</li>
                     ))}
                   </ul>
                 )}
 
-                {aDetails && (
-                  <details className="logiciel-accordeon">
+                {(modules.length > 0 || foncReste.length > 0) && (
+                  <details className="log-details">
                     <summary>
                       {modules.length > 0
-                        ? `Voir les ${modules.length} modules détaillés`
-                        : 'Plus de fonctionnalités'}
+                        ? `Détail des ${modules.length} modules`
+                        : 'Voir plus de détails'}
                     </summary>
-                    <div className="logiciel-accordeon-corps">
-                      {modules.length > 0 && (
-                        <div className="logiciel-mini-modules">
-                          {modules.map((m, idx) => (
-                            <div key={idx} className="logiciel-mini-module">
-                              <strong>{m.titre}</strong>
-                              <span>{m.description}</span>
-                            </div>
-                          ))}
+                    <div className="log-details__corps">
+                      {modules.map((m, idx) => (
+                        <div key={idx} className="log-details__mod">
+                          <strong>{m.titre}</strong>
+                          <span>{m.description}</span>
                         </div>
-                      )}
-                      {foncSupplementaires.length > 0 && (
-                        <ul className="logiciel-fonc logiciel-fonc-plus">
-                          {foncSupplementaires.map((f, idx) => (
+                      ))}
+                      {foncReste.length > 0 && (
+                        <ul className="log-liste">
+                          {foncReste.map((f, idx) => (
                             <li key={idx}>{f}</li>
                           ))}
                         </ul>
@@ -343,8 +280,8 @@ export default function VitrineLogiciels({
                   </details>
                 )}
 
-                <div className="logiciel-pied">
-                  <div className="logiciel-prix">
+                <div className="log-carte__pied">
+                  <div className="log-carte__prix">
                     {aPrixExplicite ? (
                       <>
                         <strong>
@@ -356,7 +293,7 @@ export default function VitrineLogiciels({
                     ) : (
                       <>
                         <strong>Sur devis</strong>
-                        <span>Démo &amp; licence adaptée</span>
+                        <span>Licence &amp; déploiement</span>
                       </>
                     )}
                   </div>
@@ -371,39 +308,58 @@ export default function VitrineLogiciels({
               </article>
             );
           })}
+
+          {/* 6e carte : Développement sur mesure (équilibre parfait 3x2) */}
+          {filtre === 'tous' && (
+            <article className="log-carte log-carte--mesure">
+              <div className="log-carte__meta">
+                <span className="log-carte__plat">Sur mesure · LK-TECH</span>
+                <span className="log-carte__cat">Desktop · Web · Mobile</span>
+              </div>
+
+              <div className="log-carte__entete">
+                <h3>Logiciel sur mesure</h3>
+              </div>
+
+              <p className="log-carte__pitch">
+                Conception d&apos;applications propriétaires adaptées à vos
+                opérations
+              </p>
+
+              <p className="log-carte__texte">
+                Un cahier des charges spécifique ? Nos ingénieurs conçoivent et
+                déploient votre solution Desktop, Web App, Mobile App (Android
+                &amp; iOS) ou ERP interne clé en main.
+              </p>
+
+              <ul className="log-liste">
+                <li>Analyse métier, maquettage et architecture dédiée</li>
+                <li>Mode hors-ligne, Mobile Money &amp; intégrations API</li>
+                <li>Formation de vos équipes et support technique local</li>
+              </ul>
+
+              <div className="log-carte__pied">
+                <div className="log-carte__prix">
+                  <strong>Sur étude</strong>
+                  <span>Devis personnalisé</span>
+                </div>
+                <a
+                  href="#contact"
+                  className="btn btn--petit"
+                  onClick={() =>
+                    demanderDemo(
+                      'Conception de logiciel sur mesure (Desktop / Web App / Mobile App)',
+                      'Sur mesure'
+                    )
+                  }
+                >
+                  Nous contacter →
+                </a>
+              </div>
+            </article>
+          )}
         </div>
       )}
-
-      {/* Bannière Logiciel sur mesure */}
-      <div className="logiciels-sur-mesure">
-        <div className="logiciels-sur-mesure-texte">
-          <span className="logiciels-sur-mesure-kicker">
-            INGÉNIERIE LOGICIELLE SUR MESURE
-          </span>
-          <h3>
-            Besoin d&apos;un logiciel propriétaire adapté à vos processus
-            internes ?
-          </h3>
-          <p>
-            Notre équipe conçoit et déploie vos{' '}
-            <strong>applications Desktop</strong>, <strong>Web Apps</strong>,{' '}
-            <strong>Mobile Apps (Android &amp; iOS)</strong> et ERP métiers avec
-            formation des équipes et support technique local.
-          </p>
-        </div>
-        <a
-          href="#contact"
-          className="btn btn--accent"
-          onClick={() =>
-            demanderDemo(
-              'Conception de logiciel sur mesure (Desktop / Web App / Mobile App)',
-              'Sur mesure'
-            )
-          }
-        >
-          Parler à un ingénieur logiciel →
-        </a>
-      </div>
     </div>
   );
 }

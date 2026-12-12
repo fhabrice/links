@@ -6,7 +6,7 @@ $ok = $token ? lk_store()->verifierEmail($token) : false;
 $base = base_url();
 ?>
 <!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Vérification</title>
-<link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css"><link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126-footer-fix"><link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>"><link rel="stylesheet" href="<?= e(asset_url('assets/css/refonte.css')) ?>"><link rel="stylesheet" href="<?= e(asset_url('assets/css/responsive.css')) ?>">
 </head><body>
 <div style="min-height:100vh;display:grid;place-items:center;padding:clamp(1rem,4vw,2rem);background:#f1f5f9">
 <div style="background:#fff;padding:clamp(1rem,4vw,2rem);border-radius:16px;width:min(420px,100%);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08)">

@@ -84,9 +84,9 @@ $polesRecrutement = [
   <meta name="theme-color" content="#16233F">
   <link rel="icon" type="image/svg+xml" href="<?= $base ?>/assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="<?= $base ?>/assets/img/logo.svg">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css?v=20261126">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126">
-<link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
+  <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>">
+  <link rel="stylesheet" href="<?= e(asset_url('assets/css/refonte.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/responsive.css')) ?>">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
@@ -526,7 +526,7 @@ $polesRecrutement = [
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>window.LK_BASE = "<?= $base ?>"; window.LK_SECOURS = "<?= $base ?>/assets/data/site.json";</script>
   <script src="<?= $base ?>/assets/i18n/traductions.js?v=20261126"></script>
-  <script src="<?= $base ?>/assets/js/site.js?v=20261126"></script>
+  <script src="<?= e(asset_url('assets/js/site.js')) ?>"></script>
   <script src="<?= $base ?>/assets/js/candidature.js?v=20261126-cv"></script>
 </body>
 </html>
