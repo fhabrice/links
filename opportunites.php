@@ -11,10 +11,10 @@ if ($filtre) $annonces = array_filter($annonces, fn($a)=>($a['type']??'')===$fil
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Opportunités — LK-TECH</title>
-<link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css?v=20261126">
-<link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/refonte.css')) ?>">
 <style>.badge{font-size:.7rem;padding:.25rem .6rem;border-radius:999px;font-weight:800;text-transform:uppercase}.badge-projet{background:#dbeafe;color:#1e40af}.badge-emploi{background:#dcfce7;color:#166534}.badge-service{background:#fef3c7;color:#92400e}</style>
-<link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/responsive.css')) ?>">
 </head>
 <body>
 <header style="background:#fff;border-bottom:1px solid #e2e8f0;padding:1rem">

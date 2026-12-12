@@ -9,9 +9,9 @@ $identite = lk_store()->contenu()['identite'] ?? [];
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connexion — <?= htmlspecialchars($identite['nom']??'LK-TECH',ENT_QUOTES,'UTF-8') ?></title>
-<link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css">
-<link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126-footer-fix">
-<link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/refonte.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/responsive.css')) ?>">
 </head>
 <body>
 <div style="min-height:100vh;display:grid;place-items:center;padding:clamp(1rem,4vw,2rem);background:#f1f5f9">

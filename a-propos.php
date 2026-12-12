@@ -30,9 +30,9 @@ $reglages = lk_store()->reglages();
   <link rel="canonical" href="https://www.linksmartec.com/a-propos.php">
   <link rel="icon" type="image/svg+xml" href="<?= $base ?>/assets/img/favicon.svg" id="favicon">
   <link rel="apple-touch-icon" href="<?= $base ?>/assets/img/logo.svg">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css?v=20261126">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126">
-<link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
+  <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>">
+  <link rel="stylesheet" href="<?= e(asset_url('assets/css/refonte.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/responsive.css')) ?>">
 </head>
 <body>
 
@@ -202,6 +202,6 @@ $reglages = lk_store()->reglages();
   <script>window.LK_BASE = "<?= $base ?>";</script>
   <script>window.LK_SECOURS = "<?= $base ?>/assets/data/site.json";</script>
   <script src="<?= $base ?>/assets/i18n/traductions.js?v=20261126"></script>
-  <script src="<?= $base ?>/assets/js/site.js?v=20261126"></script>
+  <script src="<?= e(asset_url('assets/js/site.js')) ?>"></script>
 </body>
 </html>

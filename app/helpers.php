@@ -29,6 +29,15 @@ function base_url(): string
     return $base;
 }
 
+/** Génère l'URL d'un fichier statique avec version automatique (anti-cache navigateur/CDN). */
+function asset_url(string $chemin): string
+{
+    $rel = '/' . ltrim($chemin, '/');
+    $fichier = dirname(__DIR__) . $rel;
+    $ver = is_file($fichier) ? (string) filemtime($fichier) : '20261212-4';
+    return base_url() . $rel . '?v=' . $ver;
+}
+
 /** Envoie une réponse JSON puis s'arrête. */
 function repondre_json($donnees, int $code = 200, array $entetes = []): void
 {
