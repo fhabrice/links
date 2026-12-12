@@ -1523,3 +1523,205 @@ body:has(.barre-appel) { padding-bottom: 78px; }
 .pied__invitation { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,.15); }
 .pied__invitation h2 { color: #fff; font-size: clamp(1.3rem, 3vw, 1.8rem); }
 .pied__invitation p { margin-top: .5rem; color: #b7c5d9; }
+
+
+/* =====================================================================
+   SYSTÈME 3D INSTITUTIONNEL LK-TECH (Hero 3D + Cartes Tilt + Scroll 3D)
+   ===================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero > .conteneur,
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-visuel {
+  position: relative;
+}
+
+.hero-visuel-badge3d {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+  background: rgba(15, 25, 45, 0.92);
+  border: 1px solid rgba(126, 226, 168, 0.38);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1.05rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.hero-visuel-badge3d strong {
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+
+.hero-visuel-badge3d__signe {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  color: #ffffff;
+  padding-right: 0.75rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  flex: none;
+}
+
+.hero-visuel-badge3d__signe span {
+  color: #7ee2a8;
+}
+
+@media (max-width: 620px) {
+  .hero-visuel-badge3d {
+    position: static;
+    max-width: 100%;
+    margin-top: 0.75rem;
+  }
+}
+
+/* Inclinaison 3D interactive & reflet spéculaire sur pointeur fin */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  .lk-tilt-3d {
+    --lk-rx: 0deg;
+    --lk-ry: 0deg;
+    --lk-tz: 0px;
+    --lk-parallaxe-y: 0px;
+    --lk-gx: 50%;
+    --lk-gy: 50%;
+    position: relative;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transform: perspective(1080px)
+      translate3d(0, var(--lk-parallaxe-y, 0px), var(--lk-tz, 0px))
+      rotateX(var(--lk-rx, 0deg))
+      rotateY(var(--lk-ry, 0deg));
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .lk-tilt-3d.lk-tilt-actif {
+    will-change: transform;
+    z-index: 3;
+  }
+
+  /* Reflet spéculaire dynamique suivant le curseur */
+  .lk-tilt-3d:not(.hero__visuel):not(.hero-visuel):not(.presentation__image):not(.apropos-visuel)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    background: radial-gradient(
+      380px circle at var(--lk-gx, 50%) var(--lk-gy, 50%),
+      rgba(46, 158, 91, 0.11),
+      rgba(255, 255, 255, 0.28) 38%,
+      transparent 72%
+    );
+  }
+
+  .log-phare.lk-tilt-3d::after,
+  .cand-accueil-cta.lk-tilt-3d::after,
+  .hero-specialite.lk-tilt-3d::after,
+  .appel__inner.lk-tilt-3d::after {
+    background: radial-gradient(
+      460px circle at var(--lk-gx, 50%) var(--lk-gy, 50%),
+      rgba(126, 226, 168, 0.16),
+      rgba(255, 255, 255, 0.05) 40%,
+      transparent 72%
+    );
+  }
+
+  .lk-tilt-3d.lk-tilt-actif::after {
+    opacity: 1;
+  }
+
+  /* Ombre portée 3D amplifiée au survol */
+  .carte.lk-tilt-actif,
+  .specialite.lk-tilt-actif,
+  .carte-service.lk-tilt-actif,
+  .etape.lk-tilt-actif,
+  .log-carte.lk-tilt-actif,
+  .cand-pole.lk-tilt-actif,
+  .cand-avantage.lk-tilt-actif,
+  .info-bloc.lk-tilt-actif {
+    box-shadow: 0 20px 42px rgba(22, 35, 63, 0.11), 0 4px 12px rgba(46, 158, 91, 0.08);
+    border-color: rgba(46, 158, 91, 0.45);
+  }
+
+  .log-phare.lk-tilt-actif {
+    box-shadow: 0 24px 54px rgba(10, 18, 34, 0.28), 0 0 0 1px rgba(126, 226, 168, 0.28);
+  }
+
+  /* Relief interne en profondeur Z (éléments flottant au-dessus du plan de la carte) */
+  .lk-tilt-3d .hero__visuel-note,
+  .lk-tilt-3d .hero-visuel-badge3d,
+  .lk-tilt-3d .presentation__cartouche {
+    transform: translateZ(26px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .lk-tilt-3d .specialite__icone,
+  .lk-tilt-3d .icone,
+  .lk-tilt-3d .cand-pole__icone,
+  .lk-tilt-3d .cand-avantage__icone,
+  .lk-tilt-3d .hero-specialite-icone,
+  .lk-tilt-3d .etape__num,
+  .lk-tilt-3d .stat .valeur {
+    transform: translateZ(18px);
+    transition: transform 0.25s ease;
+  }
+
+  .log-phare.lk-tilt-3d .log-phare__module {
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+
+  .log-phare.lk-tilt-3d .log-phare__module:hover {
+    transform: translateZ(14px);
+    border-color: rgba(126, 226, 168, 0.42);
+    background: rgba(255, 255, 255, 0.085);
+  }
+}
+
+/* Élévation architecturale sobre du formulaire de contact */
+#contact .formulaire {
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+}
+
+/* Apparition 3D au défilement (uniquement si mouvement autorisé et JS initialisé) */
+@media (prefers-reduced-motion: no-preference) {
+  html.lk-3d-pret .lk-reveal-3d:not(.lk-3d-visible) {
+    opacity: 0;
+    transform: perspective(1080px) translate3d(0, 26px, -32px) rotateX(5.5deg);
+  }
+
+  html.lk-3d-pret .lk-reveal-3d.lk-3d-visible:not(.lk-tilt-actif) {
+    opacity: 1;
+    transition:
+      opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--lk-delai, 0ms),
+      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--lk-delai, 0ms),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+}
