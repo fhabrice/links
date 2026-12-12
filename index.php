@@ -210,57 +210,270 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
     </div>
   </section>
 
-  <!-- ============================== BOUTIQUE ============================ -->
-  <section class="section section--gris" id="logiciels">
+  <!-- ============================== VITRINE LOGICIELLE ============================ -->
+  <section class="section section--gris section-logiciels" id="logiciels">
     <div class="conteneur">
       <?php
         $logiciels = $contenu['logiciels'] ?? [];
-        if (empty($logiciels['liste'])) {
+        $itemsBruts = $logiciels['items'] ?? ($logiciels['liste'] ?? []);
+        if (empty($itemsBruts)) {
             $def = @json_decode((string) @file_get_contents(__DIR__ . '/app/defaults.json'), true);
             if (!empty($def['contenu']['logiciels'])) {
                 $logiciels = $def['contenu']['logiciels'];
+                $itemsBruts = $logiciels['items'] ?? [];
             }
         }
-        $listeLogiciels = array_values(array_filter($logiciels['liste'] ?? [], fn($l) => !empty($l['actif'])));
+        $listeLogiciels = array_values(array_filter(
+            is_array($itemsBruts) ? $itemsBruts : [],
+            fn($l) => is_array($l) && ($l['actif'] ?? true) !== false
+        ));
+        $vedettesLogiciels = array_values(array_filter($listeLogiciels, fn($l) => !empty($l['vedette'])));
+        $standardsLogiciels = array_values(array_filter($listeLogiciels, fn($l) => empty($l['vedette'])));
+        $texteBtnLogiciel = $logiciels['texteBouton'] ?? 'Demander une démo';
+
+        $nbDesktop = count(array_filter($listeLogiciels, fn($l) => ($l['typePlateforme'] ?? 'web') === 'desktop'));
+        $nbWebMobile = count(array_filter($listeLogiciels, fn($l) => ($l['typePlateforme'] ?? 'web') === 'web-mobile'));
+        $nbWeb = count(array_filter($listeLogiciels, fn($l) => ($l['typePlateforme'] ?? 'web') === 'web'));
       ?>
       <div class="section__entete">
-        <p class="section__sur">SOLUTIONS LOGICIELLES <span class="section__trait"></span> 05</p>
-        <h2 class="section__titre"><?= e($logiciels['titre'] ?? 'Nos logiciels') ?></h2>
-        <p class="section__texte"><?= e($logiciels['sousTitre'] ?? 'Des logiciels conçus par LK-TECH pour simplifier la gestion de votre entreprise') ?></p>
+        <p class="section__sur">ÉDITION LOGICIELLE LK-TECH <span class="section__trait"></span> 05</p>
+        <h2 class="section__titre"><?= e($logiciels['titre'] ?? 'Nos solutions logicielles') ?></h2>
+        <p class="section__texte"><?= e($logiciels['sousTitre'] ?? "Applications Desktop d'ingénierie, Web Apps, Mobile Apps et plateformes métiers conçues et développées par LK-TECH.") ?></p>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:32px;">
-        <?php foreach ($listeLogiciels as $log): ?>
-          <article class="carte" style="display:flex;flex-direction:column;justify-content:space-between;background:#fff;border-radius:16px;padding:24px;border:1px solid rgba(15,23,42,.08);box-shadow:0 8px 24px rgba(15,23,42,.04);">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-                <span style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#0284c7;background:#e0f2fe;padding:4px 10px;border-radius:999px;"><?= e($log['categorie'] ?? 'Logiciel') ?></span>
-                <?php if (!empty($log['badge'])): ?>
-                  <span style="font-size:.75rem;font-weight:600;color:#475569;"><?= e($log['badge']) ?></span>
+      <div class="vitrine-logiciels" id="vitrine-logiciels">
+        <!-- Filtres par plateforme -->
+        <div class="logiciels-filtres" role="tablist" aria-label="Filtrer les logiciels par plateforme">
+          <button type="button" role="tab" aria-selected="true" class="logiciels-filtre-btn actif" data-filtre-logiciel="tous">
+            <span class="logiciels-filtre-icone" aria-hidden="true">✦</span>
+            <span>Tout le catalogue</span>
+            <span class="logiciels-filtre-compteur"><?= count($listeLogiciels) ?></span>
+          </button>
+          <?php if ($nbDesktop > 0): ?>
+          <button type="button" role="tab" aria-selected="false" class="logiciels-filtre-btn" data-filtre-logiciel="desktop">
+            <span class="logiciels-filtre-icone" aria-hidden="true">🖥️</span>
+            <span>Logiciels Desktop</span>
+            <span class="logiciels-filtre-compteur"><?= $nbDesktop ?></span>
+          </button>
+          <?php endif; ?>
+          <?php if ($nbWebMobile > 0): ?>
+          <button type="button" role="tab" aria-selected="false" class="logiciels-filtre-btn" data-filtre-logiciel="web-mobile">
+            <span class="logiciels-filtre-icone" aria-hidden="true">📱</span>
+            <span>Web App &amp; Mobile App</span>
+            <span class="logiciels-filtre-compteur"><?= $nbWebMobile ?></span>
+          </button>
+          <?php endif; ?>
+          <?php if ($nbWeb > 0): ?>
+          <button type="button" role="tab" aria-selected="false" class="logiciels-filtre-btn" data-filtre-logiciel="web">
+            <span class="logiciels-filtre-icone" aria-hidden="true">🌐</span>
+            <span>Plateformes Web &amp; Cloud</span>
+            <span class="logiciels-filtre-compteur"><?= $nbWeb ?></span>
+          </button>
+          <?php endif; ?>
+        </div>
+
+        <!-- Fiche Phare ultra-détaillée (ex. Stricto · MEGASTRUCTURE) -->
+        <?php foreach ($vedettesLogiciels as $log):
+          $typePlat = $log['typePlateforme'] ?? 'desktop';
+          $nomComplet = !empty($log['surnom']) ? ($log['nom'] . ' (' . $log['surnom'] . ')') : ($log['nom'] ?? '');
+          $prixNum = (float) ($log['prix'] ?? 0);
+          $deviseLog = $log['devise'] ?? 'USD';
+        ?>
+        <article class="logiciel-vedette" data-plateforme-item="<?= e($typePlat) ?>">
+          <div class="logiciel-vedette-ruban">
+            <div class="logiciel-vedette-badges">
+              <span class="logiciel-tag logiciel-tag-desktop">🖥️ <?= e($log['plateforme'] ?? 'Logiciel Desktop') ?></span>
+              <?php if (!empty($log['categorie'])): ?>
+                <span class="logiciel-tag logiciel-tag-cat"><?= e($log['categorie']) ?></span>
+              <?php endif; ?>
+              <?php if (!empty($log['badge'])): ?>
+                <span class="logiciel-tag logiciel-tag-or">★ <?= e($log['badge']) ?></span>
+              <?php endif; ?>
+            </div>
+            <span class="logiciel-vedette-dispo">Exécution locale haute performance · 100 % Hors-ligne</span>
+          </div>
+
+          <div class="logiciel-vedette-corps">
+            <div class="logiciel-vedette-presentation">
+              <div class="logiciel-vedette-identite">
+                <span class="logiciel-vedette-icone" aria-hidden="true"><?= e($log['icone'] ?? '🏛️') ?></span>
+                <div>
+                  <div class="logiciel-vedette-titres">
+                    <h3 class="logiciel-vedette-nom"><?= e($log['nom'] ?? '') ?></h3>
+                    <?php if (!empty($log['surnom'])): ?>
+                      <span class="logiciel-alias-pill">appelé aussi <strong><?= e($log['surnom']) ?></strong></span>
+                    <?php endif; ?>
+                  </div>
+                  <?php $pitchLog = $log['pitch'] ?? ($log['resume'] ?? ''); ?>
+                  <?php if ($pitchLog !== ''): ?>
+                    <p class="logiciel-vedette-pitch"><?= e($pitchLog) ?></p>
+                  <?php endif; ?>
+                </div>
+              </div>
+
+              <?php if (!empty($log['explication'])): ?>
+                <p class="logiciel-vedette-explication"><?= e($log['explication']) ?></p>
+              <?php endif; ?>
+
+              <?php if (!empty($log['publicCible'])): ?>
+                <div class="logiciel-vedette-cible">
+                  <strong>Conçu pour :</strong> <?= e($log['publicCible']) ?>
+                </div>
+              <?php endif; ?>
+
+              <?php if (!empty($log['specifications']) && is_array($log['specifications'])): ?>
+                <div class="logiciel-specs-grille">
+                  <?php foreach ($log['specifications'] as $spec): ?>
+                    <div class="logiciel-spec-item">
+                      <span class="logiciel-spec-label"><?= e($spec['label'] ?? '') ?></span>
+                      <strong class="logiciel-spec-valeur"><?= e($spec['valeur'] ?? '') ?></strong>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+            </div>
+
+            <?php if (!empty($log['modulesDetailles']) && is_array($log['modulesDetailles'])): ?>
+              <div class="logiciel-vedette-modules-bloc">
+                <div class="logiciel-sous-entete">Architecture &amp; modules intégrés au poste Desktop</div>
+                <div class="logiciel-vedette-modules">
+                  <?php foreach ($log['modulesDetailles'] as $idx => $mod): ?>
+                    <div class="logiciel-module-carte">
+                      <div class="logiciel-module-num">0<?= $idx + 1 ?></div>
+                      <h4><?= e($mod['titre'] ?? '') ?></h4>
+                      <p><?= e($mod['description'] ?? '') ?></p>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            <?php endif; ?>
+          </div>
+
+          <?php if (!empty($log['fonctionnalites']) && is_array($log['fonctionnalites'])): ?>
+            <div class="logiciel-vedette-fonc-wrap">
+              <div class="logiciel-sous-entete">Capacités clés incluses dans la licence</div>
+              <ul class="logiciel-vedette-fonc">
+                <?php foreach ($log['fonctionnalites'] as $f): ?>
+                  <li><span class="logiciel-check" aria-hidden="true">✓</span><span><?= e($f) ?></span></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+          <?php endif; ?>
+
+          <div class="logiciel-vedette-pied">
+            <div class="logiciel-vedette-tarif">
+              <span class="logiciel-tarif-etiquette">Acquisition &amp; déploiement</span>
+              <div class="logiciel-tarif-ligne">
+                <?php if ($prixNum > 0): ?>
+                  <strong class="logiciel-vedette-montant"><?= number_format($prixNum, 0, ',', ' ') ?> <?= e($deviseLog) ?></strong>
+                  <?php if (!empty($log['typePrix'])): ?>
+                    <span class="logiciel-vedette-typeprix">/ <?= e($log['typePrix']) ?></span>
+                  <?php endif; ?>
+                <?php else: ?>
+                  <strong class="logiciel-vedette-montant">Sur devis</strong>
                 <?php endif; ?>
               </div>
-              <h3 style="margin:0 0 8px;font-size:1.25rem;color:#0f172a;"><?= e($log['nom'] ?? '') ?></h3>
-              <p style="margin:0 0 12px;font-weight:600;color:#334155;font-size:.95rem;"><?= e($log['resume'] ?? '') ?></p>
-              <p style="margin:0 0 16px;color:#475569;font-size:.9rem;line-height:1.55;"><?= e($log['explication'] ?? '') ?></p>
+            </div>
+
+            <div class="logiciel-vedette-actions">
+              <a href="#contact" class="btn btn--accent" data-demo-logiciel="<?= e($nomComplet) ?>" data-demo-plateforme="<?= e($log['plateforme'] ?? '') ?>">
+                <?= e($texteBtnLogiciel) ?> · <?= e($nomComplet) ?> ↗
+              </a>
+              <a href="#contact" class="btn btn--contour-clair" data-demo-logiciel="<?= e($nomComplet . " — Licence Bureau d'études") ?>" data-demo-plateforme="<?= e($log['plateforme'] ?? '') ?>">
+                Devis bureau d'études
+              </a>
+            </div>
+          </div>
+        </article>
+        <?php endforeach; ?>
+
+        <!-- Grille des logiciels (Smart Booking, Klaso, GomaGest Pro, BatiSuivi, SolarWatch…) -->
+        <div class="logiciels-grille">
+          <?php foreach ($standardsLogiciels as $log):
+            $typePlat = $log['typePlateforme'] ?? 'web';
+            $nomComplet = !empty($log['surnom']) ? ($log['nom'] . ' (' . $log['surnom'] . ')') : ($log['nom'] ?? '');
+            $prixNum = (float) ($log['prix'] ?? 0);
+            $deviseLog = $log['devise'] ?? 'USD';
+            $pitchLog = $log['pitch'] ?? ($log['resume'] ?? '');
+          ?>
+            <article class="logiciel-carte logiciel-plat-<?= e($typePlat) ?>" data-plateforme-item="<?= e($typePlat) ?>">
+              <div class="logiciel-carte-meta">
+                <span class="logiciel-plat-badge plat-<?= e($typePlat) ?>">
+                  <?= e($log['plateforme'] ?? ($typePlat === 'desktop' ? '🖥️ Desktop' : ($typePlat === 'web-mobile' ? '📱 Web App & Mobile App' : '🌐 Application Web'))) ?>
+                </span>
+                <?php if (!empty($log['categorie'])): ?>
+                  <span class="logiciel-cat-texte"><?= e($log['categorie']) ?></span>
+                <?php endif; ?>
+              </div>
+
+              <div class="logiciel-entete">
+                <span class="logiciel-icone" aria-hidden="true"><?= e($log['icone'] ?? '💾') ?></span>
+                <div class="logiciel-titres">
+                  <div class="logiciel-nom-ligne">
+                    <h3><?= e($log['nom'] ?? '') ?></h3>
+                    <?php if (!empty($log['surnom'])): ?>
+                      <span class="logiciel-surnom-badge"><?= e($log['surnom']) ?></span>
+                    <?php endif; ?>
+                  </div>
+                  <?php if ($pitchLog !== ''): ?>
+                    <p class="logiciel-pitch"><?= e($pitchLog) ?></p>
+                  <?php endif; ?>
+                </div>
+              </div>
+
+              <?php if (!empty($log['explication'])): ?>
+                <p class="logiciel-explication"><?= e($log['explication']) ?></p>
+              <?php endif; ?>
+
+              <?php if (!empty($log['modulesDetailles']) && is_array($log['modulesDetailles'])): ?>
+                <div class="logiciel-mini-modules">
+                  <?php foreach ($log['modulesDetailles'] as $mod): ?>
+                    <div class="logiciel-mini-module">
+                      <strong><?= e($mod['titre'] ?? '') ?></strong>
+                      <span><?= e($mod['description'] ?? '') ?></span>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+
               <?php if (!empty($log['fonctionnalites']) && is_array($log['fonctionnalites'])): ?>
-                <ul style="margin:0 0 20px;padding-left:18px;color:#334155;font-size:.88rem;line-height:1.6;">
+                <ul class="logiciel-fonc">
                   <?php foreach ($log['fonctionnalites'] as $f): ?>
                     <li><?= e($f) ?></li>
                   <?php endforeach; ?>
                 </ul>
               <?php endif; ?>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(15,23,42,.08);">
-              <div>
-                <strong style="font-size:1.15rem;color:#0f172a;"><?= e((string)($log['prix'] ?? '0')) ?> $US</strong>
-                <?php if (!empty($log['typePrix'])): ?>
-                  <span style="display:block;font-size:.75rem;color:#64748b;"><?= e($log['typePrix']) ?></span>
-                <?php endif; ?>
+
+              <div class="logiciel-pied">
+                <div class="logiciel-prix">
+                  <?php if ($prixNum > 0): ?>
+                    <strong><?= number_format($prixNum, 0, ',', ' ') ?> <?= e($deviseLog) ?></strong>
+                    <?php if (!empty($log['typePrix'])): ?>
+                      <span><?= e($log['typePrix']) ?></span>
+                    <?php endif; ?>
+                  <?php else: ?>
+                    <strong>Sur devis</strong>
+                  <?php endif; ?>
+                </div>
+                <a href="#contact" class="btn btn--petit" data-demo-logiciel="<?= e($nomComplet) ?>" data-demo-plateforme="<?= e($log['plateforme'] ?? '') ?>">
+                  <?= e($texteBtnLogiciel) ?> ↗
+                </a>
               </div>
-              <a href="#contact" class="btn btn--petit"><?= e($logiciels['texteBouton'] ?? 'Demander une démo') ?></a>
-            </div>
-          </article>
-        <?php endforeach; ?>
+            </article>
+          <?php endforeach; ?>
+        </div>
+
+        <!-- Bannière Logiciel sur mesure -->
+        <div class="logiciels-sur-mesure">
+          <div class="logiciels-sur-mesure-texte">
+            <span class="logiciels-sur-mesure-kicker">INGÉNIERIE LOGICIELLE SUR MESURE</span>
+            <h3>Besoin d’un logiciel propriétaire adapté à vos processus internes ?</h3>
+            <p>Notre équipe conçoit et déploie vos <strong>applications Desktop</strong>, <strong>Web Apps</strong>, <strong>Mobile Apps (Android &amp; iOS)</strong> et ERP métiers avec formation des équipes et support technique local.</p>
+          </div>
+          <a href="#contact" class="btn" data-demo-logiciel="Conception de logiciel sur mesure (Desktop / Web App / Mobile App)" data-demo-plateforme="Sur mesure">
+            Parler à un ingénieur logiciel →
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -370,6 +583,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
               <label for="c-sujet">Spécialité concernée</label>
               <select id="c-sujet" name="sujet">
                 <option value="Informatique &amp; digital">Informatique &amp; digital</option>
+                <option value="Démo / Licence logicielle">Démo / Licence logicielle</option>
                 <option value="Génie Civil">Génie Civil</option>
                 <option value="Architecture &amp; Design">Architecture &amp; Design</option>
                 <option value="Énergie renouvelable">Énergie renouvelable</option>

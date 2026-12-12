@@ -119,13 +119,69 @@ final class Store
     /* Contenu du site                                                     */
     /* ------------------------------------------------------------------ */
 
+    private function completerLogiciels(array $defaut, array $fusion): array
+    {
+        $itemsDefaut = $defaut['logiciels']['items'] ?? [];
+        if (!is_array($itemsDefaut) || empty($itemsDefaut)) {
+            return $fusion;
+        }
+
+        $itemsStockes = $fusion['logiciels']['items'] ?? ($fusion['logiciels']['liste'] ?? []);
+        if (!is_array($itemsStockes) || empty($itemsStockes)) {
+            $fusion['logiciels']['items'] = $itemsDefaut;
+            return $fusion;
+        }
+
+        $supprimes = array_flip(is_array($fusion['logiciels']['supprimes'] ?? null) ? $fusion['logiciels']['supprimes'] : []);
+        $parId = [];
+        foreach ($itemsStockes as $item) {
+            if (is_array($item) && !empty($item['id'])) {
+                $parId[(string) $item['id']] = $item;
+            }
+        }
+
+        $resultat = [];
+        $idsTraites = [];
+        foreach ($itemsDefaut as $defItem) {
+            $id = (string) ($defItem['id'] ?? '');
+            if ($id === '' || isset($supprimes[$id])) {
+                continue;
+            }
+            if (isset($parId[$id])) {
+                // Complète les nouveaux champs (plateforme, modulesDetailles, surnom…) sans écraser les éditions admin
+                $resultat[] = array_merge($defItem, $parId[$id]);
+            } else {
+                $resultat[] = $defItem;
+            }
+            $idsTraites[$id] = true;
+        }
+
+        foreach ($itemsStockes as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $id = (string) ($item['id'] ?? '');
+            if ($id !== '' && isset($idsTraites[$id])) {
+                continue;
+            }
+            // Évite le doublon historique ecolesuivi désormais couvert par Klaso
+            if ($id === 'ecolesuivi') {
+                continue;
+            }
+            $resultat[] = $item;
+        }
+
+        $fusion['logiciels']['items'] = $resultat;
+        return $fusion;
+    }
+
     public function contenu(): array
     {
         $defaut = (array) ($this->defauts['contenu'] ?? []);
 
         if ($this->pdo !== null) {
             $brut = $this->lireDocument('contenu') ?? [];
-            $fusion = fusionner($defaut, $brut);
+            $fusion = $this->completerLogiciels($defaut, fusionner($defaut, $brut));
             if ($fusion !== $brut) {
                 $this->ecrireDocument('contenu', $fusion);
             }
@@ -133,7 +189,7 @@ final class Store
         }
 
         $brut = lire_json($this->dossierData . '/content.json', []);
-        $fusion = fusionner($defaut, $brut);
+        $fusion = $this->completerLogiciels($defaut, fusionner($defaut, $brut));
         if ($fusion !== $brut) {
             ecrire_json($this->dossierData . '/content.json', $fusion);
         }

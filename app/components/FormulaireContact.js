@@ -1,9 +1,33 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function FormulaireContact() {
   const [etat, setEtat] = useState({ statut: 'vide' });
+
+  useEffect(() => {
+    function surDemandeDemo(e) {
+      const nomLog = e?.detail?.nom || '';
+      const plat = e?.detail?.plateforme || '';
+      if (!nomLog) return;
+      const champSujet = document.getElementById('sujet');
+      const champMsg = document.getElementById('message');
+      const champNom = document.getElementById('nom');
+      const precisionPlat = plat ? ` (${plat})` : '';
+      if (champSujet) {
+        champSujet.value = `Démo & licence : ${nomLog}`.slice(0, 140);
+      }
+      if (champMsg && !champMsg.value.includes(nomLog)) {
+        champMsg.value = `Bonjour LK-TECH,\n\nJe souhaite planifier une démonstration et connaître les modalités d'acquisition pour « ${nomLog} »${precisionPlat}.\n\nStructure / Entreprise : \nNombre de postes ou utilisateurs : `;
+      }
+      setTimeout(() => {
+        if (champNom) champNom.focus({ preventScroll: true });
+      }, 450);
+    }
+
+    window.addEventListener('lk:demander-demo', surDemandeDemo);
+    return () => window.removeEventListener('lk:demander-demo', surDemandeDemo);
+  }, []);
 
   async function envoyer(evenement) {
     evenement.preventDefault();
