@@ -1225,7 +1225,7 @@ html:not([lang="fr"]) .hero__visuel > img { max-height: none; }
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.09);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 0.65rem 1.4rem;
 }
 
@@ -1290,7 +1290,7 @@ html:not([lang="fr"]) .hero__visuel > img { max-height: none; }
 
 .logiciels-grille {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.5rem;
 }
 
@@ -1534,6 +1534,26 @@ html:not([lang="fr"]) .hero__visuel > img { max-height: none; }
 }
 
 @media (max-width: 640px) {
+  .logiciel-vedette-corps,
+  .logiciel-vedette-ruban,
+  .logiciel-vedette-fonc-wrap,
+  .logiciel-vedette-pied,
+  .logiciel-carte,
+  .logiciels-sur-mesure {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .logiciel-vedette-identite {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .logiciel-vedette-actions .btn,
+  .logiciels-sur-mesure .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    white-space: normal;
+  }
   .logiciel-vedette-modules,
   .logiciel-specs-grille {
     grid-template-columns: 1fr;
@@ -1573,3 +1593,13 @@ html:not([lang="fr"]) .hero__visuel > img { max-height: none; }
 @media(min-width: 800px){ .barre-appel{ display:none; } }
 body:has(.barre-appel) { padding-bottom: 78px; }
 @media(min-width:800px){ body:has(.barre-appel){ padding-bottom:0; } }
+
+/* Accueil : donner une porte d'entrée à chaque public. */
+#collaborations .carte { display: flex; flex-direction: column; gap: 1rem; }
+#collaborations .carte h3 { font-size: 1.2rem; line-height: 1.35; }
+#collaborations .carte p { color: #56645f; line-height: 1.75; }
+#collaborations .lien-fleche { margin-top: auto; }
+
+.pied__invitation { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+.pied__invitation h2 { color: #fff; font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.pied__invitation p { margin-top: .5rem; color: #b7c5d9; }

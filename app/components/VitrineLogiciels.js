@@ -199,7 +199,9 @@ export default function VitrineLogiciels({
                   Acquisition &amp; déploiement
                 </span>
                 <div className="logiciel-tarif-ligne">
-                  {Number(l.prix) > 0 ? (
+                  {l.prix !== null &&
+                  l.prix !== undefined &&
+                  String(l.prix).trim() !== '' ? (
                     <>
                       <strong className="logiciel-vedette-montant">
                         {Number(l.prix).toLocaleString('fr-FR')}{' '}
@@ -310,7 +312,9 @@ export default function VitrineLogiciels({
 
                 <div className="logiciel-pied">
                   <div className="logiciel-prix">
-                    {Number(l.prix) > 0 ? (
+                    {l.prix !== null &&
+                    l.prix !== undefined &&
+                    String(l.prix).trim() !== '' ? (
                       <>
                         <strong>
                           {Number(l.prix).toLocaleString('fr-FR')}{' '}

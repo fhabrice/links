@@ -24,3 +24,6 @@ Thumbs.db
 npm-debug.log*
 .tmp/
 .cache/
+
+# Configuration privée de la messagerie PHP
+config/mail.php

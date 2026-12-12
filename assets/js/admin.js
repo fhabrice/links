@@ -24,6 +24,7 @@
       body: options.body ? JSON.stringify(options.body) : undefined
     });
     const resultat = await reponse.json().catch(() => ({}));
+    if (reponse.status === 401) window.location.replace(BASE + '/admin/connexion.php');
     if (!reponse.ok) throw new Error(resultat.erreur || `Erreur ${reponse.status}`);
     return resultat;
   }
@@ -65,25 +66,14 @@
 
   /* ------------------------------ session -------------------------------- */
 
-  async function verifierSession() {
-    try {
-      const { connecte } = await api('/api/admin/session');
-      if (connecte) await afficherAdmin();
-      else afficherConnexion();
-    } catch {
-      afficherConnexion();
+  async function initialiserAdmin() {
+    const erreur = $('#admin-chargement-erreur');
+    erreur.hidden = true;
+    try { await chargerEtat(); }
+    catch (e) {
+      $('#admin-chargement-message').textContent = 'Impossible de charger l’administration. ' + e.message;
+      erreur.hidden = false;
     }
-  }
-
-  function afficherConnexion() {
-    $('#vue-connexion').hidden = false;
-    $('#vue-admin').hidden = true;
-  }
-
-  async function afficherAdmin() {
-    $('#vue-connexion').hidden = true;
-    $('#vue-admin').hidden = false;
-    await chargerEtat();
   }
 
   async function chargerEtat() {
@@ -116,9 +106,44 @@
     remplirAPropos();
     remplirProduits();
     remplirServices();
+    remplirLogiciels();
     remplirApproche();
     remplirMessages();
     remplirReglages();
+    chargerCandidatures().catch(e => { $('#candidatures-retour').textContent = e.message; });
+  }
+
+  let candidatures = [];
+  let notifications = {};
+  async function chargerCandidatures() {
+    const d = await api('/api/admin/candidatures');
+    candidatures = d.candidatures || [];
+    notifications = d.notifications || {};
+    $('#candidatures-email-info').textContent = d.email?.info || 'Les dossiers reçus sont conservés dans cet espace.';
+    rendreCandidatures();
+  }
+  function rendreCandidatures() {
+    const recherche = $('#recherche-candidatures').value.toLowerCase();
+    const liste = candidatures.filter(c => `${c.nom} ${c.prenom} ${c.email} ${c.domaine}`.toLowerCase().includes(recherche));
+    $('#liste-candidatures').innerHTML = liste.map(c => {
+      const cv = String(c.lienCv || '');
+      const notification = notifications[c.id];
+      const statut = notification ? (notification.ok ? 'acceptée par le transport e-mail' : 'non envoyée — dossier conservé ici') : 'statut inconnu pour ce dossier';
+      const fichier = cv.startsWith('cv:') ? `<a class="btn btn--petit" href="${BASE}/api/admin/candidatures/${encodeURIComponent(c.id)}/cv">Télécharger le CV PDF</a>` : /^https?:\/\//i.test(cv) ? `<a class="btn btn--petit" href="${echapper(cv)}" target="_blank" rel="noopener noreferrer">Ouvrir le CV / portfolio</a>` : '';
+      return `<article class="panneau">
+        <h3>${echapper(c.prenom)} ${echapper(c.nom)} — ${c.lu ? 'Lu' : 'Nouveau'}</h3>
+        <p>${echapper(c.domaine)} · ${echapper(c.typeCollaboration)} · ${echapper(c.recuLe)}</p>
+        <p>${echapper(c.email)} · ${echapper(c.telephone)} · ${echapper(c.ville)}</p>
+        <p>Expérience : ${echapper(c.experience)} · Disponibilité : ${echapper(c.disponibilite)}</p>
+        <p style="white-space:pre-wrap">${echapper(c.message)}</p>
+        <p>Notification : ${statut}</p>
+        <div class="actions-message">${fichier}
+          <button class="btn btn--petit" data-cand="${echapper(c.id)}" data-action="lu">${c.lu ? 'Marquer non lu' : 'Marquer lu'}</button>
+          <button class="btn btn--petit" data-cand="${echapper(c.id)}" data-action="renvoyer">Renvoyer la notification</button>
+          <button class="btn btn--petit" data-cand="${echapper(c.id)}" data-action="supprimer">Supprimer le dossier</button>
+        </div>
+      </article>`;
+    }).join('') || '<p>Aucune candidature correspondant à la recherche.</p>';
   }
 
   /* ------------------------------ identité ------------------------------- */
@@ -588,6 +613,77 @@
     toast('Services enregistrés ✔');
   }
 
+  /* ------------------------ vitrine des logiciels ------------------------ */
+
+  function remplirLogiciels() {
+    const logiciels = etat.contenu.logiciels ||= {};
+    // Convertir les anciennes fiches sans perdre leurs textes ni leurs prix.
+    if (Array.isArray(logiciels.liste)) {
+      logiciels.items = logiciels.liste.map((l) => ({ ...l, pitch: l.pitch ?? l.resume ?? '' }));
+      delete logiciels.liste;
+    }
+    logiciels.items ||= [];
+    $('#l-titre').value = logiciels.titre || 'Nos logiciels';
+    $('#l-soustitre').value = logiciels.sousTitre || '';
+    $('#l-bouton').value = logiciels.texteBouton || 'Demander une démo';
+    $('#zones-logiciels').innerHTML = logiciels.items.map((l, index) => `
+      <div class="panneau" data-logiciel="${index}">
+        <h2>${echapper(l.nom || 'Nouveau logiciel')}</h2>
+        <div class="grille-2">
+          <div class="champ"><label>Nom du logiciel<input data-cle="nom" maxlength="120" value="${echapper(l.nom)}" required></label></div>
+          <div class="champ"><label>Icône (emoji)<input data-cle="icone" maxlength="8" value="${echapper(l.icone || '💾')}"></label></div>
+          <div class="champ"><label>Badge<input data-cle="badge" maxlength="60" value="${echapper(l.badge)}"></label></div>
+          <div class="champ"><label>Prix (vide : sur devis)<input data-cle="prix" type="number" min="0" step="any" value="${echapper(l.prix ?? '')}"></label></div>
+          <div class="champ"><label>Devise<select data-cle="devise"><option value="USD" ${l.devise !== 'CDF' ? 'selected' : ''}>USD</option><option value="CDF" ${l.devise === 'CDF' ? 'selected' : ''}>CDF</option></select></label></div>
+          <div class="champ"><label>Type de licence<input data-cle="typePrix" maxlength="60" value="${echapper(l.typePrix)}"></label></div>
+        </div>
+        <div class="champ"><label>Accroche<input data-cle="pitch" maxlength="160" value="${echapper(l.pitch)}"></label></div>
+        <div class="champ"><label>Présentation<textarea data-cle="explication" rows="3" maxlength="2500">${echapper(l.explication)}</textarea></label></div>
+        <div class="champ"><label>Fonctionnalités (une par ligne)<textarea data-cle="fonctionnalites" rows="3">${echapper((l.fonctionnalites || []).join('\n'))}</textarea></label></div>
+        <div class="champ"><label><input data-cle="actif" type="checkbox" ${l.actif !== false ? 'checked' : ''}> Visible sur l’accueil</label></div>
+        <button class="btn btn--fantome btn--petit" type="button" data-retirer-logiciel="${index}">Retirer ce logiciel</button>
+      </div>`).join('') || '<p>Aucun logiciel. Ajoutez une fiche ou chargez la sélection LK-TECH.</p>';
+    $$('#zones-logiciels [data-retirer-logiciel]').forEach((b) => b.addEventListener('click', () => {
+      if (!confirm('Retirer ce logiciel de la vitrine ? Enregistrez ensuite pour confirmer la suppression.')) return;
+      collecterLogiciels();
+      logiciels.items.splice(Number(b.dataset.retirerLogiciel), 1);
+      remplirLogiciels();
+    }));
+  }
+
+  function collecterLogiciels() {
+    const logiciels = etat.contenu.logiciels;
+    logiciels.titre = $('#l-titre').value.trim();
+    logiciels.sousTitre = $('#l-soustitre').value.trim();
+    logiciels.texteBouton = $('#l-bouton').value.trim();
+    $$('#zones-logiciels [data-logiciel]').forEach((panneau) => {
+      const l = logiciels.items[Number(panneau.dataset.logiciel)];
+      panneau.querySelectorAll('[data-cle]').forEach((champ) => {
+        const cle = champ.dataset.cle;
+        l[cle] = cle === 'actif' ? champ.checked
+          : cle === 'prix' ? (champ.value.trim() === '' ? null : Number(champ.value))
+          : cle === 'fonctionnalites' ? champ.value.split('\n').map((v) => v.trim()).filter(Boolean)
+          : champ.value.trim();
+      });
+    });
+  }
+
+  async function enregistrerLogiciels() {
+    for (const champ of $$('#zones-logiciels input')) {
+      if (!champ.reportValidity()) return;
+    }
+    collecterLogiciels();
+    if (etat.contenu.logiciels.items.some((l) => !l.nom)) throw new Error('Le nom de chaque logiciel est requis.');
+    const bouton = $('#enregistrer-logiciels');
+    bouton.disabled = true;
+    try {
+      await api('/api/admin/contenu', { method: 'PUT', body: { contenu: etat.contenu } });
+      toast('Vitrine enregistrée : actualisez l’accueil pour voir les changements.');
+    } finally {
+      bouton.disabled = false;
+    }
+  }
+
   /* ------------------------------- approche ------------------------------ */
 
   function remplirApproche() {
@@ -659,7 +755,7 @@
                 ${new Date(message.recuLe).toLocaleString('fr-FR')} · ${echapper(message.sujet || '')}
               </div>
             </div>
-            <div style="display:flex;gap:.4rem">
+            <div class="actions-message">
               <a class="btn btn--petit btn--fantome" href="mailto:${echapper(message.email)}?subject=Réponse LK-TECH">Répondre</a>
               <button class="btn btn--petit btn--fantome" data-lu="${echapper(message.id)}">${message.lu ? 'Marquer non lu' : 'Marquer lu'}</button>
               <button class="btn btn--petit btn--fantome" data-effacer="${echapper(message.id)}" style="color:var(--danger)">Supprimer</button>
@@ -724,34 +820,14 @@
   /* ------------------------------ évènements ----------------------------- */
 
   function brancherEvenements() {
-    // Connexion / déconnexion
-    $('#formulaire-connexion').addEventListener('submit', async (evenement) => {
-      evenement.preventDefault();
-      const erreur = $('#connexion-erreur');
-      const bouton = $('#bouton-connexion');
-      erreur.classList.remove('visible');
-      bouton.disabled = true;
-      bouton.textContent = 'Connexion…';
-      try {
-        await api('/api/admin/login', {
-          method: 'POST',
-          body: { identifiant: $('#identifiant').value.trim(), motDePasse: $('#motDePasse').value }
-        });
-        $('#motDePasse').value = '';
-        await afficherAdmin();
-      } catch (e) {
-        erreur.textContent = e.message;
-        erreur.classList.add('visible');
-      } finally {
-        bouton.disabled = false;
-        bouton.textContent = 'Se connecter';
-      }
-    });
-
+    // La connexion est une page distincte : aucun formulaire sous le tableau de bord.
     $('#bouton-deconnexion').addEventListener('click', async () => {
-      await api('/api/admin/logout', { method: 'POST' });
-      afficherConnexion();
+      try {
+        await api('/api/admin/logout', { method: 'POST' });
+        window.location.replace(BASE + '/admin/connexion.php');
+      } catch (e) { toast(e.message); }
     });
+    $('#admin-reessayer').addEventListener('click', initialiserAdmin);
 
     // Navigation
     $$('#menu-admin button').forEach((bouton) => {
@@ -761,6 +837,28 @@
         $$('.vue').forEach((vue) => vue.classList.remove('active'));
         $(`#vue-${bouton.dataset.vue}`).classList.add('active');
       });
+    });
+
+    $('#actualiser-candidatures').addEventListener('click', () => chargerCandidatures().catch(e => { $('#candidatures-retour').textContent = e.message; }));
+    $('#recherche-candidatures').addEventListener('input', rendreCandidatures);
+    $('#liste-candidatures').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-cand]');
+      if (!btn) return;
+      const c = candidatures.find(c => c.id === btn.dataset.cand);
+      if (!c) return;
+      const action = btn.dataset.action;
+      if (action === 'supprimer' && !confirm('Supprimer cette candidature et son CV joint ?')) return;
+      btn.disabled = true;
+      try {
+        const chemin = '/api/admin/candidatures/' + encodeURIComponent(c.id);
+        const resultat = await api(action === 'renvoyer' ? chemin + '/renvoyer' : chemin, {
+          method: action === 'supprimer' ? 'DELETE' : action === 'renvoyer' ? 'POST' : 'PATCH',
+          ...(action === 'lu' ? {body: {lu: !c.lu}} : {})
+        });
+        $('#candidatures-retour').textContent = resultat.message || 'Dossier mis à jour.';
+        await chargerCandidatures();
+      } catch (err) { $('#candidatures-retour').textContent = err.message; }
+      finally { btn.disabled = false; }
     });
 
     // Identité
@@ -805,6 +903,21 @@
       remplirServices();
     });
     $('#enregistrer-services').addEventListener('click', () => enregistrerServices().catch((e) => toast(e.message)));
+
+    // Logiciels : toutes les fiches sont éditables et remplaçables.
+    $('#ajouter-logiciel').addEventListener('click', () => {
+      collecterLogiciels();
+      etat.contenu.logiciels.items.push({ id: `log-${Date.now()}`, nom: '', icone: '💾', badge: 'Conçu par LK-TECH', fonctionnalites: [], prix: null, devise: 'USD', actif: true });
+      remplirLogiciels();
+      $('#zones-logiciels [data-logiciel]:last-child input').focus();
+    });
+    $('#exemples-logiciels').addEventListener('click', () => {
+      if (!confirm('Remplacer la liste par SAFISAHA, LITO FINANCE et Youpendimmoselect ? Enregistrez ensuite pour publier.')) return;
+      collecterLogiciels();
+      etat.contenu.logiciels.items = structuredClone(window.LK_LOGICIELS_EXEMPLES || []);
+      remplirLogiciels();
+    });
+    $('#enregistrer-logiciels').addEventListener('click', () => enregistrerLogiciels().catch((e) => toast(e.message)));
 
     // Approche
     $('#ajouter-etape').addEventListener('click', () => {
@@ -854,5 +967,8 @@
   /* --------------------------------- init --------------------------------- */
 
   brancherEvenements();
-  verifierSession();
+  initialiserAdmin();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) window.location.reload();
+  });
 })();

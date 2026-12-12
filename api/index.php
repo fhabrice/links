@@ -22,9 +22,20 @@ $chemin = '/api' . $suffixe;
 
 try {
     $api = new Api(lk_store(), lk_auth(), LK_RACINE);
-    $reponse = $api->traiter($methode, $chemin, lire_corps());
+    if ($methode === 'POST' && in_array($chemin,['/api/candidature','/api/travailler-avec-nous'],true)) {
+        if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 3000000) repondre_json(['erreur'=>'Dossier trop volumineux (CV PDF : 2 Mo maximum).'],413);
+        $brut = (string)file_get_contents('php://input',false,null,0,3000001);
+        if (strlen($brut)>3000000) repondre_json(['erreur'=>'Dossier trop volumineux.'],413);
+        $corps = json_decode($brut,true);
+        if (!is_array($corps)) repondre_json(['erreur'=>'Dossier illisible. Réessayez.'],400);
+    } else $corps = lire_corps();
+    $reponse = $api->traiter($methode, $chemin, $corps);
 
-    repondre_json($reponse['corps'], $reponse['code'], $reponse['entetes']);
+    if (!empty($reponse['binaire'])) {
+        http_response_code($reponse['code']);
+        foreach ($reponse['entetes'] as $nom=>$valeur) header($nom . ': ' . $valeur);
+        echo $reponse['corps'];
+    } else repondre_json($reponse['corps'], $reponse['code'], $reponse['entetes']);
 } catch (Throwable $erreur) {
     error_log('[LK-TECH] ' . $erreur->getMessage() . ' @ ' . $erreur->getFile() . ':' . $erreur->getLine());
     repondre_json(['erreur' => 'Erreur interne du serveur.'], 500);

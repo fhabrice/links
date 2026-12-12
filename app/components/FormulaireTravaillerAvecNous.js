@@ -80,6 +80,8 @@ export default function FormulaireTravaillerAvecNous({ compact = false, boutonTe
     const fd = new FormData(form);
     const payload = Object.fromEntries(fd.entries());
     payload.consentement = fd.get('consentement') === 'on';
+    const cvFichier = fd.get('cvFichier');
+    delete payload.cvFichier;
 
     if (!payload.domaine) {
       setEtat('erreur');
@@ -110,6 +112,16 @@ export default function FormulaireTravaillerAvecNous({ compact = false, boutonTe
     setEtat('envoi');
     setMsg('');
     try {
+      if (cvFichier && cvFichier.size > 0) {
+        if (!/\.pdf$/i.test(cvFichier.name) || cvFichier.size > 2 * 1024 * 1024) throw new Error('Choisissez un CV PDF de 2 Mo maximum.');
+        const base64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(',')[1]);
+          reader.onerror = () => reject(new Error('Impossible de lire le CV. Sélectionnez de nouveau le fichier.'));
+          reader.readAsDataURL(cvFichier);
+        });
+        payload.cv = { nom: cvFichier.name, base64 };
+      }
       const res = await fetch('/api/candidature', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -118,7 +130,7 @@ export default function FormulaireTravaillerAvecNous({ compact = false, boutonTe
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.erreur || "Erreur lors de l'envoi de la candidature.");
       setEtat('succes');
-      setMsg(data.message || 'Merci ! Votre candidature a bien été enregistrée. Notre équipe vous recontacte sous 48 h.');
+      setMsg(data.message || 'Merci ! Votre candidature a bien été enregistrée. Notre équipe examinera votre dossier.');
       form.reset();
       setDomaine('');
       setTypeCollaboration('');
@@ -259,6 +271,12 @@ export default function FormulaireTravaillerAvecNous({ compact = false, boutonTe
               <option value="À discuter">À convenir</option>
             </select>
           </div>
+        </div>
+
+        <div className="champ">
+          <label htmlFor="tw-cvfichier">Joindre votre CV depuis cet appareil (facultatif)</label>
+          <input id="tw-cvfichier" name="cvFichier" type="file" accept=".pdf,application/pdf" aria-describedby="tw-cv-aide" />
+          <small id="tw-cv-aide">PDF uniquement, 2 Mo maximum. Le fichier joint remplace le lien ci-dessous et reste réservé à notre équipe.</small>
         </div>
 
         <div className="champ">

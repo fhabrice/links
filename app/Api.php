@@ -44,7 +44,7 @@ final class Api
         }
 
         if ($chemin === '/api/site' && $methode === 'GET') {
-            $contenu = $this->store->contenu();
+            $contenu = contenu_public($this->store->contenu());
             $reglages = $this->store->reglages();
 
             $contenu['produits'] = array_values(array_filter(
@@ -104,13 +104,31 @@ final class Api
             if (!$candidature['consentement']) {
                 return $this->reponse(['erreur' => 'Veuillez accepter la politique de confidentialité.'], 400);
             }
-            $enregistre = $this->store->ajouterCandidature($candidature);
-            $this->store->journaliser('candidature-recue', ['id' => $enregistre['id'], 'email' => $candidature['email'], 'domaine' => $candidature['domaine']]);
-            // Envoi direct par e-mail à fabricenzarubara@gmail.com (non bloquant)
-            $emailResult = $this->store->envoyerCandidatureParEmail($enregistre);
+            // Les liens privés internes ne peuvent pas être fournis par un visiteur.
+            if (!preg_match('#^https?://#i', $candidature['lienCv'])) $candidature['lienCv'] = '';
+            if (!Cv::autoriserEnvoi($this->store->dossierData())) return $this->reponse(['erreur'=>'Trop d’envois. Réessayez dans quelques minutes.'],429);
+            $reference = '';
+            try {
+                if (!empty($corps['cv'])) $reference = $candidature['lienCv'] = Cv::enregistrer($corps['cv'], $this->store->dossierData());
+            } catch (InvalidArgumentException $e) {
+                return $this->reponse(['erreur'=>$e->getMessage()],400);
+            } catch (LengthException $e) {
+                return $this->reponse(['erreur'=>$e->getMessage()],413);
+            } catch (Throwable $e) {
+                return $this->reponse(['erreur'=>'Impossible de sauvegarder le CV. Réessayez plus tard.'],503);
+            }
+            try { $enregistre = $this->store->ajouterCandidature($candidature); }
+            catch (Throwable $e) {
+                if ($reference !== '') Cv::supprimer($reference, $this->store->dossierData());
+                return $this->reponse(['erreur'=>'Le dossier n’a pas pu être enregistré. Réessayez plus tard.'],503);
+            }
+            try { $this->store->journaliser('candidature-recue', ['id' => $enregistre['id'], 'email' => $candidature['email'], 'domaine' => $candidature['domaine']]); } catch (Throwable $e) {}
+            // Envoi au destinataire privé configuré côté serveur (non bloquant)
+            try { $emailResult = $this->store->envoyerCandidatureParEmail($enregistre); }
+            catch (Throwable $e) { $emailResult = ['ok'=>false]; }
             // Transfert optionnel vers Google Form si configuré (non bloquant)
-            $transfert = $this->store->transfererVersGoogleForm($enregistre);
-            return $this->reponse(['ok' => true, 'id' => $enregistre['id'], 'message' => 'Candidature enregistrée et envoyée à fabricenzarubara@gmail.com.', 'email' => $emailResult, 'googleForm' => $transfert], 201);
+            try { $transfert = $this->store->transfererVersGoogleForm($enregistre); } catch (Throwable $e) { $transfert = ['ok'=>false]; }
+            return $this->reponse(['ok' => true, 'id' => $enregistre['id'], 'message' => 'Votre candidature a bien été enregistrée. Notre équipe examinera votre dossier.', 'email' => ['ok' => !empty($emailResult['ok'])], 'googleForm' => ['ok' => !empty($transfert['ok'])]], 201);
         }
 
         /* ================= ESPACE MEMBRE (Appel à projet) ================= */
@@ -232,6 +250,12 @@ final class Api
             $actuel = $this->store->contenu();
             $nouveau = $corps['contenu'] ?? $corps;
             $fusionne = fusionner($actuel, is_array($nouveau) ? $nouveau : []);
+            // La vitrine est une section remplaçable : ne pas ressusciter l'ancienne
+            // clé « liste » lors de la sauvegarde au format partagé « items ».
+            if (isset($nouveau['logiciels']['items']) && is_array($nouveau['logiciels']['items'])) {
+                $fusionne['logiciels'] = $nouveau['logiciels'];
+                unset($fusionne['logiciels']['liste']);
+            }
             $enregistre = $this->store->ecrireContenu($fusionne);
             $this->store->journaliser('contenu-modifie', ['utilisateur' => $utilisateur['identifiant'] ?? '']);
 
@@ -323,7 +347,26 @@ final class Api
         }
 
         if ($chemin === '/api/admin/candidatures' && $methode === 'GET') {
-            return $this->reponse(['candidatures' => $this->store->candidatures()]);
+            return $this->reponse(['candidatures' => $this->store->candidatures(), 'notifications'=>$this->store->notificationsCandidatures(), 'email'=>$this->store->configurationEmail()]);
+        }
+
+        if (preg_match('#^/api/admin/candidatures/([^/]+)/(cv|renvoyer)$#', $chemin, $m)) {
+            $cand = null;
+            foreach ($this->store->candidatures() as $c) if ($c['id'] === $m[1]) { $cand = $c; break; }
+            if (!$cand) return $this->reponse(['erreur'=>'Candidature introuvable.'],404);
+            if ($m[2] === 'cv' && $methode === 'GET') {
+                $cv = Cv::lire($cand['lienCv'] ?? '', $this->store->dossierData());
+                if (!$cv) return $this->reponse(['erreur'=>'CV introuvable.'],404);
+                return ['code'=>200, 'corps'=>$cv['contenu'], 'binaire'=>true, 'entetes'=>[
+                    'Content-Type'=>'application/octet-stream',
+                    'Content-Disposition'=>'attachment; filename="' . $cv['nom'] . '"',
+                    'Cache-Control'=>'private, no-store', 'X-Content-Type-Options'=>'nosniff', 'Content-Security-Policy'=>"sandbox",
+                ]];
+            }
+            if ($m[2] === 'renvoyer' && $methode === 'POST') {
+                $result = $this->store->envoyerCandidatureParEmail($cand);
+                return $this->reponse(['ok'=>!empty($result['ok']), 'message'=>!empty($result['ok']) ? 'Notification acceptée par le transport de messagerie.' : 'Notification non envoyée. Vérifiez la configuration e-mail et consultez le dossier dans cet espace.']);
+            }
         }
 
         if (str_starts_with($chemin, '/api/admin/candidatures/')) {
@@ -333,6 +376,7 @@ final class Api
                 return $this->reponse(['ok' => true, 'candidature' => $cand]);
             }
             if ($methode === 'DELETE') {
+                foreach ($this->store->candidatures() as $cand) if ($cand['id'] === $id) Cv::supprimer($cand['lienCv'] ?? '', $this->store->dossierData());
                 $this->store->supprimerCandidature($id);
                 return $this->reponse(['ok' => true]);
             }

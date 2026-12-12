@@ -11,7 +11,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/app/bootstrap.php';
 
 $base = base_url();
-$contenu = lk_store()->contenu();
+$contenu = contenu_public(lk_store()->contenu());
 $identite = $contenu['identite'] ?? [];
 $tw = $contenu['travaillerAvecNous'] ?? [];
 $gform = $tw['googleForm'] ?? [];
@@ -86,6 +86,7 @@ $polesRecrutement = [
   <link rel="apple-touch-icon" href="<?= $base ?>/assets/img/logo.svg">
   <link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css?v=20261126">
   <link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126">
+<link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
@@ -468,6 +469,12 @@ $polesRecrutement = [
               </div>
 
               <div class="champ">
+                <label for="cand-cvfichier">Joindre votre CV depuis cet appareil (facultatif)</label>
+                <input id="cand-cvfichier" name="cvFichier" type="file" accept=".pdf,application/pdf" aria-describedby="cand-cv-aide">
+                <small id="cand-cv-aide">PDF uniquement, 2 Mo maximum. Le fichier joint remplace le lien ci-dessous et reste réservé à notre équipe.</small>
+              </div>
+
+              <div class="champ">
                 <label for="cand-liencv">Lien CV / Portfolio (Google Drive, LinkedIn, GitHub…)</label>
                 <input id="cand-liencv" name="lienCv" type="url" placeholder="https://drive.google.com/… ou https://linkedin.com/in/…">
               </div>
@@ -508,52 +515,7 @@ $polesRecrutement = [
   </main>
 
   <!-- =============================== PIED =============================== -->
-  <footer class="pied">
-    <div class="conteneur">
-      <div class="pied__grille">
-        <div>
-          <img class="pied__logo" id="logo-pied" src="<?= $base ?>/assets/img/logo-clair.svg" alt="Logo LK-TECH">
-          <div class="pied__nom" id="nom-pied">LK<i class="tiret">-</i>TECH</div>
-          <p class="pied__texte" id="pied-description"><?= htmlspecialchars($contenu['pied']['description'] ?? 'LK-TECH réunit génie civil, architecture & design, technologie et énergie pour transformer vos idées en solutions concrètes.', ENT_QUOTES, 'UTF-8') ?></p>
-        </div>
-        <div>
-          <h4 class="pied__titre">Navigation</h4>
-          <div class="pied__liens">
-            <a href="<?= $base ?>/">Accueil</a>
-            <a href="<?= $base ?>/#specialites">Expertises</a>
-            <a href="<?= $base ?>/#logiciels">Logiciels</a>
-            <a href="<?= $base ?>/opportunites.php">Opportunités</a>
-            <a href="<?= $base ?>/a-propos">À propos</a>
-            <a href="<?= $base ?>/travailler-avec-nous.php">Travailler avec nous</a>
-            <a href="<?= $base ?>/#contact">Contact</a>
-          </div>
-        </div>
-        <div>
-          <h4 class="pied__titre">Nos spécialités</h4>
-          <div class="pied__liens" id="pied-specialites">
-            <span>Génie Civil</span>
-            <span>Architecture &amp; Design</span>
-            <span>Informatique</span>
-            <span>Énergie renouvelable</span>
-          </div>
-        </div>
-        <div>
-          <h4 class="pied__titre">Coordonnées</h4>
-          <div class="pied__liens">
-            <span data-champ="ville"><?= htmlspecialchars($villeContact, ENT_QUOTES, 'UTF-8') ?></span>
-            <a data-champ="telephone" data-lien="tel" href="tel:<?= htmlspecialchars($telephoneLien, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($telephoneBrut, ENT_QUOTES, 'UTF-8') ?></a>
-            <a data-champ="email" data-lien="mailto" href="mailto:<?= htmlspecialchars($emailContact, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($emailContact, ENT_QUOTES, 'UTF-8') ?></a>
-            <span data-champ="rccm">RCCM : <?= htmlspecialchars((string) ($identite['rccm'] ?? 'CD-GOM-01-2024-A-002698'), ENT_QUOTES, 'UTF-8') ?></span>
-          </div>
-          <div class="pied__liens" id="reseaux-sociaux" style="margin-top:1rem"></div>
-        </div>
-      </div>
-      <div class="pied__bas">
-        <span id="pied-copyright">© <?= date('Y') ?> LK-TECH — Tous droits réservés.</span>
-        <span>Goma, République démocratique du Congo</span>
-      </div>
-    </div>
-  </footer>
+  <?php require __DIR__ . '/app/partials/footer.php'; ?>
 
   <!-- Barre d'appel rapide (mobile) -->
   <div class="barre-appel" aria-label="Actions rapides">
@@ -565,6 +527,6 @@ $polesRecrutement = [
   <script>window.LK_BASE = "<?= $base ?>"; window.LK_SECOURS = "<?= $base ?>/assets/data/site.json";</script>
   <script src="<?= $base ?>/assets/i18n/traductions.js?v=20261126"></script>
   <script src="<?= $base ?>/assets/js/site.js?v=20261126"></script>
-  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126"></script>
+  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126-cv"></script>
 </body>
 </html>

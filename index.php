@@ -11,7 +11,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/app/bootstrap.php';
 
 $base = base_url();
-$contenu = lk_store()->contenu();
+$contenu = contenu_public(lk_store()->contenu());
 $identite = $contenu['identite'] ?? [];
 $reglages = lk_store()->reglages();
 $annoncesVitrine = lk_store()->listerAnnonces(['limit'=>6]);
@@ -36,7 +36,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <link rel="icon" type="image/svg+xml" href="<?= $base ?>/assets/img/favicon.svg" id="favicon">
   <link rel="apple-touch-icon" href="<?= $base ?>/assets/img/logo.svg">
   <link rel="stylesheet" href="<?= $base ?>/assets/css/styles.css?v=20261126">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/refonte.css?v=20261126-logiciels">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,6 +50,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
     "knowsAbout": ["Informatique", "Développement logiciel", "Réseaux", "Génie Civil", "Architecture", "BTP", "Énergie renouvelable", "Énergie solaire"]
   }
   </script>
+<link rel="stylesheet" href="<?= $base ?>/assets/css/responsive.css?v=20261126-1">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
@@ -124,10 +125,10 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
         <div class="hero__contenu">
           <span class="badge-pilule" id="hero-badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
           <h1 class="hero__titre" id="hero-titre">Construire, digitaliser, <span class="accent">faire avancer vos projets</span>.</h1>
-          <p class="hero__texte" id="hero-texte">De l'étude technique aux solutions numériques et énergétiques, LK-TECH réunit les expertises qui donnent vie à vos ambitions.</p>
+          <p class="hero__texte" id="hero-texte">Vous souhaitez bâtir, développer votre activité ou gagner en autonomie énergétique ? Depuis Goma, LK-TECH associe ingénierie, architecture et numérique pour transformer vos ambitions en projets structurés, adaptés à votre budget et aux réalités du terrain.</p>
           <div class="hero__boutons">
             <a class="btn btn--accent" id="hero-bouton" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--fantome hero__secondaire" href="#specialites">Découvrir nos expertises <span aria-hidden="true">→</span></a>
+            <a class="btn btn--fantome hero__secondaire" href="#collaborations">Explorer les collaborations <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero__reperes" aria-label="Nos domaines d'activité">
             <span><i></i> Génie Civil</span><span><i></i> Architecture</span><span><i></i> Technologie</span><span><i></i> Énergie</span>
@@ -159,11 +160,43 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
       </div>
       <div class="presentation__contenu">
         <p class="section__sur">À PROPOS DE LK-TECH <span class="section__trait"></span> 01</p>
-        <h2 class="section__titre">Un seul partenaire.<br><em>Plusieurs façons d'avancer.</em></h2>
-        <p>Basée à Goma, LK-TECH (Links Martech) associe construction, informatique et énergie renouvelable pour répondre aux besoins des entreprises, institutions et particuliers.</p>
-        <p>Notre approche est simple : écouter, concevoir avec précision et accompagner chaque projet jusqu'à sa réalisation.</p>
+        <h2 class="section__titre">Vos ambitions méritent<br><em>une vision d’ensemble.</em></h2>
+        <p>Un bâtiment bien conçu, des outils numériques efficaces et une énergie adaptée sont autant de leviers pour développer une activité. LK-TECH (Links Martech) réunit ces compétences pour accompagner les particuliers, entreprises, institutions et organisations dans leurs projets à Goma et en RDC.</p>
+        <p>Notre valeur ajoutée : relier les expertises pour vous aider à faire des choix cohérents, de l’étude à la mise en service. Nous partons de vos usages, de vos priorités et des contraintes du site pour construire une réponse technique lisible et un accompagnement adapté.</p>
         <div class="presentation__atouts"><span>✳ &nbsp; Expertise pluridisciplinaire</span><span>✳ &nbsp; Solutions adaptées au terrain</span></div>
         <a class="lien-fleche" href="<?= $base ?>/a-propos">En savoir plus sur nous <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--gris" id="collaborations" aria-labelledby="collaborations-titre">
+    <div class="conteneur">
+      <div class="section__entete">
+        <p class="section__sur">CLIENTS · INVESTISSEURS · PARTENAIRES · TALENTS</p>
+        <h2 class="section__titre" id="collaborations-titre">Votre ambition, <em>notre point de départ.</em></h2>
+        <p class="section__texte">Chaque collaboration commence par un objectif partagé. Découvrez comment avancer avec LK-TECH, selon votre projet et le rôle que vous souhaitez y jouer.</p>
+      </div>
+      <div class="grille-specialites">
+        <article class="carte">
+          <h3>Clients &amp; porteurs de projets</h3>
+          <p>Construire un bâtiment, digitaliser une entreprise ou équiper un site en énergie : bénéficiez d’une lecture technique de vos besoins et d’une proposition adaptée à vos priorités.</p>
+          <a class="lien-fleche" href="#contact">Présenter mon projet <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="carte">
+          <h3>Investisseurs &amp; diaspora</h3>
+          <p>Vous souhaitez explorer un projet immobilier, numérique ou énergétique en RDC ? Échangeons sur sa faisabilité technique, ses besoins et les modalités possibles de collaboration avant tout engagement.</p>
+          <a class="lien-fleche" href="#contact">Échanger sur un investissement <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="carte">
+          <h3>Entreprises &amp; partenaires</h3>
+          <p>Bureaux d’études, fournisseurs, institutions et ONG : rapprochons nos compétences pour répondre à un appel à projets, équiper un site ou concevoir une intervention adaptée aux besoins locaux.</p>
+          <a class="lien-fleche" href="#contact">Proposer un partenariat <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="carte">
+          <h3>Talents &amp; professionnels</h3>
+          <p>Ingénieurs, architectes, développeurs et techniciens : faites connaître votre savoir-faire et vos disponibilités pour contribuer aux projets de LK-TECH.</p>
+          <a class="lien-fleche" href="<?= $base ?>/travailler-avec-nous.php">Faire connaître mes compétences <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -174,7 +207,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
       <div class="section__entete">
         <p class="section__sur">CE QUE NOUS FAISONS <span class="section__trait"></span> 02</p>
         <h2 class="section__titre">Des expertises qui font <em>la différence.</em></h2>
-        <p class="section__texte">Quatre domaines complémentaires pour concevoir, dessiner, bâtir et faire grandir vos projets. Sélectionnez une expertise pour en savoir plus.</p>
+        <p class="section__texte">Concevoir des espaces utiles, moderniser vos opérations, construire votre patrimoine et préparer votre autonomie énergétique : quatre expertises complémentaires au service de vos objectifs. Explorez les solutions adaptées à votre projet.</p>
       </div>
       <div class="grille-specialites" id="grille-specialites"></div>
     </div>
@@ -204,7 +237,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
       <div class="section__entete">
         <p class="section__sur">NOTRE MÉTHODE <span class="section__trait"></span> 04</p>
         <h2 class="section__titre" id="approche-titre">Notre Approche</h2>
-        <p class="section__texte" id="approche-soustitre">Une méthode éprouvée, du diagnostic à la pérennisation</p>
+        <p class="section__texte" id="approche-soustitre">Des décisions mieux préparées, des étapes lisibles et un accompagnement après la mise en service.</p>
       </div>
       <div class="grille-etapes" id="grille-etapes"></div>
     </div>
@@ -215,16 +248,10 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
     <div class="conteneur">
       <?php
         $logiciels = $contenu['logiciels'] ?? [];
-        $itemsBruts = $logiciels['items'] ?? ($logiciels['liste'] ?? []);
-        if (empty($itemsBruts)) {
-            $def = @json_decode((string) @file_get_contents(__DIR__ . '/app/defaults.json'), true);
-            if (!empty($def['contenu']['logiciels'])) {
-                $logiciels = $def['contenu']['logiciels'];
-                $itemsBruts = $logiciels['items'] ?? [];
-            }
-        }
+        // « items » est partagé avec Next.js ; lire aussi l'ancien format « liste ».
+        $catalogue = $logiciels['items'] ?? ($logiciels['liste'] ?? []);
         $listeLogiciels = array_values(array_filter(
-            is_array($itemsBruts) ? $itemsBruts : [],
+            is_array($catalogue) ? $catalogue : [],
             fn($l) => is_array($l) && ($l['actif'] ?? true) !== false
         ));
         $vedettesLogiciels = array_values(array_filter($listeLogiciels, fn($l) => !empty($l['vedette'])));
@@ -241,6 +268,9 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
         <p class="section__texte"><?= e($logiciels['sousTitre'] ?? "Applications Desktop d'ingénierie, Web Apps, Mobile Apps et plateformes métiers conçues et développées par LK-TECH.") ?></p>
       </div>
 
+      <?php if (!$listeLogiciels): ?>
+        <p>Notre catalogue évolue. <a href="#contact">Contactez-nous pour découvrir les solutions disponibles.</a></p>
+      <?php else: ?>
       <div class="vitrine-logiciels" id="vitrine-logiciels">
         <!-- Filtres par plateforme -->
         <div class="logiciels-filtres" role="tablist" aria-label="Filtrer les logiciels par plateforme">
@@ -276,7 +306,8 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
         <?php foreach ($vedettesLogiciels as $log):
           $typePlat = $log['typePlateforme'] ?? 'desktop';
           $nomComplet = !empty($log['surnom']) ? ($log['nom'] . ' (' . $log['surnom'] . ')') : ($log['nom'] ?? '');
-          $prixNum = (float) ($log['prix'] ?? 0);
+          $aPrixExplicite = array_key_exists('prix', $log) && $log['prix'] !== null && trim((string) $log['prix']) !== '';
+          $prixNum = $aPrixExplicite ? (float) $log['prix'] : null;
           $deviseLog = $log['devise'] ?? 'USD';
         ?>
         <article class="logiciel-vedette" data-plateforme-item="<?= e($typePlat) ?>">
@@ -364,8 +395,8 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
             <div class="logiciel-vedette-tarif">
               <span class="logiciel-tarif-etiquette">Acquisition &amp; déploiement</span>
               <div class="logiciel-tarif-ligne">
-                <?php if ($prixNum > 0): ?>
-                  <strong class="logiciel-vedette-montant"><?= number_format($prixNum, 0, ',', ' ') ?> <?= e($deviseLog) ?></strong>
+                <?php if ($aPrixExplicite): ?>
+                  <strong class="logiciel-vedette-montant"><?= number_format((float) $prixNum, 0, ',', ' ') ?> <?= e($deviseLog) ?></strong>
                   <?php if (!empty($log['typePrix'])): ?>
                     <span class="logiciel-vedette-typeprix">/ <?= e($log['typePrix']) ?></span>
                   <?php endif; ?>
@@ -387,12 +418,13 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
         </article>
         <?php endforeach; ?>
 
-        <!-- Grille des logiciels (Smart Booking, Klaso, GomaGest Pro, BatiSuivi, SolarWatch…) -->
+        <!-- Grille des logiciels (Smart Booking, Klaso, SAFISAHA, LITO FINANCE, Youpendimmoselect…) -->
         <div class="logiciels-grille">
           <?php foreach ($standardsLogiciels as $log):
             $typePlat = $log['typePlateforme'] ?? 'web';
             $nomComplet = !empty($log['surnom']) ? ($log['nom'] . ' (' . $log['surnom'] . ')') : ($log['nom'] ?? '');
-            $prixNum = (float) ($log['prix'] ?? 0);
+            $aPrixExplicite = array_key_exists('prix', $log) && $log['prix'] !== null && trim((string) $log['prix']) !== '';
+            $prixNum = $aPrixExplicite ? (float) $log['prix'] : null;
             $deviseLog = $log['devise'] ?? 'USD';
             $pitchLog = $log['pitch'] ?? ($log['resume'] ?? '');
           ?>
@@ -446,8 +478,8 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
 
               <div class="logiciel-pied">
                 <div class="logiciel-prix">
-                  <?php if ($prixNum > 0): ?>
-                    <strong><?= number_format($prixNum, 0, ',', ' ') ?> <?= e($deviseLog) ?></strong>
+                  <?php if ($aPrixExplicite): ?>
+                    <strong><?= number_format((float) $prixNum, 0, ',', ' ') ?> <?= e($deviseLog) ?></strong>
                     <?php if (!empty($log['typePrix'])): ?>
                       <span><?= e($log['typePrix']) ?></span>
                     <?php endif; ?>
@@ -475,6 +507,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
           </a>
         </div>
       </div>
+      <?php endif; ?>
     </div>
   </section>
 
@@ -484,7 +517,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
       <div class="section__entete">
         <p class="section__sur">OPPORTUNITÉS &amp; COLLABORATIONS <span class="section__trait"></span> 06</p>
         <h2 class="section__titre">Appels à projets &amp; <em>Offres d'emploi</em></h2>
-        <p class="section__texte">Postulez aux offres en cours ou créez votre compte pour soumettre un appel à projet et suivre vos candidatures.</p>
+        <p class="section__texte">Entreprises, porteurs de projets et talents : découvrez les annonces, proposez un appel à projet ou trouvez une occasion de mettre vos compétences au service de nouvelles réalisations. Créez votre compte pour publier et suivre vos démarches.</p>
         <?php if($utilisateurConnecte): ?>
           <p style="margin-top:.8rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:.6rem 1rem;border-radius:8px;display:inline-block;font-size:.9rem"><strong>Connecté :</strong> <?= htmlspecialchars($utilisateurConnecte['nom'] ?? $utilisateurConnecte['email']) ?> · <a href="<?= $base ?>/mon-espace.php" style="color:#065f46;text-decoration:underline">Mon espace</a></p>
         <?php else: ?>
@@ -499,7 +532,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
       <?php if(empty($annoncesVitrine)): ?>
         <p style="background:#fff;border:1px dashed #cbd5e1;padding:1.5rem;border-radius:12px;text-align:center;color:#64748b">Aucune opportunité pour l'instant. <a href="<?= $base ?>/inscription.php">Soyez le premier à poster !</a></p>
       <?php else: ?>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem">
+      <div class="annonces-grille">
         <?php foreach($annoncesVitrine as $a): ?>
         <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.2rem">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
@@ -521,7 +554,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
 
   <section class="appel appel--accueil">
     <div class="conteneur appel__inner">
-      <div><p class="section__sur">UNE IDÉE À CONCRÉTISER ?</p><h2 class="appel__titre">Construisons la suite, <em>ensemble.</em></h2><p class="appel__texte">Construction, digital ou énergie : échangeons sur les besoins de votre projet.</p></div>
+      <div><p class="section__sur">UNE IDÉE À CONCRÉTISER ?</p><h2 class="appel__titre">Construisons la suite, <em>ensemble.</em></h2><p class="appel__texte">Vous portez un projet, recherchez une expertise technique ou envisagez un partenariat ? Échangeons sur vos objectifs, les ressources nécessaires et les prochaines étapes pour avancer ensemble.</p></div>
       <a class="btn btn--accent" href="#contact">Discuter de mon projet <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -532,7 +565,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
       <div class="section__entete">
         <p class="section__sur">PARLONS DE VOTRE PROJET <span class="section__trait"></span> 06</p>
         <h2 class="section__titre" id="contact-titre">Votre projet commence <em>ici.</em></h2>
-        <p class="section__texte" id="contact-soustitre">Parlons de votre projet</p>
+        <p class="section__texte" id="contact-soustitre">Un besoin à résoudre, un projet à développer ou une collaboration à proposer ? Présentez vos objectifs, votre localisation et votre calendrier pour préparer un premier échange utile.</p>
       </div>
 
       <div class="grille-contact">
@@ -713,50 +746,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
 
   <!-- =============================== PIED =============================== -->
 
-  <footer class="pied">
-    <div class="conteneur">
-      <div class="pied__grille">
-        <div>
-          <img class="pied__logo" id="logo-pied" src="<?= $base ?>/assets/img/logo-clair.svg" alt="Logo LK-TECH">
-          <div class="pied__nom" id="nom-pied">LK<i class="tiret">-</i>TECH</div>
-          <p class="pied__texte" id="pied-description">LK-TECH réunit construction, technologie et énergie pour transformer vos idées en solutions concrètes. Basés à Goma, nous avançons avec vous, de la conception à la réalisation.</p>
-        </div>
-        <div>
-          <h4 class="pied__titre">Navigation</h4>
-          <div class="pied__liens">
-            <a href="#accueil">Accueil</a>
-            <a href="#specialites">Spécialités</a>
-            <a href="#logiciels">Logiciels</a>
-            <a href="<?= $base ?>/opportunites.php">Appels à projets &amp; Emplois</a>
-            <a href="#services">Services</a>
-            <a href="<?= $base ?>/a-propos">À propos</a>
-            <a href="<?= $base ?>/travailler-avec-nous.php">Travailler avec nous</a>
-            <a href="#contact">Contact</a>
-            <a href="<?= $base ?>/admin/">🔒 Espace admin</a>
-          </div>
-        </div>
-        <div>
-          <h4 class="pied__titre">Nos spécialités</h4>
-          <div class="pied__liens" id="pied-specialites"></div>
-        </div>
-        <div>
-          <h4 class="pied__titre">Coordonnées</h4>
-          <div class="pied__liens">
-            <span data-champ="ville">Goma, Nord-Kivu, RDC</span>
-            <a data-champ="telephone" data-lien="tel" href="tel:+243976459970">+243 976 459 970</a>
-            <a data-champ="email" data-lien="mailto" href="mailto:contact@linksmartec.com">contact@linksmartec.com</a>
-            <a data-champ="siteWeb" data-lien="web" href="https://www.linksmartec.com">www.linksmartec.com</a>
-            <span data-champ="rccm">RCCM : CD-GOM-01-2024-A-002698</span>
-          </div>
-          <div class="pied__liens" id="reseaux-sociaux" style="margin-top:1rem"></div>
-        </div>
-      </div>
-      <div class="pied__bas">
-        <span id="pied-copyright">© 2026 LK-TECH — Tous droits réservés.</span>
-        <span>Goma, République démocratique du Congo</span>
-      </div>
-    </div>
-  </footer>
+  <?php require __DIR__ . '/app/partials/footer.php'; ?>
 
   <!-- =============================== PANIER ============================= -->
   <div class="voile" id="voile"></div>
@@ -785,6 +775,6 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <script>window.LK_SECOURS = "<?= $base ?>/assets/data/site.json";</script>
   <script src="<?= $base ?>/assets/i18n/traductions.js?v=20261126"></script>
   <script src="<?= $base ?>/assets/js/site.js?v=20261126"></script>
-  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126"></script>
+  <script src="<?= $base ?>/assets/js/candidature.js?v=20261126-cv"></script>
 </body>
 </html>

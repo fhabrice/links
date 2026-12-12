@@ -40,7 +40,7 @@
           "badge": "Spécialité Informatique",
           "titre": "Nous concevons vos",
           "titreAccent": "systèmes d'information",
-          "description": "Développement logiciel, réseaux, cloud et maintenance : des solutions numériques fiables, pensées pour les entreprises et institutions congolaises.",
+          "description": "Transformez vos outils numériques en leviers de croissance : applications métier, sites web, réseaux et maintenance. Nous vous aidons à simplifier vos opérations, à mieux exploiter vos données et à accompagner l’évolution de votre activité.",
           "boutonTexte": "Découvrir nos solutions",
           "boutonLien": "#grille-services"
         },
@@ -50,7 +50,7 @@
           "badge": "Spécialité Génie Civil",
           "titre": "Nous bâtissons des",
           "titreAccent": "infrastructures durables",
-          "description": "Études, gros œuvre, second œuvre et réhabilitation : nous réalisons vos bâtiments et ouvrages dans le respect des normes et des délais.",
+          "description": "Donnez une base solide à vos projets résidentiels, commerciaux et institutionnels. Études techniques, construction et réhabilitation : un accompagnement pour éclairer vos choix, anticiper les contraintes du chantier et suivre la réalisation de votre ouvrage.",
           "boutonTexte": "Parler de mon chantier",
           "boutonLien": "#contact"
         },
@@ -60,7 +60,7 @@
           "badge": "Spécialité Architecture & Design",
           "titre": "Nous dessinons vos",
           "titreAccent": "espaces de demain",
-          "description": "Plans 2D/3D, modélisation BIM, design intérieur et suivi esthétique : une architecture fonctionnelle, durable et ancrée dans le contexte local.",
+          "description": "Valorisez votre patrimoine avec des espaces pensés pour leurs usagers. Plans 2D/3D, modélisation BIM et design intérieur vous aident à visualiser le projet, à comparer les options et à concilier esthétique, fonctionnalité et budget.",
           "boutonTexte": "Imaginer mon projet",
           "boutonLien": "#contact"
         },
@@ -70,7 +70,7 @@
           "badge": "Spécialité Énergie renouvelable et environnement",
           "titre": "L'énergie solaire",
           "titreAccent": "pour tous",
-          "description": "Dimensionnement, installation et maintenance de kits solaires et systèmes hybrides : produisez votre propre électricité, sans coupure.",
+          "description": "Faites de l’autonomie énergétique un atout pour votre activité. Étude de consommation, solaire et systèmes hybrides : nous dimensionnons une solution adaptée à vos usages pour réduire votre dépendance au réseau et soutenir la continuité de vos opérations.",
           "boutonTexte": "Demander une étude",
           "boutonLien": "#contact"
         }
@@ -81,25 +81,25 @@
         "id": "informatique",
         "icone": "code",
         "titre": "Informatique",
-        "texte": "Développement, réseaux, cloud et cybersécurité : nous digitalisons vos activités et protégeons vos données."
+        "texte": "Gagnez en efficacité avec des applications, des réseaux et des outils numériques adaptés à vos métiers. Une technologie utile pour vos équipes et vos clients."
       },
       {
         "id": "construction",
         "icone": "btp",
         "titre": "Génie Civil",
-        "texte": "Génie Civil : études techniques, gros œuvre, second œuvre et réhabilitation. Notre branche Architecture & Design assure la conception, les plans et le suivi esthétique de vos ouvrages."
+        "texte": "Construisez et réhabilitez avec une vision claire des besoins techniques. Des études au suivi de chantier, nous accompagnons la concrétisation de votre projet immobilier."
       },
       {
         "id": "architecture",
         "icone": "architecture",
         "titre": "Architecture & Design",
-        "texte": "Branche du département Génie Civil : conception architecturale, plans d’exécution, design intérieur et maîtrise d’œuvre esthétique et technique."
+        "texte": "Projetez-vous avant de bâtir : conception, plans 2D/3D et design intérieur pour des espaces fonctionnels qui valorisent votre bien et respectent vos usages."
       },
       {
         "id": "energie",
         "icone": "solaire",
         "titre": "Énergie renouvelable et environnement",
-        "texte": "Solaire, hybridation et pompage : produisez une énergie propre, fiable et rentable, même hors réseau."
+        "texte": "Préparez votre autonomie énergétique avec des solutions solaires et hybrides dimensionnées selon votre consommation, votre site et vos priorités."
       }
     ],
     "services": [
@@ -148,27 +148,27 @@
     ],
     "approche": {
       "titre": "Une méthode claire, du début à la fin.",
-      "sousTitre": "Une méthode éprouvée, du diagnostic à la pérennisation",
+      "sousTitre": "Des décisions mieux préparées, des étapes lisibles et un accompagnement qui se poursuit après la mise en service.",
       "etapes": [
         {
           "numero": "01",
           "titre": "Diagnostic",
-          "description": "Audit du besoin, visite du site et analyse technique."
+          "description": "Nous clarifions vos objectifs, vos usages et vos contraintes de terrain pour définir les priorités et le périmètre du projet."
         },
         {
           "numero": "02",
           "titre": "Conception",
-          "description": "Devis détaillé, plans et choix du matériel adapté."
+          "description": "Nous traduisons vos besoins en options techniques, plans et devis détaillé pour vous permettre d’arbitrer en connaissance de cause."
         },
         {
           "numero": "03",
           "titre": "Réalisation",
-          "description": "Mise en œuvre par nos équipes, dans le respect des délais."
+          "description": "Nous organisons la mise en œuvre et le suivi technique, avec des échanges sur l’avancement et les ajustements nécessaires."
         },
         {
           "numero": "04",
           "titre": "Accompagnement",
-          "description": "Formation, maintenance et suivi après livraison."
+          "description": "Nous préparons la prise en main de la solution et définissons avec vous les besoins de formation, de maintenance et de suivi."
         }
       ]
     },
@@ -420,7 +420,7 @@
     },
     "logiciels": {
       "titre": "Nos solutions logicielles",
-      "sousTitre": "Applications Desktop d'ingénierie, Web Apps, Mobile Apps et plateformes métiers conçues et développées par LK-TECH pour les entreprises, bureaux d'études, écoles et organisateurs d'événements.",
+      "sousTitre": "Applications Desktop d’ingénierie, Web Apps, Mobile Apps et plateformes métiers conçues et développées par LK-TECH pour les entreprises, bureaux d’études, écoles et organisateurs d’événements.",
       "texteBouton": "Demander une démo",
       "items": [
         {
@@ -428,18 +428,18 @@
           "nom": "Stricto",
           "surnom": "MEGASTRUCTURE",
           "icone": "🏛️",
-          "plateforme": "Logiciel Desktop (Windows · Poste d'études)",
+          "plateforme": "Logiciel Desktop (Windows · Poste d’études)",
           "typePlateforme": "desktop",
           "categorie": "Ingénierie & Génie Civil",
           "badge": "Logiciel Phare · Desktop",
           "vedette": true,
-          "pitch": "Suite Desktop d'ingénierie structurelle, modélisation d'ouvrages & métrés BTP",
-          "explication": "Stricto — également appelé MEGASTRUCTURE — est notre logiciel Desktop de référence dédié aux ingénieurs civils, architectes et bureaux d'études techniques. Installé directement sur poste de travail pour une puissance de calcul maximale et une autonomie totale hors-ligne (en bureau d'études comme sur chantier), il pilote de bout en bout l'analyse des structures, la descente de charges, le dimensionnement béton armé et charpente métallique, les plans de ferraillage ainsi que le chiffrage quantitatif et estimatif des bâtiments multi-étages et grands ouvrages.",
-          "publicCible": "Bureaux d'études techniques (BET), ingénieurs en génie civil, cabinets d'architecture, entreprises BTP et facultés polytechniques.",
+          "pitch": "Suite Desktop d’ingénierie structurelle, modélisation d’ouvrages & métrés BTP",
+          "explication": "Stricto — également appelé MEGASTRUCTURE — est notre logiciel Desktop de référence dédié aux ingénieurs civils, architectes et bureaux d’études techniques. Installé directement sur poste de travail pour une puissance de calcul maximale et une autonomie totale hors-ligne (en bureau d’études comme sur chantier), il pilote de bout en bout l’analyse des structures, la descente de charges, le dimensionnement béton armé et charpente métallique, les plans de ferraillage ainsi que le chiffrage quantitatif et estimatif des bâtiments multi-étages et grands ouvrages.",
+          "publicCible": "Bureaux d’études techniques (BET), ingénieurs en génie civil, cabinets d’architecture, entreprises BTP et facultés polytechniques.",
           "modulesDetailles": [
             {
               "titre": "Analyse & Descente de charges",
-              "description": "Modélisation géométrique des trames et portiques, combinaisons d'actions (charges permanentes, exploitation, vent, séisme), calcul des sollicitations (N, V, M) et contrôle des flèches."
+              "description": "Modélisation géométrique des trames et portiques, combinaisons d’actions (charges permanentes, exploitation, vent, séisme), calcul des sollicitations (N, V, M) et contrôle des flèches."
             },
             {
               "titre": "Dimensionnement Béton Armé & Acier",
@@ -447,10 +447,10 @@
             },
             {
               "titre": "Ferraillage, Métrés & Devis BTP",
-              "description": "Sections d'armatures optimisées, bordereaux et nomenclatures d'aciers, cubatures de béton et génération instantanée du devis quantitatif et estimatif."
+              "description": "Sections d’armatures optimisées, bordereaux et nomenclatures d’aciers, cubatures de béton et génération instantanée du devis quantitatif et estimatif."
             },
             {
-              "titre": "Notes de calcul & Dossiers d'exécution",
+              "titre": "Notes de calcul & Dossiers d’exécution",
               "description": "Édition en un clic de notes de calcul complètes (PDF), tableaux récapitulatifs (Excel/CSV) et fiches techniques prêtes pour validation et chantier."
             }
           ],
@@ -465,24 +465,24 @@
             },
             {
               "label": "Ouvrages traités",
-              "valeur": "Bâtiments R+, immeubles, hangars, fondations & ouvrages d'art"
+              "valeur": "Bâtiments R+, immeubles, hangars, fondations & ouvrages d’art"
             },
             {
               "label": "Livrables générés",
-              "valeur": "Notes de calcul PDF, plans d'armatures, métrés & devis Excel"
+              "valeur": "Notes de calcul PDF, plans d’armatures, métrés & devis Excel"
             }
           ],
           "fonctionnalites": [
             "Moteur de calcul structurel Desktop ultra-rapide sans dépendance Internet",
             "Descente de charges multi-niveaux et combinaisons aux états limites (ELU / ELS)",
-            "Pré-dimensionnement d'avant-projet et vérification complète de stabilité",
-            "Nomenclatures d'aciers, cubatures béton et estimation budgétaire automatique",
+            "Pré-dimensionnement d’avant-projet et vérification complète de stabilité",
+            "Nomenclatures d’aciers, cubatures béton et estimation budgétaire automatique",
             "Export professionnel des notes de calcul PDF et bordereaux quantitatifs Excel",
             "Gestion multi-projets locale avec historique de révisions et sauvegarde sécurisée"
           ],
           "prix": 590,
           "devise": "USD",
-          "typePrix": "licence Desktop (poste ou bureau d'études)",
+          "typePrix": "licence Desktop (poste ou bureau d’études)",
           "actif": true
         },
         {
@@ -503,8 +503,8 @@
               "description": "Catalogue visuel des salles et événements, calendrier temps réel anti-double réservation et parcours client en 3 clics."
             },
             {
-              "titre": "Billetterie & Contrôle d'accès QR",
-              "description": "Génération d'invitations VIP et billets numériques infalsifiables avec scan QR Code rapide sur mobile à l'entrée."
+              "titre": "Billetterie & Contrôle d’accès QR",
+              "description": "Génération d’invitations VIP et billets numériques infalsifiables avec scan QR Code rapide sur mobile à l’entrée."
             },
             {
               "titre": "Paiements & Pilotage Organisateur",
@@ -514,7 +514,7 @@
           "fonctionnalites": [
             "Double plateforme synchronisée : Web App responsive + Mobile App (iOS & Android)",
             "Calendrier de disponibilité en temps réel pour salles, espaces et prestataires",
-            "Billetterie électronique, plan de placement / tables VIP et scan QR Code à l'accueil",
+            "Billetterie électronique, plan de placement / tables VIP et scan QR Code à l’accueil",
             "Paiements intégrés (M-Pesa, Airtel Money, Orange Money, carte & acomptes)",
             "Rappels automatiques par notifications Push, WhatsApp, SMS et e-mail",
             "Tableau de bord organisateur : réservations, recettes, devis et statistiques"
@@ -535,11 +535,11 @@
           "badge": "Gestion Académique",
           "vedette": false,
           "pitch": "Gestion intégrée des départements scolaires, sections, facultés et parcours élèves",
-          "explication": "Klaso structure et automatise le pilotage complet des départements scolaires, instituts techniques, écoles et établissements d'enseignement supérieur. Chaque chef de département, directeur des études, titulaire et comptable dispose d'un espace dédié pour administrer les filières, les attributions de cours, les emplois du temps, l'encodage sécurisé des cotes, les délibérations, le suivi des frais ainsi que la communication directe avec les parents et étudiants.",
+          "explication": "Klaso structure et automatise le pilotage complet des départements scolaires, instituts techniques, écoles et établissements d’enseignement supérieur. Chaque chef de département, directeur des études, titulaire et comptable dispose d’un espace dédié pour administrer les filières, les attributions de cours, les emplois du temps, l’encodage sécurisé des cotes, les délibérations, le suivi des frais ainsi que la communication directe avec les parents et étudiants.",
           "modulesDetailles": [
             {
               "titre": "Départements, Sections & Cours",
-              "description": "Organisation par département scolaire ou facultaire, filières, classes, charges horaires enseignants et grilles d'horaires."
+              "description": "Organisation par département scolaire ou facultaire, filières, classes, charges horaires enseignants et grilles d’horaires."
             },
             {
               "titre": "Cotes, Jury & Bulletins",
@@ -556,7 +556,7 @@
             "Calcul automatique des moyennes, délibérations assistées, bulletins et relevés PDF",
             "Comptabilité scolaire : suivi des frais, dérogations, reçus et états de recouvrement",
             "Notifications parents et étudiants par SMS, WhatsApp et espace numérique dédié",
-            "Archivage pluriannuel des dossiers académiques, cartes d'élèves et attestations"
+            "Archivage pluriannuel des dossiers académiques, cartes d’élèves et attestations"
           ],
           "prix": 350,
           "devise": "USD",
@@ -564,72 +564,72 @@
           "actif": true
         },
         {
-          "id": "gomagest",
-          "nom": "GomaGest Pro",
+          "id": "safisaha",
+          "nom": "SAFISAHA",
           "surnom": "",
-          "icone": "📦",
-          "plateforme": "Desktop & Hybride Hors-ligne",
-          "typePlateforme": "desktop",
-          "categorie": "Commerce, Stock & POS",
-          "badge": "Conçu par LK-TECH",
-          "vedette": false,
-          "pitch": "Gestion commerciale, stock multi-dépôts, facturation & point de vente hors-ligne",
-          "explication": "GomaGest Pro accompagne les commerces, supermarchés, dépôts pharmaceutiques, quincailleries et PME de la région. Il fonctionne sans interruption même sans connexion Internet et synchronise automatiquement les ventes, stocks et caisses multi-boutiques dès le retour du réseau.",
-          "fonctionnalites": [
-            "Point de vente rapide (POS), codes-barres et facturation bi-monnaie USD / CDF",
-            "Suivi des stocks multi-dépôts en temps réel et alertes de rupture",
-            "Mode hors-ligne natif avec synchronisation automatique entre succursales",
-            "Clôture journalière par caissier, suivi des créances clients et marges nettes"
-          ],
-          "prix": 240,
-          "devise": "USD",
-          "typePrix": "licence à l'unité",
-          "actif": true
-        },
-        {
-          "id": "batisuivi",
-          "nom": "BatiSuivi",
-          "surnom": "",
-          "icone": "🏗️",
-          "plateforme": "Web App & Mobile Chantier",
+          "icone": "💻",
+          "plateforme": "Application Web & Mobile",
           "typePlateforme": "web-mobile",
-          "categorie": "Chantiers BTP & Suivi Terrain",
+          "categorie": "Opérations & Services",
           "badge": "Conçu par LK-TECH",
           "vedette": false,
-          "pitch": "Suivi opérationnel de chantiers, consommation matériaux & rapports maître d'ouvrage",
-          "explication": "Complémentaire à Stricto (MEGASTRUCTURE) pour la phase d'exécution sur le terrain, BatiSuivi connecte vos chefs de chantier à la direction : pointage des équipes, contrôle des matériaux livrés, avancement photo horodaté et rapports automatiques partagés avec le client.",
+          "pitch": "Gestion opérationnelle et digitalisation des services au quotidien",
+          "explication": "SAFISAHA centralise le suivi de vos activités, opérations clients et flux de services au sein d’une interface claire et adaptée aux équipes de terrain comme de direction. Contactez LK-TECH pour une démonstration personnalisée selon votre secteur.",
           "fonctionnalites": [
-            "Journal de chantier mobile avec photos datées par lot de travaux",
-            "Suivi du budget consommé, bons d'entrée/sortie matériaux et avenants",
-            "Planning interactif des jalons et alertes de retard chantier",
-            "Portail client transparent et rapports d'avancement hebdomadaires PDF"
+            "Suivi structuré des opérations, prestations et demandes clients",
+            "Interface fluide accessible sur navigateur et appareils mobiles",
+            "Tableaux de bord d’activité et exports de rapports synthétiques",
+            "Paramétrage sur mesure et accompagnement par l’équipe LK-TECH"
           ],
-          "prix": 390,
+          "prix": null,
           "devise": "USD",
-          "typePrix": "licence annuelle",
+          "typePrix": "",
           "actif": true
         },
         {
-          "id": "solarwatch",
-          "nom": "SolarWatch",
+          "id": "lito-finance",
+          "nom": "LITO FINANCE",
           "surnom": "",
-          "icone": "☀️",
-          "plateforme": "Plateforme Web & Alertes Mobiles",
-          "typePlateforme": "web",
-          "categorie": "Énergie Solaire & Supervision",
+          "icone": "📊",
+          "plateforme": "Desktop & Plateforme Web Sécurisée",
+          "typePlateforme": "desktop",
+          "categorie": "Finance, Trésorerie & Comptabilité",
           "badge": "Conçu par LK-TECH",
           "vedette": false,
-          "pitch": "Supervision des installations solaires, parc batteries & maintenance préventive",
-          "explication": "SolarWatch surveille à distance vos kits solaires, systèmes hybrides et mini-centrales : production photovoltaïque, état de charge des batteries, alertes de surcharge ou de panne et planification des interventions techniques avant toute coupure.",
+          "pitch": "Pilotage financier, trésorerie multi-devises, facturation & reporting",
+          "explication": "LITO FINANCE accompagne les PME, coopératives, commerces et institutions dans la maîtrise rigoureuse de leurs flux financiers en USD et CDF : suivi de caisse et de banque, engagements, créances, facturation et états financiers clairs pour la prise de décision.",
           "fonctionnalites": [
-            "Suivi en direct de la production solaire, consommation et autonomie batterie",
-            "Alertes instantanées par SMS, WhatsApp ou e-mail en cas d'anomalie",
-            "Historique énergétique par site et carnet de maintenance préventive",
-            "Rapports mensuels de performance et rentabilité énergétique"
+            "Gestion de trésorerie bi-monnaie (USD / CDF) et rapprochements rapides",
+            "Suivi des recettes, dépenses par centre de coût, créances et échéanciers",
+            "Journal des opérations tracé avec profils d’accès et validation",
+            "États financiers, bilans périodiques et exports comptables PDF / Excel"
           ],
-          "prix": 290,
+          "prix": null,
           "devise": "USD",
-          "typePrix": "licence annuelle",
+          "typePrix": "",
+          "actif": true
+        },
+        {
+          "id": "youpendimmoselect",
+          "nom": "Youpendimmoselect",
+          "surnom": "",
+          "icone": "🏠",
+          "plateforme": "Plateforme Web & Mobile",
+          "typePlateforme": "web",
+          "categorie": "Immobilier & Gestion Locative",
+          "badge": "Conçu par LK-TECH",
+          "vedette": false,
+          "pitch": "Sélection de biens immobiliers, gestion locative et suivi de patrimoine",
+          "explication": "Youpendimmoselect facilite la mise en valeur, la sélection et la gestion de biens immobiliers (parcelles, appartements, immeubles et locaux commerciaux) : catalogue vérifié, suivi des contrats de bail, loyers, quittances et relation propriétaires-locataires.",
+          "fonctionnalites": [
+            "Catalogue structuré de biens à vendre ou à louer avec fiches détaillées",
+            "Gestion des baux, échéances de loyers, quittances et états des lieux",
+            "Suivi des demandes de visite et portail propriétaire / investisseur",
+            "Tableaux de bord de rentabilité locative et historique d’entretien"
+          ],
+          "prix": null,
+          "devise": "USD",
+          "typePrix": "",
           "actif": true
         }
       ]
@@ -667,20 +667,20 @@
     },
     "contact": {
       "titre": "Votre projet commence ici.",
-      "sousTitre": "Parlez-nous de votre besoin : nous vous aidons à trouver la solution adaptée.",
+      "sousTitre": "Un besoin à résoudre, un projet à développer ou une collaboration à proposer ? Présentez vos objectifs, votre localisation et votre calendrier pour préparer un premier échange utile.",
       "adresse": "Avenue du Lac, Goma, Nord-Kivu, RDC",
       "horaires": "Lundi – Samedi : 08h00 – 18h00",
       "messageSucces": "Merci ! Votre message a bien été envoyé."
     },
     "pied": {
-      "description": "LK-TECH réunit génie civil, architecture & design, technologie et énergie pour transformer vos idées en solutions concrètes. Basés à Goma, nous avançons avec vous, de la conception à la réalisation.",
+      "description": "Depuis Goma, LK-TECH relie génie civil, architecture, numérique et énergie pour accompagner les projets des particuliers, entreprises et institutions. Clients, investisseurs, partenaires : construisons des solutions utiles au territoire et à vos ambitions.",
       "mentions": "Tous droits réservés."
     },
     "travaillerAvecNous": {
       "surTitre": "REJOIGNEZ L'AVENTURE",
       "titre": "Travailler avec nous",
       "soustitre": "Envie de construire, coder ou électrifier l'avenir avec nous ? Rejoignez LK-TECH.",
-      "texte": "Nous recrutons régulièrement des talents en génie civil, architecture & design, informatique et énergie renouvelable. Que vous soyez jeune diplômé, freelance ou professionnel expérimenté, remplissez le formulaire ci-dessous : vos informations seront envoyées directement à notre adresse e-mail fabricenzarubara@gmail.com et enregistrées dans notre espace admin. Réponse rapide garantie.",
+      "texte": "Nous recrutons régulièrement des talents en génie civil, architecture & design, informatique et énergie renouvelable. Que vous soyez jeune diplômé, freelance ou professionnel expérimenté, remplissez le formulaire ci-dessous pour transmettre votre candidature à notre équipe. Nous vous recontacterons après examen de votre profil.",
       "avantages": [
         {
           "icone": "🏗️",
@@ -717,11 +717,11 @@
           "message": "",
           "lienCv": ""
         },
-        "notice": "Par défaut les candidatures arrivent directement par e-mail à fabricenzarubara@gmail.com (aucun Google Form requis). Vous pouvez optionnellement connecter un Google Form pour un suivi Sheets."
+        "notice": "Les candidatures sont transmises à notre équipe de recrutement et enregistrées dans notre espace de gestion."
       },
       "formulaire": {
         "titre": "Candidature complète",
-        "sousTitre": "Remplissez ce formulaire : vos données sont envoyées directement à fabricenzarubara@gmail.com et sauvegardées dans notre admin.",
+        "sousTitre": "Complétez ce formulaire pour transmettre votre dossier à notre équipe de recrutement.",
         "champsObligatoiresNote": "* Champs obligatoires",
         "boutonTexte": "Envoyer ma candidature",
         "messageSucces": "Merci ! Votre candidature a bien été envoyée. Nous vous recontactons rapidement.",

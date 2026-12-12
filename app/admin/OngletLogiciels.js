@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { api } from './api-client';
+import exemples from '../../lib/logiciels-exemples.json';
 
-const VIDE = {
-  id: '',
+const FORM_VIDE = {
   nom: '',
   surnom: '',
   icone: '💾',
@@ -14,473 +15,435 @@ const VIDE = {
   vedette: false,
   pitch: '',
   explication: '',
-  publicCible: '',
-  modulesDetailles: [],
-  specifications: [],
-  fonctionnalites: [],
-  prix: 0,
+  fonctionnalites: '',
+  prix: '',
   devise: 'USD',
   typePrix: 'licence annuelle',
   actif: true
 };
 
 /**
- * Onglet d'administration de la vitrine « Nos logiciels » :
- * permet d'ajouter, modifier, masquer ou supprimer les logiciels vendus
- * par l'entreprise (nom, alias ex. MEGASTRUCTURE, plateforme Desktop/Web/Mobile,
- * explication détaillée, fonctionnalités, prix, devise).
+ * Onglet « Logiciels » — publication des logiciels à vendre
+ * depuis l'espace d'administration (section « Nos logiciels »).
  */
-export default function OngletLogiciels({ initial, notifier, surMaj }) {
-  const init = initial || {};
-  const [titre, setTitre] = useState(init.titre || 'Nos solutions logicielles');
-  const [sousTitre, setSousTitre] = useState(init.sousTitre || '');
+export default function OngletLogiciels({ logiciels, rafraichir }) {
+  const [titre, setTitre] = useState(logiciels?.titre || 'Nos solutions logicielles');
+  const [sousTitre, setSousTitre] = useState(logiciels?.sousTitre || '');
   const [texteBouton, setTexteBouton] = useState(
-    init.texteBouton || 'Demander une démo'
+    logiciels?.texteBouton || 'Demander une démo'
   );
-  const [items, setItems] = useState(
-    Array.isArray(init.items) ? init.items : []
-  );
-  const [supprimes, setSupprimes] = useState(
-    Array.isArray(init.supprimes) ? init.supprimes : []
-  );
-  const [edition, setEdition] = useState(null);
-  const [texteFonc, setTexteFonc] = useState('');
-  const [enCours, setEnCours] = useState(false);
+  const [items, setItems] = useState(logiciels?.items || []);
+  const [form, setForm] = useState(FORM_VIDE);
+  const [editionId, setEditionId] = useState(null);
+  const [erreur, setErreur] = useState('');
+  const [retour, setRetour] = useState(null);
+  const [envoi, setEnvoi] = useState(false);
 
-  async function enregistrer(prochainsItems = items, prochainsSupprimes = supprimes) {
-    setEnCours(true);
+  // Resynchronisation après un enregistrement (nouvelles données du serveur).
+  useEffect(() => {
+    if (!logiciels) return;
+    setTitre(logiciels.titre || 'Nos solutions logicielles');
+    setSousTitre(logiciels.sousTitre || '');
+    setTexteBouton(logiciels.texteBouton || 'Demander une démo');
+    setItems(logiciels.items || []);
+  }, [logiciels]);
+
+  function construire(itemsMaj) {
+    return { titre, sousTitre, texteBouton, items: itemsMaj };
+  }
+
+  async function envoyer(itemsMaj, message) {
+    setErreur('');
+    setRetour(null);
+    setEnvoi(true);
     try {
-      const payload = {
-        logiciels: {
-          titre,
-          sousTitre,
-          texteBouton,
-          items: prochainsItems,
-          supprimes: prochainsSupprimes
-        }
-      };
-      const r = await fetch('/api/admin/logiciels', {
+      const { ok, donnees } = await api('/api/admin/logiciels', {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ logiciels: construire(itemsMaj) })
       });
-      const d = await r.json();
-      if (!r.ok) {
-        notifier(d.erreur || 'Enregistrement impossible.', 'err');
-      } else {
-        setItems(d.logiciels.items);
-        setSupprimes(d.logiciels.supprimes || []);
-        surMaj?.(d.logiciels);
-        notifier('Vitrine de logiciels mise à jour.');
+      if (!ok) {
+        setErreur(donnees.erreur || 'Enregistrement impossible.');
+        return false;
       }
+      setRetour({ statut: 'ok', texte: `✅ ${message}` });
+      rafraichir?.();
+      return true;
     } catch {
-      notifier('Erreur réseau.', 'err');
+      setErreur('Connexion impossible. Réessayez : vos modifications sont conservées.');
+      return false;
     } finally {
-      setEnCours(false);
+      setEnvoi(false);
     }
   }
 
-  function nouveau() {
-    setEdition({ ...VIDE, id: `log-${Date.now()}` });
-    setTexteFonc('');
+  function enregistrerSection(evenement) {
+    evenement.preventDefault();
+    envoyer(items, 'Paramètres de la section enregistrés.');
   }
 
-  function ouvrir(l) {
-    setEdition({
-      ...VIDE,
-      ...l,
-      fonctionnalites: [...(l.fonctionnalites || [])]
-    });
-    setTexteFonc((l.fonctionnalites || []).join('\n'));
-  }
-
-  function validerFiche(e) {
-    e.preventDefault();
-    if (!edition.nom.trim()) {
-      notifier('Indiquez le nom du logiciel.', 'err');
+  async function enregistrerLogiciel(evenement) {
+    evenement.preventDefault();
+    const donnees = Object.fromEntries(
+      new FormData(evenement.currentTarget).entries()
+    );
+    const nom = String(donnees.nom || '').trim();
+    if (!nom) {
+      setErreur('Le nom du logiciel est requis.');
       return;
     }
-    const fiche = {
-      ...edition,
-      nom: edition.nom.trim(),
-      surnom: (edition.surnom || '').trim(),
-      prix: Number(edition.prix) || 0,
-      fonctionnalites: texteFonc
+    const existant = editionId ? items.find((i) => i.id === editionId) : null;
+    const item = {
+      ...(existant || {}),
+      id: editionId || `log-${Date.now()}`,
+      nom,
+      surnom: String(donnees.surnom || '').trim(),
+      icone: String(donnees.icone || '').trim() || '💾',
+      plateforme: String(donnees.plateforme || '').trim(),
+      typePlateforme: ['desktop', 'web-mobile', 'web'].includes(donnees.typePlateforme)
+        ? donnees.typePlateforme
+        : 'web',
+      categorie: String(donnees.categorie || '').trim(),
+      badge: String(donnees.badge || '').trim(),
+      vedette: donnees.vedette === 'on',
+      pitch: String(donnees.pitch || '').trim(),
+      explication: String(donnees.explication || '').trim(),
+      fonctionnalites: String(donnees.fonctionnalites || '')
         .split('\n')
-        .map((s) => s.trim())
-        .filter(Boolean)
+        .map((f) => f.trim())
+        .filter(Boolean),
+      prix: String(donnees.prix ?? '').trim() === '' ? null : Number(donnees.prix),
+      devise: donnees.devise === 'CDF' ? 'CDF' : 'USD',
+      typePrix: String(donnees.typePrix || '').trim(),
+      actif: donnees.actif === 'on'
     };
-    const existe = items.some((x) => x.id === fiche.id);
-    const prochains = existe
-      ? items.map((x) => (x.id === fiche.id ? fiche : x))
-      : [...items, fiche];
-    setItems(prochains);
-    setEdition(null);
-    enregistrer(prochains, supprimes);
-  }
-
-  function basculerActif(l) {
-    const prochains = items.map((x) =>
-      x.id === l.id ? { ...x, actif: !x.actif } : x
+    const itemsMaj = editionId
+      ? items.map((i) => (i.id === editionId ? item : i))
+      : [...items, item];
+    const ok = await envoyer(
+      itemsMaj,
+      editionId
+        ? `« ${item.nom} » mis à jour.`
+        : `« ${item.nom} » publié — visible sur la page d'accueil.`
     );
-    setItems(prochains);
-    enregistrer(prochains, supprimes);
+    if (ok) {
+      setEditionId(null);
+      setForm(FORM_VIDE);
+    }
   }
 
-  function supprimer(l) {
-    if (!confirm(`Supprimer le logiciel « ${l.nom} » de la vitrine ?`)) return;
-    const prochains = items.filter((x) => x.id !== l.id);
-    const prochainsSupprimes = supprimes.includes(l.id)
-      ? supprimes
-      : [...supprimes, l.id];
-    setItems(prochains);
-    setSupprimes(prochainsSupprimes);
-    enregistrer(prochains, prochainsSupprimes);
+  function modifier(item) {
+    setErreur('');
+    setRetour(null);
+    setEditionId(item.id);
+    setForm({
+      nom: item.nom || '',
+      surnom: item.surnom || '',
+      icone: item.icone || '💾',
+      plateforme: item.plateforme || '',
+      typePlateforme: item.typePlateforme || 'web',
+      categorie: item.categorie || '',
+      badge: item.badge || '',
+      vedette: Boolean(item.vedette),
+      pitch: item.pitch || '',
+      explication: item.explication || '',
+      fonctionnalites: (item.fonctionnalites || []).join('\n'),
+      prix: item.prix == null ? '' : String(item.prix),
+      devise: item.devise || 'USD',
+      typePrix: item.typePrix || '',
+      actif: item.actif !== false
+    });
+    document
+      .getElementById('logiciel-formulaire')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+
+  function annulerEdition() {
+    setEditionId(null);
+    setForm(FORM_VIDE);
+    setErreur('');
+    setRetour(null);
+  }
+
+  function basculer(item) {
+    const itemsMaj = items.map((i) =>
+      i.id === item.id ? { ...i, actif: i.actif === false } : i
+    );
+    envoyer(
+      itemsMaj,
+      item.actif !== false
+        ? `« ${item.nom} » dépublié (masqué du site).`
+        : `« ${item.nom} » publié !`
+    );
+  }
+
+  function supprimer(item) {
+    if (!confirm(`Supprimer définitivement « ${item.nom} » ?`)) return;
+    envoyer(
+      items.filter((i) => i.id !== item.id),
+      `« ${item.nom} » supprimé.`
+    );
+  }
+
+  const champ = (cle) => ({
+    name: cle,
+    value: form[cle] ?? '',
+    onChange: (e) => setForm({ ...form, [cle]: e.target.value })
+  });
 
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
-      {/* En-tête de la section publique */}
-      <div className="panneau-admin">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '0.75rem',
-            marginBottom: '1rem'
-          }}
-        >
-          <div>
-            <h2 style={{ fontSize: '1.15rem', marginBottom: 2 }}>
-              En-tête de la section « Nos logiciels »
-            </h2>
-            <p className="texte-discret" style={{ fontSize: '0.86rem' }}>
-              Titre et texte d&apos;introduction affichés au-dessus de la vitrine sur
-              le site public.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="btn btn-primaire btn-petit"
-            disabled={enCours}
-            onClick={() => enregistrer()}
-          >
-            {enCours ? 'Enregistrement…' : 'Enregistrer l’en-tête'}
-          </button>
-        </div>
-
-        <div className="grille-2">
-          <div className="champ">
-            <label>Titre de la section</label>
-            <input
-              value={titre}
-              onChange={(e) => setTitre(e.target.value)}
-              placeholder="Nos solutions logicielles"
-            />
-          </div>
-          <div className="champ">
-            <label>Texte du bouton sur chaque carte</label>
-            <input
-              value={texteBouton}
-              onChange={(e) => setTexteBouton(e.target.value)}
-              placeholder="Demander une démo"
-            />
-          </div>
-        </div>
-        <div className="champ" style={{ marginTop: '0.85rem' }}>
-          <label>Sous-titre d&apos;introduction</label>
-          <textarea
-            rows={2}
-            value={sousTitre}
-            onChange={(e) => setSousTitre(e.target.value)}
-          />
-        </div>
-      </div>
-
-      {/* Formulaire d'ajout / modification d'un logiciel */}
-      {edition && (
-        <form onSubmit={validerFiche} className="panneau-admin">
-          <h3 style={{ fontSize: '1.05rem', marginBottom: '1rem' }}>
-            {items.some((x) => x.id === edition.id)
-              ? `Modifier « ${edition.nom} »`
-              : 'Nouveau logiciel à vendre'}
-          </h3>
-
+    <>
+      {/* ---------- Paramètres de la section ---------- */}
+      <div className="admin-section">
+        <h3>🧩 Section « Nos logiciels » (page d’accueil)</h3>
+        <p className="aide-section">
+          Titre et texte affichés au-dessus de la vitrine de logiciels.
+        </p>
+        <form onSubmit={enregistrerSection}>
           <div className="grille-2">
             <div className="champ">
-              <label>Nom du logiciel *</label>
+              <label>Titre de la section</label>
               <input
+                value={titre}
+                onChange={(e) => setTitre(e.target.value)}
+                maxLength={200}
+              />
+            </div>
+            <div className="champ">
+              <label>Texte du bouton</label>
+              <input
+                value={texteBouton}
+                onChange={(e) => setTexteBouton(e.target.value)}
+                maxLength={80}
+              />
+            </div>
+          </div>
+          <div className="champ">
+            <label>Sous-titre</label>
+            <input
+              value={sousTitre}
+              onChange={(e) => setSousTitre(e.target.value)}
+              maxLength={600}
+            />
+          </div>
+          <button className="bouton bouton-clair" type="submit" disabled={envoi}>
+            {envoi ? 'Enregistrement…' : 'Enregistrer la section'}
+          </button>
+        </form>
+      </div>
+
+      <div className="admin-section">
+        <h3>Charger la sélection LK-TECH</h3>
+        <p className="aide-section">
+          Stricto (MEGASTRUCTURE), Smart Booking, Klaso, SAFISAHA, LITO FINANCE et
+          Youpendimmoselect constituent le catalogue de référence. Ce bouton
+          remplace le catalogue actuel uniquement après confirmation.
+        </p>
+        <button
+          className="bouton bouton-clair"
+          disabled={envoi}
+          onClick={async () => {
+            if (
+              !confirm(
+                'Remplacer les logiciels actuels par le catalogue complet LK-TECH ?'
+              )
+            )
+              return;
+            if (
+              await envoyer(
+                structuredClone(exemples),
+                'Sélection LK-TECH chargée.'
+              )
+            ) {
+              setEditionId(null);
+              setForm(FORM_VIDE);
+            }
+          }}
+        >
+          Charger le catalogue LK-TECH ({exemples.length} logiciels)
+        </button>
+      </div>
+
+      {/* ---------- Formulaire d'ajout / édition ---------- */}
+      <div className="admin-section" id="logiciel-formulaire">
+        <h3>
+          {editionId
+            ? `✏️ Modifier « ${form.nom} »`
+            : '🚀 Publier un logiciel à vendre'}
+        </h3>
+        <p className="aide-section">
+          Il apparaît aussitôt dans la vitrine de la page d’accueil, avec sa
+          plateforme, son explication et ses fonctionnalités.
+        </p>
+        {erreur && <div className="alerte">{erreur}</div>}
+        <form onSubmit={enregistrerLogiciel} key={editionId || 'nouveau'}>
+          <div className="grille-2">
+            <div className="champ">
+              <label>Nom *</label>
+              <input
+                {...champ('nom')}
                 required
-                value={edition.nom}
-                onChange={(e) =>
-                  setEdition({ ...edition, nom: e.target.value })
-                }
-                placeholder="Ex. Stricto, Smart Booking, Klaso…"
+                maxLength={120}
+                placeholder="Stricto, Smart Booking, Klaso…"
               />
             </div>
             <div className="champ">
               <label>Alias / Second nom (facultatif)</label>
               <input
-                value={edition.surnom || ''}
-                onChange={(e) =>
-                  setEdition({ ...edition, surnom: e.target.value })
-                }
+                {...champ('surnom')}
+                maxLength={80}
                 placeholder="Ex. MEGASTRUCTURE"
               />
             </div>
-          </div>
-
-          <div className="grille-2" style={{ marginTop: '0.85rem' }}>
             <div className="champ">
               <label>Icône (emoji)</label>
-              <input
-                value={edition.icone}
-                onChange={(e) =>
-                  setEdition({ ...edition, icone: e.target.value })
-                }
-                placeholder="🏛️"
-              />
+              <input {...champ('icone')} maxLength={8} placeholder="🏛️" />
             </div>
             <div className="champ">
               <label>Catégorie métier</label>
               <input
-                value={edition.categorie || ''}
-                onChange={(e) =>
-                  setEdition({ ...edition, categorie: e.target.value })
-                }
-                placeholder="Ex. Ingénierie & Génie Civil, Événementiel…"
+                {...champ('categorie')}
+                maxLength={100}
+                placeholder="Ingénierie & Génie Civil, Événementiel…"
               />
             </div>
-          </div>
-
-          <div className="grille-2" style={{ marginTop: '0.85rem' }}>
             <div className="champ">
               <label>Plateforme affichée</label>
               <input
-                value={edition.plateforme || ''}
-                onChange={(e) =>
-                  setEdition({ ...edition, plateforme: e.target.value })
-                }
-                placeholder="Ex. Logiciel Desktop (Windows), Web App & Mobile App…"
+                {...champ('plateforme')}
+                maxLength={120}
+                placeholder="Logiciel Desktop (Windows), Web App & Mobile App…"
               />
             </div>
             <div className="champ">
               <label>Famille de plateforme (filtre vitrine)</label>
-              <select
-                value={edition.typePlateforme || 'web'}
-                onChange={(e) =>
-                  setEdition({ ...edition, typePlateforme: e.target.value })
-                }
-              >
+              <select {...champ('typePlateforme')}>
                 <option value="desktop">Desktop (Poste de travail)</option>
                 <option value="web-mobile">Web App &amp; Mobile App</option>
                 <option value="web">Application Web / Cloud</option>
               </select>
             </div>
-          </div>
-
-          <div className="grille-2" style={{ marginTop: '0.85rem' }}>
             <div className="champ">
-              <label>Accroche courte (pitch)</label>
+              <label>Prix (laisser vide pour « Sur devis »)</label>
               <input
-                value={edition.pitch}
-                onChange={(e) =>
-                  setEdition({ ...edition, pitch: e.target.value })
-                }
-                placeholder="Ex. Suite Desktop d'ingénierie structurelle & métrés BTP"
+                {...champ('prix')}
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Vide : sur devis"
+              />
+            </div>
+            <div className="champ">
+              <label>Devise</label>
+              <select {...champ('devise')}>
+                <option value="USD">USD ($)</option>
+                <option value="CDF">CDF (FC)</option>
+              </select>
+            </div>
+            <div className="champ">
+              <label>Type de licence</label>
+              <input
+                {...champ('typePrix')}
+                maxLength={80}
+                placeholder="licence Desktop, abonnement annuel…"
               />
             </div>
             <div className="champ">
               <label>Badge</label>
               <input
-                value={edition.badge}
-                onChange={(e) =>
-                  setEdition({ ...edition, badge: e.target.value })
-                }
-                placeholder="Ex. Logiciel Phare · Desktop, Web App + Mobile App…"
+                {...champ('badge')}
+                maxLength={60}
+                placeholder="Conçu par LK-TECH…"
               />
             </div>
           </div>
-
-          <div className="champ" style={{ marginTop: '0.85rem' }}>
-            <label>Explication détaillée (ce que fait le logiciel)</label>
-            <textarea
-              rows={5}
-              value={edition.explication}
-              onChange={(e) =>
-                setEdition({ ...edition, explication: e.target.value })
-              }
-              placeholder="Décrivez clairement à qui s'adresse le logiciel, quel problème il résout et comment il fonctionne…"
+          <div className="champ">
+            <label>Accroche (phrase courte)</label>
+            <input
+              {...champ('pitch')}
+              maxLength={200}
+              placeholder="Suite Desktop d'ingénierie structurelle & métrés BTP…"
             />
           </div>
-
-          <div className="champ" style={{ marginTop: '0.85rem' }}>
-            <label>Fonctionnalités clés (une par ligne)</label>
+          <div className="champ">
+            <label>Explication du logiciel</label>
             <textarea
-              rows={5}
-              value={texteFonc}
-              onChange={(e) => setTexteFonc(e.target.value)}
+              {...champ('explication')}
+              rows={4}
+              maxLength={3500}
+              placeholder="Ce que fait le logiciel, pour qui, et pourquoi il est utile…"
+            />
+          </div>
+          <div className="champ">
+            <label>Fonctionnalités (une par ligne)</label>
+            <textarea
+              {...champ('fonctionnalites')}
+              rows={4}
               placeholder={
-                'Moteur de calcul structurel Desktop hors-ligne\nNotes de calcul PDF et métrés Excel\n…'
+                'Moteur de calcul structurel Desktop hors-ligne\nNotes de calcul PDF\n…'
               }
             />
           </div>
-
-          <div className="grille-2" style={{ marginTop: '0.85rem' }}>
-            <div className="champ">
-              <label>Prix (0 = « Sur devis »)</label>
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <input
-                  type="number"
-                  min={0}
-                  step="any"
-                  value={edition.prix}
-                  onChange={(e) =>
-                    setEdition({ ...edition, prix: e.target.value })
-                  }
-                />
-                <select
-                  style={{ maxWidth: 110 }}
-                  value={edition.devise}
-                  onChange={(e) =>
-                    setEdition({ ...edition, devise: e.target.value })
-                  }
-                >
-                  <option value="USD">USD</option>
-                  <option value="CDF">CDF</option>
-                </select>
-              </div>
-            </div>
-            <div className="champ">
-              <label>Précision sur le tarif</label>
-              <input
-                value={edition.typePrix}
-                onChange={(e) =>
-                  setEdition({ ...edition, typePrix: e.target.value })
-                }
-                placeholder="Ex. licence Desktop, abonnement annuel Web + Mobile…"
-              />
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              gap: '1.5rem',
-              flexWrap: 'wrap',
-              marginTop: '0.85rem'
-            }}
-          >
-            <label
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                cursor: 'pointer'
-              }}
-            >
+          <div className="champ" style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+            <label className="logiciel-check">
               <input
                 type="checkbox"
-                checked={Boolean(edition.vedette)}
-                onChange={(e) =>
-                  setEdition({ ...edition, vedette: e.target.checked })
-                }
-                style={{ width: 'auto' }}
-              />
+                name="vedette"
+                checked={Boolean(form.vedette)}
+                onChange={(e) => setForm({ ...form, vedette: e.target.checked })}
+              />{' '}
               Mettre en avant en fiche phare détaillée (ex. Stricto · MEGASTRUCTURE)
             </label>
-
-            <label
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                cursor: 'pointer'
-              }}
-            >
+            <label className="logiciel-check">
               <input
                 type="checkbox"
-                checked={edition.actif !== false}
-                onChange={(e) =>
-                  setEdition({ ...edition, actif: e.target.checked })
-                }
-                style={{ width: 'auto' }}
-              />
-              Afficher ce logiciel sur le site public
+                name="actif"
+                checked={form.actif}
+                onChange={(e) => setForm({ ...form, actif: e.target.checked })}
+              />{' '}
+              Publier sur le site (visible dans la vitrine)
             </label>
           </div>
-
-          <div
-            style={{
-              display: 'flex',
-              gap: '0.6rem',
-              justifyContent: 'flex-end',
-              marginTop: '1.1rem'
-            }}
-          >
-            <button
-              type="button"
-              className="btn btn-contour btn-petit"
-              onClick={() => setEdition(null)}
-            >
-              Annuler
+          <div className="actions">
+            <button className="bouton bouton-vert" type="submit" disabled={envoi}>
+              {envoi
+                ? 'Enregistrement…'
+                : editionId
+                  ? '💾 Enregistrer les modifications'
+                  : '🚀 Publier le logiciel'}
             </button>
-            <button
-              type="submit"
-              className="btn btn-primaire btn-petit"
-              disabled={enCours}
-            >
-              Enregistrer ce logiciel
-            </button>
+            {editionId && (
+              <button className="mini-bouton" type="button" onClick={annulerEdition}>
+                Annuler
+              </button>
+            )}
           </div>
         </form>
-      )}
+      </div>
 
-      {/* Liste des logiciels */}
-      <div className="panneau-admin">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '0.75rem',
-            marginBottom: '1rem'
-          }}
-        >
-          <div>
-            <h2 style={{ fontSize: '1.15rem', marginBottom: 2 }}>
-              Logiciels en vitrine ({items.length})
-            </h2>
-            <p className="texte-discret" style={{ fontSize: '0.86rem' }}>
-              Stricto (MEGASTRUCTURE), Smart Booking, Klaso et vos solutions métiers.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="btn btn-primaire btn-petit"
-            onClick={nouveau}
+      {/* ---------- Liste des logiciels ---------- */}
+      <div className="admin-section">
+        <h3>📚 Logiciels publiés ({items.length})</h3>
+        {retour && (
+          <span className={`retour-admin ${retour.statut}`}>{retour.texte}</span>
+        )}
+        {!items.length && (
+          <p className="vide">Aucun logiciel — publiez le premier ci-dessus.</p>
+        )}
+        {!!items.length && (
+          <div
+            className="tableau-defilant"
+            role="region"
+            aria-label="Liste des logiciels"
+            tabIndex={0}
           >
-            + Ajouter un logiciel
-          </button>
-        </div>
-
-        {items.length === 0 ? (
-          <p className="texte-discret">
-            Aucun logiciel pour le moment. Cliquez sur « Ajouter un logiciel ».
-          </p>
-        ) : (
-          <div className="tableau-wrap">
             <table className="tableau">
               <thead>
                 <tr>
                   <th>Logiciel</th>
                   <th>Plateforme</th>
-                  <th>Tarif</th>
-                  <th>Statut</th>
-                  <th></th>
+                  <th>Prix</th>
+                  <th>Publication</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -491,76 +454,40 @@ export default function OngletLogiciels({ initial, notifier, surMaj }) {
                         {l.icone} {l.nom}
                         {l.surnom ? ` · ${l.surnom}` : ''}
                       </strong>
-                      {l.vedette && (
-                        <span
-                          className="statut statut-confirme"
-                          style={{ marginLeft: '0.45rem', fontSize: '0.7rem' }}
-                        >
-                          Phare
-                        </span>
-                      )}
-                      {l.pitch && (
-                        <div
-                          className="texte-discret"
-                          style={{ fontSize: '0.82rem' }}
-                        >
-                          {l.pitch}
-                        </div>
-                      )}
+                      {l.pitch && <div className="logiciel-pitch">{l.pitch}</div>}
                     </td>
-                    <td style={{ fontSize: '0.85rem' }}>
-                      {l.plateforme || l.badge || '—'}
-                    </td>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      {Number(l.prix) > 0 ? (
-                        <>
-                          <strong>
-                            {Number(l.prix).toLocaleString('fr-FR')} {l.devise}
-                          </strong>
-                          {l.typePrix && (
-                            <div
-                              className="texte-discret"
-                              style={{ fontSize: '0.78rem' }}
-                            >
-                              {l.typePrix}
-                            </div>
-                          )}
-                        </>
-                      ) : (
-                        <span className="texte-discret">Sur devis</span>
-                      )}
-                    </td>
+                    <td>{l.plateforme || l.badge || '—'}</td>
                     <td>
-                      <span
-                        className={`statut ${
-                          l.actif !== false ? 'statut-confirme' : 'statut-annule'
-                        }`}
-                      >
-                        {l.actif !== false ? 'Publié' : 'Masqué'}
-                      </span>
+                      {l.prix == null || l.prix === ''
+                        ? 'Sur devis'
+                        : `${l.prix} ${l.devise}`}
+                      {l.typePrix && (
+                        <div className="logiciel-type">{l.typePrix}</div>
+                      )}
                     </td>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      <div style={{ display: 'flex', gap: '0.35rem' }}>
+                    <td>{l.actif !== false ? '✅ Publié' : '⏸️ Brouillon'}</td>
+                    <td>
+                      <div className="actions">
                         <button
+                          className="mini-bouton"
                           type="button"
-                          className="btn btn-contour btn-petit"
-                          onClick={() => ouvrir(l)}
+                          onClick={() => modifier(l)}
                         >
                           Modifier
                         </button>
                         <button
+                          className="mini-bouton"
                           type="button"
-                          className="btn btn-contour btn-petit"
-                          onClick={() => basculerActif(l)}
+                          onClick={() => basculer(l)}
                         >
-                          {l.actif !== false ? 'Masquer' : 'Publier'}
+                          {l.actif !== false ? 'Dépublier' : 'Publier'}
                         </button>
                         <button
+                          className="mini-bouton danger"
                           type="button"
-                          className="btn btn-danger btn-petit"
                           onClick={() => supprimer(l)}
                         >
-                          ✕
+                          Supprimer
                         </button>
                       </div>
                     </td>
@@ -571,6 +498,6 @@ export default function OngletLogiciels({ initial, notifier, surMaj }) {
           </div>
         )}
       </div>
-    </div>
+    </>
   );
 }
