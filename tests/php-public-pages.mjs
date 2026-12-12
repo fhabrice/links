@@ -73,19 +73,21 @@ try {
   assert.equal(php.readFileAsText('/site/data/security.json'), beforeReset);
 
   let html = await render('index.php');
-  for (const name of ['SAFISAHA', 'LITO FINANCE', 'Youpendimmoselect']) {
+  for (const name of ['Stricto', 'Smart Booking', 'Klaso', 'SAFISAHA', 'LITO FINANCE', 'Youpendimmoselect']) {
     assert.match(html, new RegExp(`<h3[^>]*>${name}</h3>`), `${name}: carte exposée sans JavaScript`);
   }
+  assert.ok(html.includes('MEGASTRUCTURE'), 'alias MEGASTRUCTURE exposé sur Stricto');
   assert.ok(html.includes('Sur devis'));
 
   // Une configuration explicite de l'admin reste prioritaire sur les modèles.
   const content = structuredClone(defaults.contenu);
+  const nomMasque = content.logiciels.items[1].nom;
   content.logiciels.items[0].nom = '<Logiciel personnalisé>';
   content.logiciels.items[1].actif = false;
   php.writeFile('/site/data/content.json', JSON.stringify(content));
   html = await render('index.php');
   assert.match(html, /<h3[^>]*>&lt;Logiciel personnalisé&gt;<\/h3>/);
-  assert.doesNotMatch(html, /<h3[^>]*>LITO FINANCE<\/h3>/);
+  assert.doesNotMatch(html, new RegExp(`<h3[^>]*>${nomMasque}</h3>`));
 
   content.logiciels.items = [];
   php.writeFile('/site/data/content.json', JSON.stringify(content));

@@ -4,6 +4,7 @@ import { lireContenu, lireReglages } from '../lib/store';
 import FormulaireContact from './components/FormulaireContact';
 import MenuNavigation from './components/MenuNavigation';
 import PiedDePage from './components/PiedDePage';
+import VitrineLogiciels from './components/VitrineLogiciels';
 
 export const dynamic = 'force-dynamic';
 
@@ -162,51 +163,29 @@ export default async function Accueil() {
         </div>
       </section>
 
-      <section className="section" id="logiciels" style={{ background: '#eef2f7' }}>
+      <section className="section section-logiciels" id="logiciels">
         <div className="conteneur">
-          <h2>{logiciels.titre || 'Nos logiciels'}</h2>
-          <p className="sous-titre">
-            {logiciels.sousTitre ||
-              'Des logiciels conçus par LK-TECH, avec pour chacun une explication complète.'}
-          </p>
-          <div className="logiciels-grille">
-            {logicielsPublies.map((l) => (
-                <article className="carte carte-logiciel" key={l.id}>
-                  <div className="logiciel-entete">
-                    <span className="logiciel-icone" aria-hidden="true">
-                      {l.icone || '💾'}
-                    </span>
-                    <div>
-                      <h3>{l.nom}</h3>
-                      <p className="logiciel-pitch">{l.pitch}</p>
-                    </div>
-                  </div>
-                  {l.badge && <span className="produit-badge">{l.badge}</span>}
-                  <p className="logiciel-explication">{l.explication}</p>
-                  {(l.fonctionnalites || []).length > 0 && (
-                    <ul className="logiciel-fonctions">
-                      {l.fonctionnalites.map((f) => (
-                        <li key={f}>{f}</li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="logiciel-pied">
-                    <div className="logiciel-prix">
-                      <span className="produit-prix">{formaterPrix(l)}</span>
-                      {l.typePrix && (
-                        <span className="logiciel-type">{l.typePrix}</span>
-                      )}
-                    </div>
-                    <a className="bouton bouton-vert" href="#contact">
-                      {logiciels.texteBouton || 'Demander une démo'}
-                    </a>
-                  </div>
-                </article>
-              ))}
-            {!logicielsPublies.length && (
-              <p className="vide">Notre catalogue évolue. Contactez-nous pour découvrir les solutions disponibles.</p>
-            )}
+          <div className="logiciels-intro">
+            <span className="logiciels-surtitre">
+              ÉDITION LOGICIELLE LK-TECH — DESKTOP · WEB APP · MOBILE APP
+            </span>
+            <h2>{logiciels.titre || 'Nos solutions logicielles'}</h2>
+            <p className="sous-titre">
+              {logiciels.sousTitre ||
+                "Applications Desktop d'ingénierie, Web Apps, Mobile Apps et plateformes métiers conçues et développées par LK-TECH."}
+            </p>
           </div>
+          {logicielsPublies.length > 0 ? (
+            <VitrineLogiciels
+              items={logicielsPublies}
+              texteBouton={logiciels.texteBouton || 'Demander une démo'}
+            />
+          ) : (
+            <p className="vide">
+              Notre catalogue évolue. Contactez-nous pour découvrir les solutions
+              disponibles.
+            </p>
+          )}
         </div>
       </section>
 

@@ -142,13 +142,17 @@ final class Store
         return $fusion;
     }
 
-    /** Met à jour les anciens exemples, jamais un catalogue personnalisé ou vidé. */
+    /** Met à jour les anciens exemples restés intacts, jamais un catalogue personnalisé ou vidé. */
     private function actualiserExemplesLogiciels(array $contenu): array
     {
-        $ancien = lire_json($this->racine . '/lib/logiciels-anciens-exemples.json', null);
-        // == ignore uniquement l'ordre des clés JSON ; les valeurs doivent coïncider.
-        if ($ancien !== null && ($contenu['logiciels'] ?? null) == $ancien) {
-            $contenu['logiciels'] = $this->defauts['contenu']['logiciels'];
+        $actuel = $contenu['logiciels'] ?? null;
+        foreach (['/lib/logiciels-anciens-exemples.json', '/lib/logiciels-anciens-exemples-v2.json'] as $chemin) {
+            $ancien = lire_json($this->racine . $chemin, null);
+            // == ignore uniquement l'ordre des clés JSON ; les valeurs doivent coïncider.
+            if ($ancien !== null && $actuel == $ancien) {
+                $contenu['logiciels'] = $this->defauts['contenu']['logiciels'];
+                break;
+            }
         }
         return $contenu;
     }

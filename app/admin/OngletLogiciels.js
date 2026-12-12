@@ -6,8 +6,13 @@ import exemples from '../../lib/logiciels-exemples.json';
 
 const FORM_VIDE = {
   nom: '',
+  surnom: '',
   icone: '💾',
+  plateforme: 'Application Web & Mobile',
+  typePlateforme: 'web-mobile',
+  categorie: 'Solution Métier',
   badge: 'Conçu par LK-TECH',
+  vedette: false,
   pitch: '',
   explication: '',
   fonctionnalites: '',
@@ -22,7 +27,7 @@ const FORM_VIDE = {
  * depuis l'espace d'administration (section « Nos logiciels »).
  */
 export default function OngletLogiciels({ logiciels, rafraichir }) {
-  const [titre, setTitre] = useState(logiciels?.titre || 'Nos logiciels');
+  const [titre, setTitre] = useState(logiciels?.titre || 'Nos solutions logicielles');
   const [sousTitre, setSousTitre] = useState(logiciels?.sousTitre || '');
   const [texteBouton, setTexteBouton] = useState(
     logiciels?.texteBouton || 'Demander une démo'
@@ -37,7 +42,7 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
   // Resynchronisation après un enregistrement (nouvelles données du serveur).
   useEffect(() => {
     if (!logiciels) return;
-    setTitre(logiciels.titre || 'Nos logiciels');
+    setTitre(logiciels.titre || 'Nos solutions logicielles');
     setSousTitre(logiciels.sousTitre || '');
     setTexteBouton(logiciels.texteBouton || 'Demander une démo');
     setItems(logiciels.items || []);
@@ -61,7 +66,7 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
         return false;
       }
       setRetour({ statut: 'ok', texte: `✅ ${message}` });
-      rafraichir();
+      rafraichir?.();
       return true;
     } catch {
       setErreur('Connexion impossible. Réessayez : vos modifications sont conservées.');
@@ -86,11 +91,20 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
       setErreur('Le nom du logiciel est requis.');
       return;
     }
+    const existant = editionId ? items.find((i) => i.id === editionId) : null;
     const item = {
+      ...(existant || {}),
       id: editionId || `log-${Date.now()}`,
       nom,
+      surnom: String(donnees.surnom || '').trim(),
       icone: String(donnees.icone || '').trim() || '💾',
+      plateforme: String(donnees.plateforme || '').trim(),
+      typePlateforme: ['desktop', 'web-mobile', 'web'].includes(donnees.typePlateforme)
+        ? donnees.typePlateforme
+        : 'web',
+      categorie: String(donnees.categorie || '').trim(),
       badge: String(donnees.badge || '').trim(),
+      vedette: donnees.vedette === 'on',
       pitch: String(donnees.pitch || '').trim(),
       explication: String(donnees.explication || '').trim(),
       fonctionnalites: String(donnees.fonctionnalites || '')
@@ -123,12 +137,17 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
     setEditionId(item.id);
     setForm({
       nom: item.nom || '',
+      surnom: item.surnom || '',
       icone: item.icone || '💾',
+      plateforme: item.plateforme || '',
+      typePlateforme: item.typePlateforme || 'web',
+      categorie: item.categorie || '',
       badge: item.badge || '',
+      vedette: Boolean(item.vedette),
       pitch: item.pitch || '',
       explication: item.explication || '',
       fonctionnalites: (item.fonctionnalites || []).join('\n'),
-      prix: String(item.prix ?? ''),
+      prix: item.prix == null ? '' : String(item.prix),
       devise: item.devise || 'USD',
       typePrix: item.typePrix || '',
       actif: item.actif !== false
@@ -167,7 +186,7 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
 
   const champ = (cle) => ({
     name: cle,
-    value: form[cle],
+    value: form[cle] ?? '',
     onChange: (e) => setForm({ ...form, [cle]: e.target.value })
   });
 
@@ -214,14 +233,34 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
 
       <div className="admin-section">
         <h3>Charger la sélection LK-TECH</h3>
-        <p className="aide-section">SAFISAHA, LITO FINANCE et Youpendimmoselect sont des fiches de départ : modifiez leur nom, leur présentation, leurs fonctionnalités et leur tarif. Ce bouton remplace le catalogue actuel uniquement après confirmation.</p>
-        <button className="bouton bouton-clair" disabled={envoi} onClick={async () => {
-          if (!confirm('Remplacer les logiciels actuels par SAFISAHA, LITO FINANCE et Youpendimmoselect ?')) return;
-          if (await envoyer(structuredClone(exemples), 'Sélection LK-TECH chargée.')) {
-            setEditionId(null);
-            setForm(FORM_VIDE);
-          }
-        }}>Charger les 3 logiciels LK-TECH</button>
+        <p className="aide-section">
+          Stricto (MEGASTRUCTURE), Smart Booking, Klaso, SAFISAHA, LITO FINANCE et
+          Youpendimmoselect constituent le catalogue de référence. Ce bouton
+          remplace le catalogue actuel uniquement après confirmation.
+        </p>
+        <button
+          className="bouton bouton-clair"
+          disabled={envoi}
+          onClick={async () => {
+            if (
+              !confirm(
+                'Remplacer les logiciels actuels par le catalogue complet LK-TECH ?'
+              )
+            )
+              return;
+            if (
+              await envoyer(
+                structuredClone(exemples),
+                'Sélection LK-TECH chargée.'
+              )
+            ) {
+              setEditionId(null);
+              setForm(FORM_VIDE);
+            }
+          }}
+        >
+          Charger le catalogue LK-TECH ({exemples.length} logiciels)
+        </button>
       </div>
 
       {/* ---------- Formulaire d'ajout / édition ---------- */}
@@ -232,23 +271,66 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
             : '🚀 Publier un logiciel à vendre'}
         </h3>
         <p className="aide-section">
-          Il apparaît aussitôt dans la vitrine de la page d’accueil, avec son
-          explication et ses fonctionnalités.
+          Il apparaît aussitôt dans la vitrine de la page d’accueil, avec sa
+          plateforme, son explication et ses fonctionnalités.
         </p>
         {erreur && <div className="alerte">{erreur}</div>}
         <form onSubmit={enregistrerLogiciel} key={editionId || 'nouveau'}>
           <div className="grille-2">
             <div className="champ">
               <label>Nom *</label>
-              <input {...champ('nom')} required maxLength={120} placeholder="SAFISAHA, LITO FINANCE…" />
+              <input
+                {...champ('nom')}
+                required
+                maxLength={120}
+                placeholder="Stricto, Smart Booking, Klaso…"
+              />
+            </div>
+            <div className="champ">
+              <label>Alias / Second nom (facultatif)</label>
+              <input
+                {...champ('surnom')}
+                maxLength={80}
+                placeholder="Ex. MEGASTRUCTURE"
+              />
             </div>
             <div className="champ">
               <label>Icône (emoji)</label>
-              <input {...champ('icone')} maxLength={8} placeholder="📦" />
+              <input {...champ('icone')} maxLength={8} placeholder="🏛️" />
+            </div>
+            <div className="champ">
+              <label>Catégorie métier</label>
+              <input
+                {...champ('categorie')}
+                maxLength={100}
+                placeholder="Ingénierie & Génie Civil, Événementiel…"
+              />
+            </div>
+            <div className="champ">
+              <label>Plateforme affichée</label>
+              <input
+                {...champ('plateforme')}
+                maxLength={120}
+                placeholder="Logiciel Desktop (Windows), Web App & Mobile App…"
+              />
+            </div>
+            <div className="champ">
+              <label>Famille de plateforme (filtre vitrine)</label>
+              <select {...champ('typePlateforme')}>
+                <option value="desktop">Desktop (Poste de travail)</option>
+                <option value="web-mobile">Web App &amp; Mobile App</option>
+                <option value="web">Application Web / Cloud</option>
+              </select>
             </div>
             <div className="champ">
               <label>Prix (laisser vide pour « Sur devis »)</label>
-              <input {...champ('prix')} type="number" min="0" step="1" placeholder="Vide : sur devis" />
+              <input
+                {...champ('prix')}
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Vide : sur devis"
+              />
             </div>
             <div className="champ">
               <label>Devise</label>
@@ -261,8 +343,8 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
               <label>Type de licence</label>
               <input
                 {...champ('typePrix')}
-                maxLength={60}
-                placeholder="licence annuelle…"
+                maxLength={80}
+                placeholder="licence Desktop, abonnement annuel…"
               />
             </div>
             <div className="champ">
@@ -278,8 +360,8 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
             <label>Accroche (phrase courte)</label>
             <input
               {...champ('pitch')}
-              maxLength={160}
-              placeholder="Gestion de stock & point de vente…"
+              maxLength={200}
+              placeholder="Suite Desktop d'ingénierie structurelle & métrés BTP…"
             />
           </div>
           <div className="champ">
@@ -287,7 +369,7 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
             <textarea
               {...champ('explication')}
               rows={4}
-              maxLength={2500}
+              maxLength={3500}
               placeholder="Ce que fait le logiciel, pour qui, et pourquoi il est utile…"
             />
           </div>
@@ -296,10 +378,21 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
             <textarea
               {...champ('fonctionnalites')}
               rows={4}
-              placeholder={'Stock et ventes en temps réel\nFactures imprimables\n…'}
+              placeholder={
+                'Moteur de calcul structurel Desktop hors-ligne\nNotes de calcul PDF\n…'
+              }
             />
           </div>
-          <div className="champ">
+          <div className="champ" style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+            <label className="logiciel-check">
+              <input
+                type="checkbox"
+                name="vedette"
+                checked={Boolean(form.vedette)}
+                onChange={(e) => setForm({ ...form, vedette: e.target.checked })}
+              />{' '}
+              Mettre en avant en fiche phare détaillée (ex. Stricto · MEGASTRUCTURE)
+            </label>
             <label className="logiciel-check">
               <input
                 type="checkbox"
@@ -337,11 +430,17 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
           <p className="vide">Aucun logiciel — publiez le premier ci-dessus.</p>
         )}
         {!!items.length && (
-          <div className="tableau-defilant" role="region" aria-label="Liste des logiciels" tabIndex={0}>
+          <div
+            className="tableau-defilant"
+            role="region"
+            aria-label="Liste des logiciels"
+            tabIndex={0}
+          >
             <table className="tableau">
               <thead>
                 <tr>
                   <th>Logiciel</th>
+                  <th>Plateforme</th>
                   <th>Prix</th>
                   <th>Publication</th>
                   <th>Actions</th>
@@ -353,11 +452,15 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
                     <td>
                       <strong>
                         {l.icone} {l.nom}
+                        {l.surnom ? ` · ${l.surnom}` : ''}
                       </strong>
                       {l.pitch && <div className="logiciel-pitch">{l.pitch}</div>}
                     </td>
+                    <td>{l.plateforme || l.badge || '—'}</td>
                     <td>
-                      {l.prix == null || l.prix === '' ? 'Sur devis' : `${l.prix} ${l.devise}`}
+                      {l.prix == null || l.prix === ''
+                        ? 'Sur devis'
+                        : `${l.prix} ${l.devise}`}
                       {l.typePrix && (
                         <div className="logiciel-type">{l.typePrix}</div>
                       )}
@@ -365,14 +468,23 @@ export default function OngletLogiciels({ logiciels, rafraichir }) {
                     <td>{l.actif !== false ? '✅ Publié' : '⏸️ Brouillon'}</td>
                     <td>
                       <div className="actions">
-                        <button className="mini-bouton" onClick={() => modifier(l)}>
+                        <button
+                          className="mini-bouton"
+                          type="button"
+                          onClick={() => modifier(l)}
+                        >
                           Modifier
                         </button>
-                        <button className="mini-bouton" onClick={() => basculer(l)}>
+                        <button
+                          className="mini-bouton"
+                          type="button"
+                          onClick={() => basculer(l)}
+                        >
                           {l.actif !== false ? 'Dépublier' : 'Publier'}
                         </button>
                         <button
                           className="mini-bouton danger"
+                          type="button"
                           onClick={() => supprimer(l)}
                         >
                           Supprimer

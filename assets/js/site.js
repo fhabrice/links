@@ -951,8 +951,56 @@
       if ($('#bandeau-maintenance')) $('#bandeau-maintenance').hidden = etat.reglages.maintenance !== true;
     }
 
+  function brancherVitrineLogiciels() {
+    const vitrine = $('#vitrine-logiciels');
+    if (!vitrine) return;
+
+    vitrine.addEventListener('click', (e) => {
+      const btnFiltre = e.target.closest('[data-filtre-logiciel]');
+      if (btnFiltre) {
+        const cible = btnFiltre.dataset.filtreLogiciel || 'tous';
+        vitrine.querySelectorAll('[data-filtre-logiciel]').forEach((b) => {
+          const actif = b === btnFiltre;
+          b.classList.toggle('actif', actif);
+          b.setAttribute('aria-selected', actif ? 'true' : 'false');
+        });
+        vitrine.querySelectorAll('[data-plateforme-item]').forEach((carte) => {
+          const type = carte.dataset.plateformeItem || 'web';
+          carte.hidden = cible !== 'tous' && type !== cible;
+        });
+        return;
+      }
+
+      const btnDemo = e.target.closest('[data-demo-logiciel]');
+      if (btnDemo) {
+        const nomLog = btnDemo.dataset.demoLogiciel || '';
+        const plat = btnDemo.dataset.demoPlateforme || '';
+        if (!nomLog) return;
+        const champSujet = $('#c-sujet');
+        const champMsg = $('#c-message');
+        const champNom = $('#c-nom');
+        const precisionPlat = plat ? ` (${plat})` : '';
+        if (champSujet) {
+          const optDemo = [...champSujet.options].find(
+            (o) => o.value === 'Démo / Licence logicielle'
+          );
+          champSujet.value = optDemo
+            ? optDemo.value
+            : 'Informatique & digital';
+        }
+        if (champMsg && !champMsg.value.includes(nomLog)) {
+          champMsg.value = `Bonjour LK-TECH,\n\nJe souhaite planifier une démonstration et connaître les modalités d'acquisition pour « ${nomLog} »${precisionPlat}.\n\nStructure / Entreprise : \nNombre de postes ou utilisateurs : `;
+        }
+        setTimeout(() => {
+          if (champNom) champNom.focus({ preventScroll: true });
+        }, 450);
+      }
+    });
+  }
+
     rendrePanier();
     brancherFormulaire();
+    brancherVitrineLogiciels();
 
     $('#btn-panier')?.addEventListener('click', () => ouvrirPanier(true));
     $('#panier-fermer')?.addEventListener('click', () => ouvrirPanier(false));

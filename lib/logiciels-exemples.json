@@ -1,12 +1,162 @@
 [
   {
+    "id": "stricto",
+    "nom": "Stricto",
+    "surnom": "MEGASTRUCTURE",
+    "icone": "🏛️",
+    "plateforme": "Logiciel Desktop (Windows · Poste d’études)",
+    "typePlateforme": "desktop",
+    "categorie": "Ingénierie & Génie Civil",
+    "badge": "Logiciel Phare · Desktop",
+    "vedette": true,
+    "pitch": "Suite Desktop d’ingénierie structurelle, modélisation d’ouvrages & métrés BTP",
+    "explication": "Stricto — également appelé MEGASTRUCTURE — est notre logiciel Desktop de référence dédié aux ingénieurs civils, architectes et bureaux d’études techniques. Installé directement sur poste de travail pour une puissance de calcul maximale et une autonomie totale hors-ligne (en bureau d’études comme sur chantier), il pilote de bout en bout l’analyse des structures, la descente de charges, le dimensionnement béton armé et charpente métallique, les plans de ferraillage ainsi que le chiffrage quantitatif et estimatif des bâtiments multi-étages et grands ouvrages.",
+    "publicCible": "Bureaux d’études techniques (BET), ingénieurs en génie civil, cabinets d’architecture, entreprises BTP et facultés polytechniques.",
+    "modulesDetailles": [
+      {
+        "titre": "Analyse & Descente de charges",
+        "description": "Modélisation géométrique des trames et portiques, combinaisons d’actions (charges permanentes, exploitation, vent, séisme), calcul des sollicitations (N, V, M) et contrôle des flèches."
+      },
+      {
+        "titre": "Dimensionnement Béton Armé & Acier",
+        "description": "Calcul automatisé des poutres continues, poteaux élancés, dalles pleines ou nervurées, voiles porteurs, escaliers, semelles isolées/filantes et radiers généraux."
+      },
+      {
+        "titre": "Ferraillage, Métrés & Devis BTP",
+        "description": "Sections d’armatures optimisées, bordereaux et nomenclatures d’aciers, cubatures de béton et génération instantanée du devis quantitatif et estimatif."
+      },
+      {
+        "titre": "Notes de calcul & Dossiers d’exécution",
+        "description": "Édition en un clic de notes de calcul complètes (PDF), tableaux récapitulatifs (Excel/CSV) et fiches techniques prêtes pour validation et chantier."
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Environnement",
+        "valeur": "Application Desktop native (Windows 10/11 · 64 bits)"
+      },
+      {
+        "label": "Autonomie",
+        "valeur": "100 % local & hors-ligne + partage réseau local (LAN)"
+      },
+      {
+        "label": "Ouvrages traités",
+        "valeur": "Bâtiments R+, immeubles, hangars, fondations & ouvrages d’art"
+      },
+      {
+        "label": "Livrables générés",
+        "valeur": "Notes de calcul PDF, plans d’armatures, métrés & devis Excel"
+      }
+    ],
+    "fonctionnalites": [
+      "Moteur de calcul structurel Desktop ultra-rapide sans dépendance Internet",
+      "Descente de charges multi-niveaux et combinaisons aux états limites (ELU / ELS)",
+      "Pré-dimensionnement d’avant-projet et vérification complète de stabilité",
+      "Nomenclatures d’aciers, cubatures béton et estimation budgétaire automatique",
+      "Export professionnel des notes de calcul PDF et bordereaux quantitatifs Excel",
+      "Gestion multi-projets locale avec historique de révisions et sauvegarde sécurisée"
+    ],
+    "prix": 590,
+    "devise": "USD",
+    "typePrix": "licence Desktop (poste ou bureau d’études)",
+    "actif": true
+  },
+  {
+    "id": "smart-booking",
+    "nom": "Smart Booking",
+    "surnom": "",
+    "icone": "🎟️",
+    "plateforme": "Web App & Mobile App (Android · iOS)",
+    "typePlateforme": "web-mobile",
+    "categorie": "Événementiel & Réservation",
+    "badge": "Web App + Mobile App",
+    "vedette": false,
+    "pitch": "Réservation événementielle, gestion de salles, billetterie digitale & scan QR",
+    "explication": "Smart Booking réunit une Web App moderne et une Mobile App fluide (Android & iOS) pour digitaliser toutes les réservations événementielles : salles de fête et de conférence, concerts, séminaires, hôtels, espaces coworking et prestations événementielles (traiteur, sonorisation, décoration). Les clients vérifient les disponibilités en direct, réservent depuis leur téléphone, paient par Mobile Money ou carte et reçoivent instantanément leur e-billet ou contrat avec QR Code sécurisé.",
+    "modulesDetailles": [
+      {
+        "titre": "Portail Web & App Mobile",
+        "description": "Catalogue visuel des salles et événements, calendrier temps réel anti-double réservation et parcours client en 3 clics."
+      },
+      {
+        "titre": "Billetterie & Contrôle d’accès QR",
+        "description": "Génération d’invitations VIP et billets numériques infalsifiables avec scan QR Code rapide sur mobile à l’entrée."
+      },
+      {
+        "titre": "Paiements & Pilotage Organisateur",
+        "description": "Acomptes et paiements Mobile Money (M-Pesa, Airtel, Orange), facturation et suivi en direct du remplissage."
+      }
+    ],
+    "fonctionnalites": [
+      "Double plateforme synchronisée : Web App responsive + Mobile App (iOS & Android)",
+      "Calendrier de disponibilité en temps réel pour salles, espaces et prestataires",
+      "Billetterie électronique, plan de placement / tables VIP et scan QR Code à l’accueil",
+      "Paiements intégrés (M-Pesa, Airtel Money, Orange Money, carte & acomptes)",
+      "Rappels automatiques par notifications Push, WhatsApp, SMS et e-mail",
+      "Tableau de bord organisateur : réservations, recettes, devis et statistiques"
+    ],
+    "prix": 380,
+    "devise": "USD",
+    "typePrix": "abonnement annuel Web + Mobile",
+    "actif": true
+  },
+  {
+    "id": "klaso",
+    "nom": "Klaso",
+    "surnom": "",
+    "icone": "🎓",
+    "plateforme": "Application Web & Cloud / Réseau Établissement",
+    "typePlateforme": "web",
+    "categorie": "Éducation & Départements Scolaires",
+    "badge": "Gestion Académique",
+    "vedette": false,
+    "pitch": "Gestion intégrée des départements scolaires, sections, facultés et parcours élèves",
+    "explication": "Klaso structure et automatise le pilotage complet des départements scolaires, instituts techniques, écoles et établissements d’enseignement supérieur. Chaque chef de département, directeur des études, titulaire et comptable dispose d’un espace dédié pour administrer les filières, les attributions de cours, les emplois du temps, l’encodage sécurisé des cotes, les délibérations, le suivi des frais ainsi que la communication directe avec les parents et étudiants.",
+    "modulesDetailles": [
+      {
+        "titre": "Départements, Sections & Cours",
+        "description": "Organisation par département scolaire ou facultaire, filières, classes, charges horaires enseignants et grilles d’horaires."
+      },
+      {
+        "titre": "Cotes, Jury & Bulletins",
+        "description": "Encodage verrouillé par période, calcul pondéré automatique, grilles de délibération, bulletins et palmarès officiels."
+      },
+      {
+        "titre": "Finances & Portail Parents",
+        "description": "Gestion des minervals et frais par tranche, reçus imprimables et alertes instantanées aux parents par SMS / WhatsApp."
+      }
+    ],
+    "fonctionnalites": [
+      "Pilotage multi-départements scolaires, sections, options, promotions et classes",
+      "Affectation des enseignants, suivi des présences, cahier de textes et horaires",
+      "Calcul automatique des moyennes, délibérations assistées, bulletins et relevés PDF",
+      "Comptabilité scolaire : suivi des frais, dérogations, reçus et états de recouvrement",
+      "Notifications parents et étudiants par SMS, WhatsApp et espace numérique dédié",
+      "Archivage pluriannuel des dossiers académiques, cartes d’élèves et attestations"
+    ],
+    "prix": 350,
+    "devise": "USD",
+    "typePrix": "licence annuelle établissement",
+    "actif": true
+  },
+  {
     "id": "safisaha",
     "nom": "SAFISAHA",
+    "surnom": "",
     "icone": "💻",
+    "plateforme": "Application Web & Mobile",
+    "typePlateforme": "web-mobile",
+    "categorie": "Opérations & Services",
     "badge": "Conçu par LK-TECH",
-    "pitch": "Découvrez SAFISAHA avec notre équipe.",
-    "explication": "Contactez LK-TECH pour découvrir ce logiciel, ses usages et les possibilités d’accompagnement selon votre projet.",
-    "fonctionnalites": [],
+    "vedette": false,
+    "pitch": "Gestion opérationnelle et digitalisation des services au quotidien",
+    "explication": "SAFISAHA centralise le suivi de vos activités, opérations clients et flux de services au sein d’une interface claire et adaptée aux équipes de terrain comme de direction. Contactez LK-TECH pour une démonstration personnalisée selon votre secteur.",
+    "fonctionnalites": [
+      "Suivi structuré des opérations, prestations et demandes clients",
+      "Interface fluide accessible sur navigateur et appareils mobiles",
+      "Tableaux de bord d’activité et exports de rapports synthétiques",
+      "Paramétrage sur mesure et accompagnement par l’équipe LK-TECH"
+    ],
     "prix": null,
     "devise": "USD",
     "typePrix": "",
@@ -15,11 +165,21 @@
   {
     "id": "lito-finance",
     "nom": "LITO FINANCE",
+    "surnom": "",
     "icone": "📊",
+    "plateforme": "Desktop & Plateforme Web Sécurisée",
+    "typePlateforme": "desktop",
+    "categorie": "Finance, Trésorerie & Comptabilité",
     "badge": "Conçu par LK-TECH",
-    "pitch": "Découvrez LITO FINANCE avec notre équipe.",
-    "explication": "Contactez LK-TECH pour découvrir ce logiciel, ses usages et les possibilités d’accompagnement selon votre projet.",
-    "fonctionnalites": [],
+    "vedette": false,
+    "pitch": "Pilotage financier, trésorerie multi-devises, facturation & reporting",
+    "explication": "LITO FINANCE accompagne les PME, coopératives, commerces et institutions dans la maîtrise rigoureuse de leurs flux financiers en USD et CDF : suivi de caisse et de banque, engagements, créances, facturation et états financiers clairs pour la prise de décision.",
+    "fonctionnalites": [
+      "Gestion de trésorerie bi-monnaie (USD / CDF) et rapprochements rapides",
+      "Suivi des recettes, dépenses par centre de coût, créances et échéanciers",
+      "Journal des opérations tracé avec profils d’accès et validation",
+      "États financiers, bilans périodiques et exports comptables PDF / Excel"
+    ],
     "prix": null,
     "devise": "USD",
     "typePrix": "",
@@ -28,11 +188,21 @@
   {
     "id": "youpendimmoselect",
     "nom": "Youpendimmoselect",
+    "surnom": "",
     "icone": "🏠",
+    "plateforme": "Plateforme Web & Mobile",
+    "typePlateforme": "web",
+    "categorie": "Immobilier & Gestion Locative",
     "badge": "Conçu par LK-TECH",
-    "pitch": "Découvrez Youpendimmoselect avec notre équipe.",
-    "explication": "Contactez LK-TECH pour découvrir ce logiciel, ses usages et les possibilités d’accompagnement selon votre projet.",
-    "fonctionnalites": [],
+    "vedette": false,
+    "pitch": "Sélection de biens immobiliers, gestion locative et suivi de patrimoine",
+    "explication": "Youpendimmoselect facilite la mise en valeur, la sélection et la gestion de biens immobiliers (parcelles, appartements, immeubles et locaux commerciaux) : catalogue vérifié, suivi des contrats de bail, loyers, quittances et relation propriétaires-locataires.",
+    "fonctionnalites": [
+      "Catalogue structuré de biens à vendre ou à louer avec fiches détaillées",
+      "Gestion des baux, échéances de loyers, quittances et états des lieux",
+      "Suivi des demandes de visite et portail propriétaire / investisseur",
+      "Tableaux de bord de rentabilité locative et historique d’entretien"
+    ],
     "prix": null,
     "devise": "USD",
     "typePrix": "",
