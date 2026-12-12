@@ -5,6 +5,7 @@ import FormulaireContact from './components/FormulaireContact';
 import MenuNavigation from './components/MenuNavigation';
 import PiedDePage from './components/PiedDePage';
 import VitrineLogiciels from './components/VitrineLogiciels';
+import Effets3DAccueil from './components/Effets3DAccueil';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,6 +67,7 @@ export default async function Accueil() {
       </header>
 
       <section className="hero">
+        <canvas className="hero-3d-canvas" aria-hidden="true" />
         <div className="conteneur hero-grille">
           <div className="hero-contenu">
             <span className="badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
@@ -95,6 +97,16 @@ export default async function Accueil() {
               width="640"
               height="480"
             />
+            <div className="hero-visuel-badge3d" data-sans-traduction="1">
+              <span className="hero-visuel-badge3d__signe">
+                LK<span>·</span>
+              </span>
+              <span>
+                Des idées solides.
+                <br />
+                <strong>Des solutions concrètes.</strong>
+              </span>
+            </div>
           </div>
         </div>
         <div className="conteneur hero-specialites" aria-label="Nos spécialités">
@@ -357,6 +369,7 @@ export default async function Accueil() {
       </section>
 
       <PiedDePage contenu={contenu} maintenance={reglages.maintenance} />
+      <Effets3DAccueil />
     </>
   );
 }

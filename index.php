@@ -120,6 +120,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <!-- ============================== ACCUEIL ============================== -->
   <main id="contenu-principal">
   <section class="hero" id="accueil" aria-labelledby="hero-titre">
+    <canvas class="hero-3d-canvas" aria-hidden="true"></canvas>
     <div class="conteneur hero__inner">
       <div class="hero__grille">
         <div class="hero__contenu">
@@ -785,5 +786,6 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <script src="<?= e(asset_url('assets/i18n/traductions.js')) ?>"></script>
   <script src="<?= e(asset_url('assets/js/site.js')) ?>"></script>
   <script src="<?= e(asset_url('assets/js/candidature.js')) ?>"></script>
+  <script src="<?= e(asset_url('assets/js/effets-3d.js')) ?>"></script>
 </body>
 </html>
