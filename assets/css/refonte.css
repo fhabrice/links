@@ -172,7 +172,6 @@ h1,h2,h3,h4 { letter-spacing: -.04em; }
 .marque__texte { max-width: 177px; }
 .lien-evitement { position: fixed; z-index: 200; top: .5rem; left: .5rem; background: #fff; padding: .8rem; transform: translateY(-150%); }
 .lien-evitement:focus { transform: none; }
-.illustration-note { display: block; position: absolute; left: 0; bottom: -.7rem; font-size: .62rem; color: #66766c; }
 .solutions-detail { background: var(--primaire); color: #fff; padding: 2rem; margin-bottom: 1.5rem; scroll-margin-top: 110px; }
 .solutions-detail .onglets { gap: 2rem; margin-bottom: 1.75rem; }
 .solutions-detail .onglet { font-size: .92rem; font-weight: 600; }
