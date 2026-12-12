@@ -49,7 +49,7 @@ export default function VitrineLogiciels({
 
   return (
     <div className="vitrine-logiciels">
-      {/* Barre de filtres par plateforme */}
+      {/* Barre de filtres centrée par plateforme */}
       <div
         className="logiciels-filtres"
         role="tablist"
@@ -81,6 +81,11 @@ export default function VitrineLogiciels({
       {/* Fiche Phare ultra-détaillée (ex. Stricto · MEGASTRUCTURE) */}
       {vedettes.map((l) => {
         const nomComplet = l.surnom ? `${l.nom} (${l.surnom})` : l.nom;
+        const aPrixExplicite =
+          l.prix !== null &&
+          l.prix !== undefined &&
+          String(l.prix).trim() !== '';
+
         return (
           <article key={l.id} className="logiciel-vedette">
             <div className="logiciel-vedette-ruban">
@@ -100,7 +105,7 @@ export default function VitrineLogiciels({
                 )}
               </div>
               <span className="logiciel-vedette-dispo">
-                Exécution locale haute performance · 100 % Hors-ligne
+                ● Exécution locale haute performance · 100 % Hors-ligne
               </span>
             </div>
 
@@ -155,13 +160,13 @@ export default function VitrineLogiciels({
                 l.modulesDetailles.length > 0 && (
                   <div className="logiciel-vedette-modules-bloc">
                     <div className="logiciel-sous-entete">
-                      Architecture &amp; modules intégrés au poste Desktop
+                      Architecture &amp; 4 modules intégrés au poste Desktop
                     </div>
                     <div className="logiciel-vedette-modules">
                       {l.modulesDetailles.map((m, idx) => (
                         <div key={idx} className="logiciel-module-carte">
                           <div className="logiciel-module-num">
-                            0{idx + 1}
+                            MODULE 0{idx + 1}
                           </div>
                           <h4>{m.titre}</h4>
                           <p>{m.description}</p>
@@ -199,9 +204,7 @@ export default function VitrineLogiciels({
                   Acquisition &amp; déploiement
                 </span>
                 <div className="logiciel-tarif-ligne">
-                  {l.prix !== null &&
-                  l.prix !== undefined &&
-                  String(l.prix).trim() !== '' ? (
+                  {aPrixExplicite ? (
                     <>
                       <strong className="logiciel-vedette-montant">
                         {Number(l.prix).toLocaleString('fr-FR')}{' '}
@@ -248,12 +251,26 @@ export default function VitrineLogiciels({
         );
       })}
 
-      {/* Grille des autres logiciels (Smart Booking, Klaso, GomaGest, BatiSuivi, SolarWatch…) */}
+      {/* Grille harmonisée des autres logiciels (Smart Booking, Klaso, SAFISAHA, LITO FINANCE, Youpendimmoselect…) */}
       {standards.length > 0 && (
         <div className="logiciels-grille">
           {standards.map((l) => {
             const nomComplet = l.surnom ? `${l.nom} (${l.surnom})` : l.nom;
             const typePlat = l.typePlateforme || 'web';
+            const aPrixExplicite =
+              l.prix !== null &&
+              l.prix !== undefined &&
+              String(l.prix).trim() !== '';
+            const toutesFonc = Array.isArray(l.fonctionnalites)
+              ? l.fonctionnalites
+              : [];
+            const foncPrincipales = toutesFonc.slice(0, 4);
+            const foncSupplementaires = toutesFonc.slice(4);
+            const modules = Array.isArray(l.modulesDetailles)
+              ? l.modulesDetailles
+              : [];
+            const aDetails = modules.length > 0 || foncSupplementaires.length > 0;
+
             return (
               <article
                 key={l.id}
@@ -289,32 +306,46 @@ export default function VitrineLogiciels({
                   <p className="logiciel-explication">{l.explication}</p>
                 )}
 
-                {Array.isArray(l.modulesDetailles) &&
-                  l.modulesDetailles.length > 0 && (
-                    <div className="logiciel-mini-modules">
-                      {l.modulesDetailles.map((m, idx) => (
-                        <div key={idx} className="logiciel-mini-module">
-                          <strong>{m.titre}</strong>
-                          <span>{m.description}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                {foncPrincipales.length > 0 && (
+                  <ul className="logiciel-fonc">
+                    {foncPrincipales.map((f, idx) => (
+                      <li key={idx}>{f}</li>
+                    ))}
+                  </ul>
+                )}
 
-                {Array.isArray(l.fonctionnalites) &&
-                  l.fonctionnalites.length > 0 && (
-                    <ul className="logiciel-fonc">
-                      {l.fonctionnalites.map((f, idx) => (
-                        <li key={idx}>{f}</li>
-                      ))}
-                    </ul>
-                  )}
+                {aDetails && (
+                  <details className="logiciel-accordeon">
+                    <summary>
+                      {modules.length > 0
+                        ? `Voir les ${modules.length} modules détaillés`
+                        : 'Plus de fonctionnalités'}
+                    </summary>
+                    <div className="logiciel-accordeon-corps">
+                      {modules.length > 0 && (
+                        <div className="logiciel-mini-modules">
+                          {modules.map((m, idx) => (
+                            <div key={idx} className="logiciel-mini-module">
+                              <strong>{m.titre}</strong>
+                              <span>{m.description}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {foncSupplementaires.length > 0 && (
+                        <ul className="logiciel-fonc logiciel-fonc-plus">
+                          {foncSupplementaires.map((f, idx) => (
+                            <li key={idx}>{f}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </details>
+                )}
 
                 <div className="logiciel-pied">
                   <div className="logiciel-prix">
-                    {l.prix !== null &&
-                    l.prix !== undefined &&
-                    String(l.prix).trim() !== '' ? (
+                    {aPrixExplicite ? (
                       <>
                         <strong>
                           {Number(l.prix).toLocaleString('fr-FR')}{' '}
@@ -323,12 +354,15 @@ export default function VitrineLogiciels({
                         {l.typePrix && <span>{l.typePrix}</span>}
                       </>
                     ) : (
-                      <strong>Sur devis</strong>
+                      <>
+                        <strong>Sur devis</strong>
+                        <span>Démo &amp; licence adaptée</span>
+                      </>
                     )}
                   </div>
                   <a
                     href="#contact"
-                    className="btn btn--petit"
+                    className="btn btn--accent btn--petit"
                     onClick={() => demanderDemo(nomComplet, l.plateforme)}
                   >
                     {texteBouton} ↗
@@ -351,9 +385,10 @@ export default function VitrineLogiciels({
             internes ?
           </h3>
           <p>
-            Notre équipe conçoit et déploie vos <strong>applications Desktop</strong>,{' '}
-            <strong>Web Apps</strong>, <strong>Mobile Apps (Android &amp; iOS)</strong>{' '}
-            et ERP métiers avec formation des équipes et support technique local.
+            Notre équipe conçoit et déploie vos{' '}
+            <strong>applications Desktop</strong>, <strong>Web Apps</strong>,{' '}
+            <strong>Mobile Apps (Android &amp; iOS)</strong> et ERP métiers avec
+            formation des équipes et support technique local.
           </p>
         </div>
         <a

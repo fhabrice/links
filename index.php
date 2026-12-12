@@ -427,6 +427,11 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
             $prixNum = $aPrixExplicite ? (float) $log['prix'] : null;
             $deviseLog = $log['devise'] ?? 'USD';
             $pitchLog = $log['pitch'] ?? ($log['resume'] ?? '');
+            $toutesFonc = (!empty($log['fonctionnalites']) && is_array($log['fonctionnalites'])) ? array_values($log['fonctionnalites']) : [];
+            $foncPrincipales = array_slice($toutesFonc, 0, 4);
+            $foncSupp = array_slice($toutesFonc, 4);
+            $modulesLog = (!empty($log['modulesDetailles']) && is_array($log['modulesDetailles'])) ? $log['modulesDetailles'] : [];
+            $aDetails = !empty($modulesLog) || !empty($foncSupp);
           ?>
             <article class="logiciel-carte logiciel-plat-<?= e($typePlat) ?>" data-plateforme-item="<?= e($typePlat) ?>">
               <div class="logiciel-carte-meta">
@@ -457,23 +462,37 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
                 <p class="logiciel-explication"><?= e($log['explication']) ?></p>
               <?php endif; ?>
 
-              <?php if (!empty($log['modulesDetailles']) && is_array($log['modulesDetailles'])): ?>
-                <div class="logiciel-mini-modules">
-                  <?php foreach ($log['modulesDetailles'] as $mod): ?>
-                    <div class="logiciel-mini-module">
-                      <strong><?= e($mod['titre'] ?? '') ?></strong>
-                      <span><?= e($mod['description'] ?? '') ?></span>
-                    </div>
-                  <?php endforeach; ?>
-                </div>
-              <?php endif; ?>
-
-              <?php if (!empty($log['fonctionnalites']) && is_array($log['fonctionnalites'])): ?>
+              <?php if (!empty($foncPrincipales)): ?>
                 <ul class="logiciel-fonc">
-                  <?php foreach ($log['fonctionnalites'] as $f): ?>
+                  <?php foreach ($foncPrincipales as $f): ?>
                     <li><?= e($f) ?></li>
                   <?php endforeach; ?>
                 </ul>
+              <?php endif; ?>
+
+              <?php if ($aDetails): ?>
+                <details class="logiciel-accordeon">
+                  <summary><?= !empty($modulesLog) ? 'Voir les ' . count($modulesLog) . ' modules détaillés' : 'Plus de fonctionnalités' ?></summary>
+                  <div class="logiciel-accordeon-corps">
+                    <?php if (!empty($modulesLog)): ?>
+                      <div class="logiciel-mini-modules">
+                        <?php foreach ($modulesLog as $mod): ?>
+                          <div class="logiciel-mini-module">
+                            <strong><?= e($mod['titre'] ?? '') ?></strong>
+                            <span><?= e($mod['description'] ?? '') ?></span>
+                          </div>
+                        <?php endforeach; ?>
+                      </div>
+                    <?php endif; ?>
+                    <?php if (!empty($foncSupp)): ?>
+                      <ul class="logiciel-fonc logiciel-fonc-plus">
+                        <?php foreach ($foncSupp as $f): ?>
+                          <li><?= e($f) ?></li>
+                        <?php endforeach; ?>
+                      </ul>
+                    <?php endif; ?>
+                  </div>
+                </details>
               <?php endif; ?>
 
               <div class="logiciel-pied">
@@ -485,9 +504,10 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
                     <?php endif; ?>
                   <?php else: ?>
                     <strong>Sur devis</strong>
+                    <span>Démo &amp; licence adaptée</span>
                   <?php endif; ?>
                 </div>
-                <a href="#contact" class="btn btn--petit" data-demo-logiciel="<?= e($nomComplet) ?>" data-demo-plateforme="<?= e($log['plateforme'] ?? '') ?>">
+                <a href="#contact" class="btn btn--accent btn--petit" data-demo-logiciel="<?= e($nomComplet) ?>" data-demo-plateforme="<?= e($log['plateforme'] ?? '') ?>">
                   <?= e($texteBtnLogiciel) ?> ↗
                 </a>
               </div>

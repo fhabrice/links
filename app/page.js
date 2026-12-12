@@ -165,12 +165,14 @@ export default async function Accueil() {
 
       <section className="section section-logiciels" id="logiciels">
         <div className="conteneur">
-          <div className="logiciels-intro">
-            <span className="logiciels-surtitre">
-              ÉDITION LOGICIELLE LK-TECH — DESKTOP · WEB APP · MOBILE APP
-            </span>
-            <h2>{logiciels.titre || 'Nos solutions logicielles'}</h2>
-            <p className="sous-titre">
+          <div className="section__entete">
+            <p className="section__sur">
+              ÉDITION LOGICIELLE LK-TECH <span className="section__trait" /> DESKTOP · WEB · MOBILE
+            </p>
+            <h2 className="section__titre">
+              {logiciels.titre || 'Nos solutions logicielles'}
+            </h2>
+            <p className="section__texte">
               {logiciels.sousTitre ||
                 "Applications Desktop d'ingénierie, Web Apps, Mobile Apps et plateformes métiers conçues et développées par LK-TECH."}
             </p>
