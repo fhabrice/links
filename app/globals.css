@@ -432,42 +432,52 @@ img {
   position: relative;
 }
 
-.logiciels-intro {
-  max-width: 52rem;
-  margin-bottom: 1.75rem;
+.section-logiciels,
+.section-logiciels * {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
-.logiciels-surtitre {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.74rem;
+.section-logiciels .section__entete {
+  max-width: 50rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.section-logiciels .section__titre {
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  line-height: 1.16;
+  color: var(--navy);
   font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #1f7a44;
-  background: rgba(46, 158, 91, 0.11);
-  border: 1px solid rgba(46, 158, 91, 0.24);
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.section-logiciels .section__texte {
+  color: #4b5868;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 44rem;
+  margin: 0 auto;
 }
 
 .vitrine-logiciels {
-  display: flex;
+  display: flex !important;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.25rem;
+  width: 100%;
+  margin-top: 0;
 }
 
 .vitrine-logiciels [hidden] {
   display: none !important;
 }
 
-/* Barre de filtres par plateforme */
+/* Barre de filtres centrée par plateforme */
 .logiciels-filtres {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  justify-content: center;
+  gap: 0.5rem;
   padding: 0.45rem;
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.09);
@@ -475,6 +485,7 @@ img {
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
   width: fit-content;
   max-width: 100%;
+  margin: 0 auto;
 }
 
 .logiciels-filtre-btn {
@@ -955,19 +966,69 @@ img {
   margin: 0;
 }
 
-.logiciel-mini-modules {
-  display: grid;
-  gap: 0.5rem;
-  padding: 0.85rem;
+.logiciel-accordeon {
   border-radius: 12px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.logiciel-accordeon summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0d1f38;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+
+.logiciel-accordeon summary::-webkit-details-marker {
+  display: none;
+}
+
+.logiciel-accordeon summary::after {
+  content: '▾';
+  font-size: 0.9rem;
+  color: #2e9e5b;
+  transition: transform 0.18s ease;
+}
+
+.logiciel-accordeon[open] summary {
+  border-bottom: 1px solid #e2e8f0;
+  background: #f1f5f9;
+}
+
+.logiciel-accordeon[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.logiciel-accordeon summary:hover {
+  background: #f1f5f9;
+}
+
+.logiciel-accordeon-corps {
+  padding: 0.85rem 0.9rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.logiciel-mini-modules {
+  display: grid;
+  gap: 0.6rem;
 }
 
 .logiciel-mini-module {
   font-size: 0.82rem;
-  line-height: 1.48;
+  line-height: 1.5;
   color: #475569;
+  padding-left: 0.65rem;
+  border-left: 2px solid rgba(46, 158, 91, 0.45);
 }
 
 .logiciel-mini-module strong {
@@ -975,6 +1036,11 @@ img {
   color: #0f172a;
   font-size: 0.84rem;
   margin-bottom: 0.1rem;
+}
+
+.logiciel-fonc-plus {
+  padding-top: 0.5rem;
+  border-top: 1px dashed #cbd5e1;
 }
 
 .logiciel-fonc,

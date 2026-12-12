@@ -20,10 +20,16 @@ img, video, iframe { max-width: 100%; }
   outline: 3px solid #2e9e5b;
   outline-offset: 3px;
 }
-.vitrine-logiciels, .annonces-grille {
+.annonces-grille {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1.5rem;
+  margin-top: 2rem;
+}
+.vitrine-logiciels {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   margin-top: 2rem;
 }
 .espace-entete {
