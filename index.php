@@ -124,11 +124,16 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
     <div class="conteneur hero__inner">
       <div class="hero__grille">
         <div class="hero__contenu">
-          <span class="badge-pilule" id="hero-badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
-          <h1 class="hero__titre" id="hero-titre">Construire, digitaliser, <span class="accent">faire avancer vos projets</span>.</h1>
+          <span class="badge-pilule rb-shiny-text" id="hero-badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
+          <h1 class="hero__titre" id="hero-titre">Construire, digitaliser, <span class="accent rb-gradient-text">faire avancer vos projets</span>.</h1>
+          <div class="rb-hero-rotateur" data-sans-traduction="1" aria-label="Pôles d'intervention">
+            <span class="rb-hero-rotateur__point" aria-hidden="true"></span>
+            <span class="rb-hero-rotateur__label">Pôle actif :</span>
+            <span class="rb-rotating" data-rb-rotating='["Génie Civil & Structures BIM","Écologie & Solaire Photovoltaïque","Logiciels Desktop, Web & Mobile","Architecture Bioclimatique"]'>Génie Civil &amp; Structures BIM</span>
+          </div>
           <p class="hero__texte" id="hero-texte">Vous souhaitez bâtir, développer votre activité ou gagner en autonomie énergétique ? Depuis Goma, LK-TECH associe ingénierie, architecture et numérique pour transformer vos ambitions en projets structurés, adaptés à votre budget et aux réalités du terrain.</p>
           <div class="hero__boutons">
-            <a class="btn btn--accent" id="hero-bouton" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--accent rb-star-border" id="hero-bouton" href="#contact"><span class="rb-star-border__anneau" aria-hidden="true"></span><span class="rb-star-border__contenu">Parlons de votre projet <span aria-hidden="true">↗</span></span></a>
             <a class="btn btn--fantome hero__secondaire" href="#collaborations">Explorer les collaborations <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero__reperes" aria-label="Nos domaines d'activité">
@@ -837,5 +842,6 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <script src="<?= e(asset_url('assets/js/site.js')) ?>"></script>
   <script src="<?= e(asset_url('assets/js/candidature.js')) ?>"></script>
   <script src="<?= e(asset_url('assets/js/effets-3d.js')) ?>"></script>
+  <script src="<?= e(asset_url('assets/js/reactbits-ui.js')) ?>"></script>
 </body>
 </html>
