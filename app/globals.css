@@ -2791,3 +2791,445 @@ textarea.json-zone {
       border-color 0.25s ease;
   }
 }
+
+/* =====================================================================
+   DESIGN « INGÉNIEURS · ÉCOLOGIE · NUMÉRIQUE »
+   ===================================================================== */
+:root {
+  --lk-ing: #16233f;
+  --lk-eco: #229a54;
+  --lk-eco-clair: #dcfce7;
+  --lk-num: #0284c7;
+  --lk-num-clair: #e0f2fe;
+}
+
+/* Puces flottantes sur le visuel Hero (Ingénierie · Écologie · Digital) */
+.hero-piliers-eco {
+  position: absolute;
+  top: 0.95rem;
+  right: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.9rem);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-pilier-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(15, 25, 42, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px rgba(10, 18, 34, 0.22);
+}
+
+.hero-pilier-puce i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.hero-pilier-puce--ing i { background: #93c5fd; box-shadow: 0 0 8px #93c5fd; }
+.hero-pilier-puce--eco i { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.hero-pilier-puce--num i { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+
+.hero__reperes .repere--ing i { background: #16233f; }
+.hero__reperes .repere--arch i { background: #15803d; }
+.hero__reperes .repere--eco i { background: #229a54; }
+.hero__reperes .repere--num i { background: #0284c7; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  .lk-tilt-3d .hero-piliers-eco {
+    transform: translateZ(22px);
+  }
+  .lk-tilt-3d .eco-pilier__icone {
+    transform: translateZ(20px);
+    transition: transform 0.25s ease;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero-piliers-eco {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 100%;
+    margin-top: 0.65rem;
+  }
+}
+
+/* Section Triptyque : Ingénierie · Écologie · Numérique */
+.eco-section {
+  position: relative;
+  padding: 2.8rem 1.25rem;
+  background:
+    linear-gradient(180deg, #f2f7f3 0%, #ffffff 100%);
+  border-bottom: 1px solid #e2ebe3;
+}
+
+.triptyque-eco {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.eco-pilier {
+  position: relative;
+  background:
+    linear-gradient(rgba(22, 35, 63, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 35, 63, 0.024) 1px, transparent 1px),
+    #ffffff;
+  background-size: 26px 26px, 26px 26px, auto;
+  border: 1px solid #dce6dd;
+  border-top: 3px solid var(--lk-eco);
+  border-radius: 6px;
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: 0 10px 26px rgba(15, 31, 46, 0.04);
+}
+
+.eco-pilier--ing { border-top-color: var(--lk-ing); }
+.eco-pilier--eco { border-top-color: var(--lk-eco); }
+.eco-pilier--num { border-top-color: var(--lk-num); }
+
+.eco-pilier__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
+}
+
+.eco-pilier__icone {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.eco-pilier--ing .eco-pilier__icone {
+  background: #edf2f7;
+  color: var(--lk-ing);
+  border: 1px solid #cbd5e1;
+}
+
+.eco-pilier--eco .eco-pilier__icone {
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.eco-pilier--num .eco-pilier__icone {
+  background: #f0f9ff;
+  color: var(--lk-num);
+  border: 1px solid #bae6fd;
+}
+
+.eco-pilier__code {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+}
+
+.eco-pilier--ing .eco-pilier__code { background: #f1f5f9; color: var(--lk-ing); }
+.eco-pilier--eco .eco-pilier__code { background: #dcfce7; color: #166534; }
+.eco-pilier--num .eco-pilier__code { background: #e0f2fe; color: #0369a1; }
+
+.eco-pilier h3 {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: #16233f;
+  letter-spacing: -0.02em;
+}
+
+.eco-pilier p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #52625b;
+}
+
+@media (max-width: 900px) {
+  .triptyque-eco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hero {
+  background:
+    radial-gradient(820px 440px at 85% 18%, rgba(14, 165, 233, 0.16), transparent 62%),
+    radial-gradient(800px 440px at 14% 82%, rgba(34, 154, 84, 0.24), transparent 64%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(135deg, #0d1d2e 0%, #132a3d 52%, #123328 100%);
+  background-size: auto, auto, 44px 44px, 44px 44px, auto;
+}
+
+/* =====================================================================
+   COMPOSANTS UI REACT BITS (ShinyText, GradientText, RotatingText,
+   StarBorder, SpotlightCard/MagicBento, DotGrid & ClickSpark)
+   ===================================================================== */
+
+/* 1. ShinyText */
+@keyframes rbShinySweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.rb-shiny-text {
+  display: inline-block;
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rbShinySweep 4.8s linear infinite;
+}
+
+/* 2. GradientText (Ingénierie · Écologie · Numérique) */
+@keyframes rbGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.rb-gradient-text {
+  display: inline;
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rbGradientFlow 6.5s ease-in-out infinite;
+}
+
+/* 3. RotatingText (Pôle actif dans le Hero) */
+.rb-hero-rotateur {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.44rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.2rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  overflow: hidden;
+}
+
+.rb-hero-rotateur__point {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+  flex: none;
+}
+
+.rb-hero-rotateur__label {
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+.rb-rotating {
+  display: inline-block;
+  font-weight: 800;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-rotating--sortie {
+  opacity: 0;
+  transform: translateY(-9px);
+}
+
+.rb-rotating--entree {
+  opacity: 0;
+  transform: translateY(9px);
+  transition: none;
+}
+
+/* 4. StarBorder (Bordure comète orbitale sans débordement hors boîte) */
+@keyframes rbStarSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.rb-star-border {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.rb-star-border__anneau {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.rb-star-border__anneau::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 55deg,
+    #38bdf8 82deg,
+    #86efac 112deg,
+    #ffffff 124deg,
+    transparent 145deg 235deg,
+    #22c55e 268deg,
+    #7dd3fc 298deg,
+    transparent 325deg 360deg
+  );
+  animation: rbStarSpin 3.8s linear infinite;
+}
+
+.rb-star-border__contenu {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* 5. SpotlightCard + MagicBento Proximity BorderGlow */
+.rb-spotlight {
+  --rb-sx: -999px;
+  --rb-sy: -999px;
+  --rb-spot-alpha: 0;
+  --rb-edge-alpha: 0;
+  --rb-spot-fill: rgba(34, 154, 84, 0.12);
+  --rb-spot-edge: rgba(34, 154, 84, 0.72);
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-spotlight__bord {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--rb-edge-alpha, 0);
+  transition: opacity 0.2s ease;
+  padding: 1.5px;
+  background: radial-gradient(
+    240px circle at var(--rb-sx, -999px) var(--rb-sy, -999px),
+    var(--rb-spot-edge),
+    rgba(56, 189, 248, 0.35) 45%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* 6. DotGrid dans #adn-ingenierie */
+.eco-section {
+  overflow: hidden;
+}
+
+.rb-dotgrid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eco-section > .conteneur {
+  position: relative;
+  z-index: 2;
+}
+
+/* 7. ClickSpark */
+.rb-clickspark-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-shiny-text,
+  .rb-gradient-text,
+  .rb-star-border__anneau::before {
+    animation: none !important;
+  }
+}
+
+.rb-shiny-text {
+  background-image: linear-gradient(
+    115deg,
+    #8fe0b2 0%,
+    #8fe0b2 38%,
+    #ffffff 50%,
+    #7dd3fc 56%,
+    #8fe0b2 68%,
+    #8fe0b2 100%
+  );
+}
+
+.rb-gradient-text {
+  background-image: linear-gradient(
+    120deg,
+    #4ade80 0%,
+    #38bdf8 38%,
+    #a7f3d0 70%,
+    #4ade80 100%
+  );
+}
+
+.rb-hero-rotateur {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(134, 239, 172, 0.28);
+  color: #cbd5e1;
+  backdrop-filter: blur(8px);
+}
+
+.rb-hero-rotateur .rb-rotating {
+  color: #86efac;
+}

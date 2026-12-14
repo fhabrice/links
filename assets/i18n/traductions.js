@@ -315,5 +315,21 @@ window.LK_TRADUCTIONS = [
   ['Une équipe technique', 'A technical team', 'Timu ya kiufundi', 'Basali ya tekiniki'],
   ['Ingénieurs civils, architectes, designers, développeurs, techniciens solaires et chefs de chantier travaillent ensemble.', 'Civil engineers, architects, designers, developers, solar technicians and site managers work together.', 'Wahandisi wa kiraia, wasanifu, wabunifu, waundaji programu, mafundi wa jua na wasimamizi wa ujenzi hufanya kazi pamoja.', 'Ba ingénieur civil, ba architecte, ba designer, ba développeur, ba technicien ya moi mpe bakambi ya botongi basalaka elongo.'],
   ['Un suivi durable', 'Long-term support', 'Ufuatiliaji wa kudumu', 'Bolandeli ya ntango molai'],
-  ['Maintenance, formation et assistance après la mise en service.', 'Maintenance, training and assistance after commissioning.', 'Matengenezo, mafunzo na msaada baada ya kuanza kutumika.', 'Bobongisi, formation mpe lisalisi nsima ya kobanda kosalela.']
+  ['Maintenance, formation et assistance après la mise en service.', 'Maintenance, training and assistance after commissioning.', 'Matengenezo, mafunzo na msaada baada ya kuanza kutumika.', 'Bobongisi, formation mpe lisalisi nsima ya kobanda kosalela.'],
+  ['Ingénierie & BTP', 'Engineering & Civil Works', 'Uhandisi & Ujenzi', 'Ingénierie & Botongi'],
+  ['Architecture Durable', 'Sustainable Architecture', 'Usanifu Endelevu', 'Architecture ya Ntango Molai'],
+  ['Écologie & Solaire', 'Ecology & Solar Energy', 'Ikolojia & Nishati ya Jua', 'Écologie & Enerji ya Moi'],
+  ['Solutions Numériques', 'Digital Solutions', 'Suluhisho za Kidijitali', 'Biyano ya Numérique'],
+  ['Ingénierie, écologie & digital.', 'Engineering, ecology & digital.', 'Uhandisi, ikolojia & dijiti.', 'Ingénierie, écologie & numérique.'],
+  ['Des solutions durables.', 'Sustainable solutions.', 'Suluhisho endelevu.', 'Biyano ya ntango molai.'],
+  ['01 / INGÉNIERIE · ÉCOLOGIE · NUMÉRIQUE', '01 / ENGINEERING · ECOLOGY · DIGITAL', '01 / UHANDISI · IKOLOJIA · DIJITI', '01 / INGÉNIERIE · ÉCOLOGIE · NUMÉRIQUE'],
+  ['01 · INGÉNIERIE', '01 · ENGINEERING', '01 · UHANDISI', '01 · INGÉNIERIE'],
+  ['02 · ÉCOLOGIE', '02 · ECOLOGY', '02 · IKOLOJIA', '02 · ÉCOLOGIE'],
+  ['03 · NUMÉRIQUE', '03 · DIGITAL', '03 · DIJITI', '03 · NUMÉRIQUE'],
+  ['Précision d’ingénieur & BTP', 'Engineering Precision & Civil Works', 'Usahihi wa Uhandisi & Ujenzi', 'Mayele ya Ingénieur & Botongi'],
+  ['Études techniques, dimensionnement structurel, plans BIM et conduite de chantiers conçus pour durer sur le terrain.', 'Technical studies, structural sizing, BIM plans and site supervision engineered for lasting field performance.', 'Tafiti za kiufundi, ukadiriaji wa miundo, mipango ya BIM na usimamizi wa ujenzi ulioundwa kudumu.', 'Boyekoli ya tekiniki, ba plan BIM mpe bokambi ya botongi oyo ebongisami mpo na koumela.'],
+  ['Énergie verte & éco-conception', 'Clean Energy & Eco-Design', 'Nishati Safi & Ubunifu wa Kijani', 'Enerji ya Pɛto & Éco-conception'],
+  ['Systèmes solaires photovoltaïques, autonomie énergétique propre et architecture bioclimatique respectueuse de l’environnement.', 'Solar photovoltaic systems, clean energy autonomy and environmentally conscious bioclimatic architecture.', 'Mifumo ya jua, uhuru wa nishati safi na usanifu unaoheshimu mazingira.', 'Ba système ya moi, lipanda ya enerji ya pɛto mpe architecture oyo ebatelaka zamba.'],
+  ['Solutions logicielles & digital', 'Software & Digital Solutions', 'Programu & Suluhisho za Kidijitali', 'Ba Logiciel & Numérique'],
+  ['Applications Desktop d’ingénierie, plateformes Web/Mobile, réseaux et outils de pilotage connectés pour moderniser vos activités.', 'Desktop engineering applications, Web/Mobile platforms, networks and connected management tools to modernize your operations.', 'Programu za kompyuta za uhandisi, mifumo ya Web/Simu, mitandao na zana za kidijitali za kuboresha shughuli zako.', 'Ba application Desktop ya ingénierie, ba plateforme Web/Mobile mpe bisaleli ya numérique mpo na kotombola misala na yo.']
 ];

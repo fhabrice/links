@@ -106,7 +106,7 @@ $reglages = lk_store()->reglages();
       <div class="grille-presentation">
         <div id="apropos-intro"></div>
         <figure class="presentation-figure">
-          <img id="apropos-image" src="<?= $base ?>/assets/img/vedette-construction.jpg" alt="Équipes LK-TECH sur un chantier à Goma">
+          <img id="apropos-image" src="<?= e(asset_url('assets/img/vedette-construction.jpg')) ?>" alt="Ingénieurs LK-TECH devant un bâtiment durable à Goma">
           <figcaption>Goma, Nord-Kivu — études, réalisation et maintenance.</figcaption>
         </figure>
       </div>

@@ -124,23 +124,33 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
     <div class="conteneur hero__inner">
       <div class="hero__grille">
         <div class="hero__contenu">
-          <span class="badge-pilule" id="hero-badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
-          <h1 class="hero__titre" id="hero-titre">Construire, digitaliser, <span class="accent">faire avancer vos projets</span>.</h1>
+          <span class="badge-pilule rb-shiny-text" id="hero-badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
+          <h1 class="hero__titre" id="hero-titre">Construire, digitaliser, <span class="accent rb-gradient-text">faire avancer vos projets</span>.</h1>
+          <div class="rb-hero-rotateur" data-sans-traduction="1" aria-label="Pôles d'intervention">
+            <span class="rb-hero-rotateur__point" aria-hidden="true"></span>
+            <span class="rb-hero-rotateur__label">Pôle actif :</span>
+            <span class="rb-rotating" data-rb-rotating='["Génie Civil & Structures BIM","Écologie & Solaire Photovoltaïque","Logiciels Desktop, Web & Mobile","Architecture Bioclimatique"]'>Génie Civil &amp; Structures BIM</span>
+          </div>
           <p class="hero__texte" id="hero-texte">Vous souhaitez bâtir, développer votre activité ou gagner en autonomie énergétique ? Depuis Goma, LK-TECH associe ingénierie, architecture et numérique pour transformer vos ambitions en projets structurés, adaptés à votre budget et aux réalités du terrain.</p>
           <div class="hero__boutons">
-            <a class="btn btn--accent" id="hero-bouton" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--accent rb-star-border" id="hero-bouton" href="#contact"><span class="rb-star-border__anneau" aria-hidden="true"></span><span class="rb-star-border__contenu">Parlons de votre projet <span aria-hidden="true">↗</span></span></a>
             <a class="btn btn--fantome hero__secondaire" href="#collaborations">Explorer les collaborations <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero__reperes" aria-label="Nos domaines d'activité">
-            <span><i></i> Génie Civil</span><span><i></i> Architecture</span><span><i></i> Technologie</span><span><i></i> Énergie</span>
+            <span class="repere--ing"><i></i> Ingénierie &amp; BTP</span><span class="repere--arch"><i></i> Architecture Durable</span><span class="repere--eco"><i></i> Écologie &amp; Solaire</span><span class="repere--num"><i></i> Solutions Numériques</span>
           </div>
         </div>
         <div class="hero__visuel">
-          <img src="<?= $base ?>/assets/img/vedette-construction.jpg" alt="Chantier de construction, équipes au travail" fetchpriority="high">
-          <div class="hero__visuel-note"><span class="hero__note-signe">LK<span>·</span></span><span>Des idées solides.<br><strong>Des solutions concrètes.</strong></span></div>
+          <img src="<?= e(asset_url('assets/img/vedette-construction.jpg')) ?>" alt="Ingénieurs LK-TECH devant un bâtiment durable équipé de panneaux solaires et d'outils numériques à Goma" fetchpriority="high">
+          <div class="hero-piliers-eco" aria-hidden="true" data-sans-traduction="1">
+            <span class="hero-pilier-puce hero-pilier-puce--ing"><i></i> Ingénierie &amp; BIM</span>
+            <span class="hero-pilier-puce hero-pilier-puce--eco"><i></i> Écologie &amp; Solaire</span>
+            <span class="hero-pilier-puce hero-pilier-puce--num"><i></i> Digital &amp; Cloud</span>
+          </div>
+          <div class="hero__visuel-note"><span class="hero__note-signe">LK<span>·</span></span><span>Ingénierie, écologie &amp; digital.<br><strong>Des solutions durables.</strong></span></div>
         </div>
       </div>
-      <div class="hero__bas"><span>01 / UNE VISION INTÉGRÉE</span><a href="#presentation">Découvrir LK-TECH <span aria-hidden="true">↓</span></a></div>
+      <div class="hero__bas"><span>01 / INGÉNIERIE · ÉCOLOGIE · NUMÉRIQUE</span><a href="#adn-ingenierie">Découvrir LK-TECH <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 
@@ -152,10 +162,56 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
     </div>
   </div>
 
+  <!-- ============== TRIPTYQUE : INGÉNIEURS · ÉCOLOGIE · NUMÉRIQUE ============== -->
+  <section class="eco-section" id="adn-ingenierie" aria-label="Ingénierie, écologie et numérique">
+    <div class="conteneur">
+      <div class="triptyque-eco">
+        <article class="eco-pilier eco-pilier--ing">
+          <div class="eco-pilier__entete">
+            <div class="eco-pilier__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 10h6"/>
+              </svg>
+            </div>
+            <span class="eco-pilier__code">01 · INGÉNIERIE</span>
+          </div>
+          <h3>Précision d’ingénieur &amp; BTP</h3>
+          <p>Études techniques, dimensionnement structurel, plans BIM et conduite de chantiers conçus pour durer sur le terrain.</p>
+        </article>
+
+        <article class="eco-pilier eco-pilier--eco">
+          <div class="eco-pilier__entete">
+            <div class="eco-pilier__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <span class="eco-pilier__code">02 · ÉCOLOGIE</span>
+          </div>
+          <h3>Énergie verte &amp; éco-conception</h3>
+          <p>Systèmes solaires photovoltaïques, autonomie énergétique propre et architecture bioclimatique respectueuse de l’environnement.</p>
+        </article>
+
+        <article class="eco-pilier eco-pilier--num">
+          <div class="eco-pilier__entete">
+            <div class="eco-pilier__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>
+              </svg>
+            </div>
+            <span class="eco-pilier__code">03 · NUMÉRIQUE</span>
+          </div>
+          <h3>Solutions logicielles &amp; digital</h3>
+          <p>Applications Desktop d’ingénierie, plateformes Web/Mobile, réseaux et outils de pilotage connectés pour moderniser vos activités.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="presentation" id="presentation">
     <div class="conteneur presentation__grille">
       <div class="presentation__image">
-        <img src="<?= $base ?>/assets/img/portrait-expertise.jpg" alt="Collaboration autour de plans et d’outils numériques" loading="lazy">
+        <img src="<?= e(asset_url('assets/img/portrait-expertise.jpg')) ?>" alt="Ingénieurs, architectes et développeurs LK-TECH autour d'une maquette solaire et d'outils numériques" loading="lazy">
         <div class="presentation__cartouche"><strong>De l'idée au terrain.</strong><span>Un accompagnement à chaque étape.</span></div>
       </div>
       <div class="presentation__contenu">
@@ -786,5 +842,6 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <script src="<?= e(asset_url('assets/js/site.js')) ?>"></script>
   <script src="<?= e(asset_url('assets/js/candidature.js')) ?>"></script>
   <script src="<?= e(asset_url('assets/js/effets-3d.js')) ?>"></script>
+  <script src="<?= e(asset_url('assets/js/reactbits-ui.js')) ?>"></script>
 </body>
 </html>

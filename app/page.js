@@ -6,6 +6,11 @@ import MenuNavigation from './components/MenuNavigation';
 import PiedDePage from './components/PiedDePage';
 import VitrineLogiciels from './components/VitrineLogiciels';
 import Effets3DAccueil from './components/Effets3DAccueil';
+import ShinyText from './components/reactbits/ShinyText';
+import GradientText from './components/reactbits/GradientText';
+import RotatingText from './components/reactbits/RotatingText';
+import StarBorder from './components/reactbits/StarBorder';
+import ReactBitsAccueil from './components/reactbits/ReactBitsAccueil';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,15 +75,30 @@ export default async function Accueil() {
         <canvas className="hero-3d-canvas" aria-hidden="true" />
         <div className="conteneur hero-grille">
           <div className="hero-contenu">
-            <span className="badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
+            <span className="badge">
+              <ShinyText>Ingénierie &amp; solutions intégrées · Goma, RDC</ShinyText>
+            </span>
             <h1>
-              Construire, digitaliser, <em>faire avancer vos projets.</em>
+              Construire, digitaliser,{' '}
+              <GradientText as="em">faire avancer vos projets.</GradientText>
             </h1>
+            <div className="rb-hero-rotateur" aria-label="Pôles d'intervention">
+              <span className="rb-hero-rotateur__point" aria-hidden="true" />
+              <span className="rb-hero-rotateur__label">Pôle actif :</span>
+              <RotatingText
+                texts={[
+                  'Génie Civil & Structures BIM',
+                  'Écologie & Solaire Photovoltaïque',
+                  'Logiciels Desktop, Web & Mobile',
+                  'Architecture Bioclimatique'
+                ]}
+              />
+            </div>
             <p>Vous souhaitez bâtir, développer votre activité ou gagner en autonomie énergétique ? Depuis Goma, LK-TECH associe ingénierie, architecture et numérique pour transformer vos ambitions en projets structurés, adaptés à votre budget et aux réalités du terrain.</p>
             <div className="boutons">
-              <a className="bouton bouton-vert" href="#contact">
+              <StarBorder className="bouton bouton-vert" href="#contact">
                 Parlons de votre projet ↗
-              </a>
+              </StarBorder>
               <a className="bouton bouton-fantome" href="#collaborations">
                 Explorer les collaborations
               </a>
@@ -90,21 +110,34 @@ export default async function Accueil() {
           <div className="hero-visuel">
             <img
               src={
-                contenu.vedetteDevis?.image ||
-                '/assets/img/vedette-construction.jpg'
+                !contenu.vedetteDevis?.image ||
+                contenu.vedetteDevis.image === '/assets/img/vedette-construction.jpg'
+                  ? '/assets/img/vedette-construction.jpg?v=20261214'
+                  : contenu.vedetteDevis.image
               }
-              alt="Équipes LK-TECH sur un chantier de construction à Goma"
+              alt="Ingénieurs LK-TECH devant un bâtiment durable équipé de panneaux solaires et d'outils numériques à Goma"
               width="640"
               height="480"
             />
+            <div className="hero-piliers-eco" aria-hidden="true" data-sans-traduction="1">
+              <span className="hero-pilier-puce hero-pilier-puce--ing">
+                <i /> Ingénierie &amp; BIM
+              </span>
+              <span className="hero-pilier-puce hero-pilier-puce--eco">
+                <i /> Écologie &amp; Solaire
+              </span>
+              <span className="hero-pilier-puce hero-pilier-puce--num">
+                <i /> Digital &amp; Cloud
+              </span>
+            </div>
             <div className="hero-visuel-badge3d" data-sans-traduction="1">
               <span className="hero-visuel-badge3d__signe">
                 LK<span>·</span>
               </span>
               <span>
-                Des idées solides.
+                Ingénierie, écologie &amp; digital.
                 <br />
-                <strong>Des solutions concrètes.</strong>
+                <strong>Des solutions durables.</strong>
               </span>
             </div>
           </div>
@@ -121,6 +154,98 @@ export default async function Accueil() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section
+        className="eco-section"
+        id="adn-ingenierie"
+        aria-label="Ingénierie, écologie et numérique"
+      >
+        <div className="conteneur">
+          <div className="triptyque-eco">
+            <article className="eco-pilier eco-pilier--ing">
+              <div className="eco-pilier__entete">
+                <div className="eco-pilier__icone" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3 21h18" />
+                    <path d="M5 21V8l7-5 7 5v13" />
+                    <path d="M9 21v-6h6v6" />
+                    <path d="M9 10h6" />
+                  </svg>
+                </div>
+                <span className="eco-pilier__code">01 · INGÉNIERIE</span>
+              </div>
+              <h3>Précision d’ingénieur &amp; BTP</h3>
+              <p>
+                Études techniques, dimensionnement structurel, plans BIM et
+                conduite de chantiers conçus pour durer sur le terrain.
+              </p>
+            </article>
+
+            <article className="eco-pilier eco-pilier--eco">
+              <div className="eco-pilier__entete">
+                <div className="eco-pilier__icone" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                  </svg>
+                </div>
+                <span className="eco-pilier__code">02 · ÉCOLOGIE</span>
+              </div>
+              <h3>Énergie verte &amp; éco-conception</h3>
+              <p>
+                Systèmes solaires photovoltaïques, autonomie énergétique propre
+                et architecture bioclimatique respectueuse de l’environnement.
+              </p>
+            </article>
+
+            <article className="eco-pilier eco-pilier--num">
+              <div className="eco-pilier__entete">
+                <div className="eco-pilier__icone" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <rect x="9" y="9" width="6" height="6" />
+                    <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
+                  </svg>
+                </div>
+                <span className="eco-pilier__code">03 · NUMÉRIQUE</span>
+              </div>
+              <h3>Solutions logicielles &amp; digital</h3>
+              <p>
+                Applications Desktop d’ingénierie, plateformes Web/Mobile,
+                réseaux et outils de pilotage connectés pour moderniser vos
+                activités.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -209,8 +334,8 @@ export default async function Accueil() {
           <div className="apropos-grille">
             <div className="apropos-visuel">
               <img
-                src="/assets/img/portrait-expertise.jpg"
-                alt="Collaboration autour de plans et d’outils numériques"
+                src="/assets/img/portrait-expertise.jpg?v=20261214"
+                alt="Ingénieurs, architectes et développeurs LK-TECH autour d'une maquette solaire et d'outils numériques"
                 loading="lazy"
                 width="560"
                 height="420"
@@ -370,6 +495,7 @@ export default async function Accueil() {
 
       <PiedDePage contenu={contenu} maintenance={reglages.maintenance} />
       <Effets3DAccueil />
+      <ReactBitsAccueil />
     </>
   );
 }

@@ -13,6 +13,7 @@
     '.hero__visuel',
     '.hero-visuel',
     '.hero-specialite',
+    '.eco-pilier',
     '.presentation__image',
     '.apropos-visuel',
     '#collaborations .carte',
@@ -34,6 +35,7 @@
 
   const SELECTEURS_REVEAL_3D = [
     '.section__entete',
+    '.eco-pilier',
     '.presentation__image',
     '.presentation__contenu',
     '.apropos-visuel',
@@ -286,16 +288,16 @@
       const cy = hauteur * 0.5;
       const rayonBase = Math.min(largeur, hauteur) * (largeur > 920 ? 0.44 : 0.38);
 
-      // Halo volumétrique d'arrière-plan 3D
-      const halo = ctx.createRadialGradient(cx, cy, rayonBase * 0.06, cx, cy, rayonBase * 1.25);
+      // Halo volumétrique d'arrière-plan 3D (Écologie + Numérique + Ingénierie)
+      const halo = ctx.createRadialGradient(cx, cy, rayonBase * 0.06, cx, cy, rayonBase * 1.3);
       if (themeClair) {
-        halo.addColorStop(0, 'rgba(46, 158, 91, 0.11)');
-        halo.addColorStop(0.55, 'rgba(22, 35, 63, 0.045)');
-        halo.addColorStop(1, 'rgba(244, 246, 241, 0)');
+        halo.addColorStop(0, 'rgba(46, 158, 91, 0.14)');
+        halo.addColorStop(0.5, 'rgba(14, 165, 233, 0.075)');
+        halo.addColorStop(1, 'rgba(242, 247, 243, 0)');
       } else {
-        halo.addColorStop(0, 'rgba(46, 158, 91, 0.22)');
-        halo.addColorStop(0.55, 'rgba(56, 189, 248, 0.06)');
-        halo.addColorStop(1, 'rgba(22, 35, 63, 0)');
+        halo.addColorStop(0, 'rgba(46, 158, 91, 0.25)');
+        halo.addColorStop(0.5, 'rgba(56, 189, 248, 0.11)');
+        halo.addColorStop(1, 'rgba(15, 31, 46, 0)');
       }
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, largeur, hauteur);
@@ -324,31 +326,32 @@
 
         if (themeClair) {
           if (ar.groupe === 'noyau') {
-            ctx.strokeStyle = `rgba(46, 158, 91, ${(0.34 * prof).toFixed(3)})`;
-            ctx.lineWidth = 1.35;
+            ctx.strokeStyle = `rgba(34, 154, 84, ${(0.42 * prof).toFixed(3)})`;
+            ctx.lineWidth = 1.4;
           } else if (ar.groupe === 'anneau') {
-            ctx.strokeStyle = `rgba(22, 35, 63, ${(0.18 * prof).toFixed(3)})`;
-            ctx.lineWidth = 1;
-          } else {
-            ctx.strokeStyle = `rgba(22, 35, 63, ${(0.22 * prof).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(2, 132, 199, ${(0.28 * prof).toFixed(3)})`;
             ctx.lineWidth = 1.1;
+          } else {
+            ctx.strokeStyle = `rgba(22, 35, 63, ${(0.23 * prof).toFixed(3)})`;
+            ctx.lineWidth = 1.15;
           }
         } else if (ar.groupe === 'noyau') {
-          ctx.strokeStyle = `rgba(126, 226, 168, ${(0.48 * prof).toFixed(3)})`;
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = `rgba(74, 222, 128, ${(0.52 * prof).toFixed(3)})`;
+          ctx.lineWidth = 1.45;
         } else if (ar.groupe === 'anneau') {
-          ctx.strokeStyle = `rgba(147, 197, 253, ${(0.26 * prof).toFixed(3)})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.38 * prof).toFixed(3)})`;
+          ctx.lineWidth = 1.15;
         } else {
-          ctx.strokeStyle = `rgba(167, 243, 208, ${(0.28 * prof).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(167, 243, 208, ${(0.29 * prof).toFixed(3)})`;
           ctx.lineWidth = 1.15;
         }
         ctx.stroke();
       }
 
-      // Impulsions énergétiques / données le long des arêtes
+      // Impulsions énergétiques (vert écologie) & numériques (cyan digital)
       if (animer) {
-        for (const imp of geo.impulsions) {
+        for (let k = 0; k < geo.impulsions.length; k++) {
+          const imp = geo.impulsions[k];
           imp.t += imp.vitesse;
           if (imp.t >= 1) {
             imp.t = 0;
@@ -361,8 +364,12 @@
           const iy = p1.sy + (p2.sy - p1.sy) * imp.t;
 
           ctx.beginPath();
-          ctx.arc(ix, iy, 2.4 * ((p1.echelle + p2.echelle) * 0.5), 0, Math.PI * 2);
-          ctx.fillStyle = themeClair ? 'rgba(46, 158, 91, 0.85)' : 'rgba(134, 239, 172, 0.92)';
+          ctx.arc(ix, iy, 2.5 * ((p1.echelle + p2.echelle) * 0.5), 0, Math.PI * 2);
+          if (k % 2 === 0) {
+            ctx.fillStyle = themeClair ? 'rgba(34, 154, 84, 0.9)' : 'rgba(74, 222, 128, 0.95)';
+          } else {
+            ctx.fillStyle = themeClair ? 'rgba(2, 132, 199, 0.88)' : 'rgba(56, 189, 248, 0.95)';
+          }
           ctx.fill();
         }
       }
