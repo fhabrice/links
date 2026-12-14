@@ -6,11 +6,6 @@ import MenuNavigation from './components/MenuNavigation';
 import PiedDePage from './components/PiedDePage';
 import VitrineLogiciels from './components/VitrineLogiciels';
 import Effets3DAccueil from './components/Effets3DAccueil';
-import ShinyText from './components/reactbits/ShinyText';
-import GradientText from './components/reactbits/GradientText';
-import RotatingText from './components/reactbits/RotatingText';
-import StarBorder from './components/reactbits/StarBorder';
-import ReactBitsAccueil from './components/reactbits/ReactBitsAccueil';
 
 export const dynamic = 'force-dynamic';
 
@@ -75,30 +70,15 @@ export default async function Accueil() {
         <canvas className="hero-3d-canvas" aria-hidden="true" />
         <div className="conteneur hero-grille">
           <div className="hero-contenu">
-            <span className="badge">
-              <ShinyText>Ingénierie &amp; solutions intégrées · Goma, RDC</ShinyText>
-            </span>
+            <span className="badge">Ingénierie &amp; solutions intégrées · Goma, RDC</span>
             <h1>
-              Construire, digitaliser,{' '}
-              <GradientText as="em">faire avancer vos projets.</GradientText>
+              Construire, digitaliser, <em>faire avancer vos projets.</em>
             </h1>
-            <div className="rb-hero-rotateur" aria-label="Pôles d'intervention">
-              <span className="rb-hero-rotateur__point" aria-hidden="true" />
-              <span className="rb-hero-rotateur__label">Pôle actif :</span>
-              <RotatingText
-                texts={[
-                  'Génie Civil & Structures BIM',
-                  'Écologie & Solaire Photovoltaïque',
-                  'Logiciels Desktop, Web & Mobile',
-                  'Architecture Bioclimatique'
-                ]}
-              />
-            </div>
             <p>Vous souhaitez bâtir, développer votre activité ou gagner en autonomie énergétique ? Depuis Goma, LK-TECH associe ingénierie, architecture et numérique pour transformer vos ambitions en projets structurés, adaptés à votre budget et aux réalités du terrain.</p>
             <div className="boutons">
-              <StarBorder className="bouton bouton-vert" href="#contact">
+              <a className="bouton bouton-vert" href="#contact">
                 Parlons de votre projet ↗
-              </StarBorder>
+              </a>
               <a className="bouton bouton-fantome" href="#collaborations">
                 Explorer les collaborations
               </a>
@@ -495,7 +475,6 @@ export default async function Accueil() {
 
       <PiedDePage contenu={contenu} maintenance={reglages.maintenance} />
       <Effets3DAccueil />
-      <ReactBitsAccueil />
     </>
   );
 }
