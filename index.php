@@ -155,9 +155,8 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <section class="presentation" id="presentation">
     <div class="conteneur presentation__grille">
       <div class="presentation__image">
-        <img src="<?= $base ?>/assets/img/portrait-expertise.jpg" alt="Illustration d’une collaboration autour de plans et d’outils numériques" loading="lazy">
+        <img src="<?= $base ?>/assets/img/portrait-expertise.jpg" alt="Collaboration autour de plans et d’outils numériques" loading="lazy">
         <div class="presentation__cartouche"><strong>De l'idée au terrain.</strong><span>Un accompagnement à chaque étape.</span></div>
-        <small class="illustration-note">Visuel d’illustration généré par IA</small>
       </div>
       <div class="presentation__contenu">
         <p class="section__sur">À PROPOS DE LK-TECH <span class="section__trait"></span> 01</p>
