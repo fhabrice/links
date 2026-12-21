@@ -1,0 +1,33 @@
+# LK-TECH (Linksmartech)
+
+> LK-TECH (Linksmartech) est une entreprise congolaise basée à Goma (Nord-Kivu, RDC) qui réunit quatre expertises : informatique et développement logiciel, génie civil, architecture & design, et énergie renouvelable. Fondée et dirigée par l'ingénieur Fabrice Habimana Nzarubara, elle accompagne entreprises, institutions, ONG et particuliers, de l'étude technique à la réalisation et à la maintenance.
+
+## Le fondateur
+
+- [Portfolio du fondateur (français)](https://www.linksmartec.com/fondateur): Biographie, expertises, parcours et coordonnées directes de Fabrice Habimana Nzarubara, fondateur de LK-TECH.
+- [Founder portfolio (English)](https://www.linksmartec.com/fondateur?lang=en): Biography, expertise, career path and direct contact details of Fabrice Habimana Nzarubara, founder of LK-TECH.
+- Fondateur : Fabrice Habimana Nzarubara — ingénieur civil & hydraulicien, ingénieur télécoms, développeur full-stack & data. Plus de 10 ans d'expérience en RDC et au Kenya (génie civil, hydraulique/WASH, fibre optique, développement logiciel, formation).
+
+## Expertises
+
+- [Accueil — nos spécialités](https://www.linksmartec.com/#specialites): Informatique, génie civil, architecture & design, énergie renouvelable et environnement.
+- [À propos de LK-TECH](https://www.linksmartec.com/a-propos): Mission, vision, valeurs et parcours de l'entreprise.
+
+## Logiciels LK-TECH
+
+- [Vitrine des logiciels](https://www.linksmartec.com/#logiciels): Stricto (génie civil/BTP), Smart Booking, Klaso, SAFISAHA, LITO FINANCE et Youpendimmoselect — applications desktop, web et mobiles conçues et développées par LK-TECH.
+
+## Pages clés
+
+- [Accueil](https://www.linksmartec.com/): Présentation, expertises, logiciels et contact.
+- [Travailler avec nous](https://www.linksmartec.com/travailler-avec-nous): Carrières, stages, freelance et partenariats à Goma.
+- [Opportunités](https://www.linksmartec.com/opportunites): Appels à projets et offres.
+
+## Coordonnées
+
+- Société : LK-TECH (Linksmartech), RCCM CD-GOM-01-2024-A-002698
+- Ville : Goma, Nord-Kivu, République démocratique du Congo
+- Téléphone : +243 976 459 970
+- E-mail : contact@linksmartec.com
+- Site web : https://www.linksmartec.com
+- Fondateur : Fabrice Habimana Nzarubara — fabricenzarubara@gmail.com — https://www.linkedin.com/in/fabrice-nzarubara-964314338 — https://github.com/fhabrice

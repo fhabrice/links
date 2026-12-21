@@ -1,0 +1,43 @@
+# LK-TECH (Linksmartech) — www.linksmartec.com
+# Objectif : indexation Google/Bing et visibilité dans les réponses des IA
+# (ChatGPT, Perplexity, Claude, Gemini…). Les zones privées restent fermées.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /uploads
+Disallow: /api/
+
+# Moteurs de recherche classiques
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /uploads
+Disallow: /api/
+
+# IA génératives — recherche et réponses (ChatGPT Search, Perplexity, Claude Search, AI Overviews…)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /uploads
+Disallow: /api/
+
+# IA génératives — entraînement / connaissance (visibilité dans les modèles)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin
+Disallow: /uploads
+Disallow: /api/
+
+Sitemap: https://www.linksmartec.com/sitemap.xml

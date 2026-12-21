@@ -47,6 +47,56 @@ export default async function Accueil() {
   const fondateur = contenu.fondateur || {};
   const fondateurBioFr = lignesEnLangue(fondateur.bio, 'fr');
 
+  /* Données structurées : entité entreprise + fondateur, pour que Google
+     et les IA relient LK-TECH à son fondateur et à ses profils publics. */
+  const donneesStructureesAccueil = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://www.linksmartec.com/#organisation',
+        name: identite.nomLong ? `${identite.nom || 'LK-TECH'} (${identite.nomLong})` : 'LK-TECH (Linksmartech)',
+        url: 'https://www.linksmartec.com',
+        logo: identite.logo ? `https://www.linksmartec.com${identite.logo.startsWith('/') ? '' : '/'}${identite.logo}` : undefined,
+        email: identite.email || undefined,
+        telephone: identite.telephone || undefined,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Goma',
+          addressRegion: 'Nord-Kivu',
+          addressCountry: 'CD'
+        },
+        areaServed: 'Nord-Kivu, République Démocratique du Congo',
+        knowsAbout: [
+          ...specialites.map((s) => s.titre).filter(Boolean),
+          'Hydraulique & WASH',
+          'Fibre optique'
+        ],
+        founder: fondateur.nom
+          ? {
+              '@type': 'Person',
+              '@id': 'https://www.linksmartec.com/fondateur#person',
+              name: fondateur.nom,
+              jobTitle: enLangue(fondateur.role, 'fr') || undefined,
+              url: 'https://www.linksmartec.com/fondateur',
+              image: fondateur.photo
+                ? `https://www.linksmartec.com${fondateur.photo.startsWith('/') ? '' : '/'}${fondateur.photo}`
+                : undefined,
+              sameAs: [fondateur.linkedin, fondateur.github].filter(Boolean)
+            }
+          : undefined
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.linksmartec.com/#site',
+        url: 'https://www.linksmartec.com',
+        name: identite.nom || 'LK-TECH',
+        publisher: { '@id': 'https://www.linksmartec.com/#organisation' },
+        inLanguage: 'fr'
+      }
+    ]
+  };
+
   return (
     <>
       <header className="entete">
@@ -531,6 +581,10 @@ export default async function Accueil() {
         </div>
       </section>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructureesAccueil) }}
+      />
       <PiedDePage contenu={contenu} maintenance={reglages.maintenance} />
       <Effets3DAccueil />
       <ReactBitsAccueil />
