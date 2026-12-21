@@ -64,11 +64,22 @@ if ($fondateurPhoto !== '' && str_starts_with($fondateurPhoto, '/') && !str_star
     "@type": "LocalBusiness",
     "name": "LK-TECH (Linksmartech)",
     "url": "https://www.linksmartec.com",
+    "logo": "https://www.linksmartec.com/assets/img/logo.svg",
     "email": "contact@linksmartec.com",
     "telephone": "+243 976 459 970",
     "description": "Génie civil, architecture & design, technologie et énergie renouvelable à Goma, RDC.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Goma", "addressRegion": "Nord-Kivu", "addressCountry": "CD" },
     "areaServed": "Nord-Kivu, République Démocratique du Congo",
-    "knowsAbout": ["Informatique", "Développement logiciel", "Réseaux", "Génie Civil", "Architecture", "BTP", "Énergie renouvelable", "Énergie solaire"]
+    "founder": {
+      "@type": "Person",
+      "@id": "https://www.linksmartec.com/fondateur#person",
+      "name": "Fabrice Habimana Nzarubara",
+      "jobTitle": "Fondateur de LK-TECH · Ingénieur civil & hydraulicien · Développeur full-stack & data",
+      "url": "https://www.linksmartec.com/fondateur",
+      "image": "https://www.linksmartec.com/assets/img/fondateur-portrait.jpg",
+      "sameAs": ["https://www.linkedin.com/in/fabrice-nzarubara-964314338", "https://github.com/fhabrice"]
+    },
+    "knowsAbout": ["Informatique", "Développement logiciel", "Réseaux", "Génie Civil", "Architecture", "BTP", "Énergie renouvelable", "Énergie solaire", "Hydraulique & WASH", "Fibre optique"]
   }
   </script>
   <?php if ($fondateurVisible): ?><link rel="stylesheet" href="<?= e(asset_url('assets/css/fondateur.css')) ?>"><?php endif; ?>

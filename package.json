@@ -16,7 +16,8 @@
     "test:candidatures:next": "node tests/candidatures-next.mjs",
     "test:admin-navigation": "node tests/admin-navigation.mjs",
     "test:fondateur": "node tests/fondateur.cjs",
-    "test:fondateur:next": "node tests/fondateur-next.mjs"
+    "test:fondateur:next": "node tests/fondateur-next.mjs",
+    "test:seo": "node tests/seo.cjs"
   },
   "engines": {
     "node": ">=18"
