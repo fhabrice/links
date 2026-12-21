@@ -146,6 +146,7 @@ try {
   assert.ok(html.includes('Qui je suis'), 'fondateur FR par défaut');
   assert.ok(html.includes('fabricenzarubara@gmail.com'), 'fondateur : e-mail public conservé');
   assert.ok(html.includes('fondateur.php?lang=en'), 'fondateur : lien vers la version EN');
+  assert.ok(html.includes('fondateur-portrait.jpg'), 'fondateur : portrait affiché sans JavaScript');
   const fondateurEn = await php.run({
     code: `<?php $_GET['lang'] = 'en'; require '/site/fondateur.php';`,
     $_SERVER: { SCRIPT_NAME: '/fondateur.php', REQUEST_URI: '/fondateur.php?lang=en' }

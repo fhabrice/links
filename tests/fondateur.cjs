@@ -39,6 +39,18 @@ function lignesCompletes(valeur, libelle) {
 }
 
 assert.equal(f.actif, true);
+assert.equal(f.photo, '/assets/img/fondateur-portrait.jpg', 'portrait par défaut du fondateur');
+const { completerPhotoFondateur } = require('../lib/store');
+const photoVide = structuredClone(defauts.contenu);
+photoVide.fondateur.photo = '';
+assert.equal(
+  completerPhotoFondateur(photoVide).fondateur.photo,
+  '/assets/img/fondateur-portrait.jpg',
+  'contenu déjà enregistré sans photo : portrait par défaut appliqué'
+);
+const photoPerso = structuredClone(defauts.contenu);
+photoPerso.fondateur.photo = '/uploads/ma-photo.jpg';
+assert.equal(completerPhotoFondateur(photoPerso).fondateur.photo, '/uploads/ma-photo.jpg', 'photo personnalisée conservée');
 bilingueComplet(f.role, 'role');
 bilingueComplet(f.accroche, 'accroche');
 bilingueComplet(f.citation, 'citation');

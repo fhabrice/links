@@ -127,6 +127,7 @@ final class Store
             $brut = $this->lireDocument('contenu') ?? [];
             $fusion = fusionner($defaut, $brut);
             $fusion = $this->actualiserExemplesLogiciels($fusion);
+            $fusion = $this->completerPhotoFondateur($fusion);
             if ($fusion !== $brut) {
                 $this->ecrireDocument('contenu', $fusion);
             }
@@ -136,10 +137,23 @@ final class Store
         $brut = lire_json($this->dossierData . '/content.json', []);
         $fusion = fusionner($defaut, $brut);
         $fusion = $this->actualiserExemplesLogiciels($fusion);
+        $fusion = $this->completerPhotoFondateur($fusion);
         if ($fusion !== $brut) {
             ecrire_json($this->dossierData . '/content.json', $fusion);
         }
         return $fusion;
+    }
+
+    /** Photo du fondateur : un contenu déjà enregistré avec une photo vide
+     *  (avant l'ajout du portrait par défaut) hérite du portrait par défaut. */
+    private function completerPhotoFondateur(array $contenu): array
+    {
+        $photoDefaut = (string) ($this->defauts['contenu']['fondateur']['photo'] ?? '');
+        if ($photoDefaut !== '' && isset($contenu['fondateur']) && is_array($contenu['fondateur'])
+            && trim((string) ($contenu['fondateur']['photo'] ?? '')) === '') {
+            $contenu['fondateur']['photo'] = $photoDefaut;
+        }
+        return $contenu;
     }
 
     /** Met à jour les anciens exemples restés intacts, jamais un catalogue personnalisé ou vidé. */
