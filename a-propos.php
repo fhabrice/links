@@ -75,6 +75,7 @@ $reglages = lk_store()->reglages();
         <a class="nav__lien" href="<?= $base ?>/#logiciels">Logiciels</a>
         <a class="nav__lien" href="<?= $base ?>/opportunites.php">Opportunités</a>
         <a class="nav__lien nav__lien--actif" href="<?= $base ?>/a-propos" aria-current="page">À propos</a>
+        <a class="nav__lien" href="<?= $base ?>/fondateur.php">Fondateur</a>
         <a class="nav__lien" href="<?= $base ?>/travailler-avec-nous.php">Travailler avec nous</a>
         <a class="nav__lien" href="<?= $base ?>/#contact">Contact</a>
       </nav>

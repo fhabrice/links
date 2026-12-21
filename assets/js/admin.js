@@ -108,6 +108,7 @@
     remplirServices();
     remplirLogiciels();
     remplirApproche();
+    remplirFondateur();
     remplirMessages();
     remplirReglages();
     chargerCandidatures().catch(e => { $('#candidatures-retour').textContent = e.message; });
@@ -730,6 +731,197 @@
     toast('Approche enregistrée ✔');
   }
 
+  /* --------------------- portfolio du fondateur (FR/EN) --------------------- */
+
+  const F_LIGNES = new Set(['competences', 'points']);
+  const F_MODELES = {
+    chiffres: { valeur: '', libelle: { fr: '', en: '' } },
+    expertises: { icone: '★', titre: { fr: '', en: '' }, texte: { fr: '', en: '' }, competences: { fr: [], en: [] } },
+    experiences: { periode: { fr: '', en: '' }, poste: { fr: '', en: '' }, entreprise: '', lieu: { fr: '', en: '' }, points: { fr: [], en: [] } },
+    projets: { nom: '', lien: '', description: { fr: '', en: '' } },
+    formations: { periode: { fr: '', en: '' }, titre: { fr: '', en: '' }, etablissement: '' },
+    certifications: { titre: { fr: '', en: '' }, organisation: '' },
+    langues: { langue: { fr: '', en: '' }, niveau: { fr: '', en: '' } },
+    references: { nom: '', poste: { fr: '', en: '' }, organisation: '' }
+  };
+
+  function fBilingue(v) {
+    if (typeof v === 'string') return { fr: v, en: '' };
+    const o = v && typeof v === 'object' ? v : {};
+    return { fr: String(o.fr ?? ''), en: String(o.en ?? '') };
+  }
+  function fLignesN(v) {
+    if (Array.isArray(v)) return { fr: v.map(String), en: [] };
+    const o = v && typeof v === 'object' ? v : {};
+    return {
+      fr: Array.isArray(o.fr) ? o.fr.map(String) : [],
+      en: Array.isArray(o.en) ? o.en.map(String) : []
+    };
+  }
+  function fTexteEnLignes(texte) {
+    return String(texte || '').split('\n').map((v) => v.trim()).filter(Boolean);
+  }
+
+  function normaliserFondateur(brut) {
+    const f = brut && typeof brut === 'object' ? brut : {};
+    const liste = (v) => (Array.isArray(v) ? v : []);
+    return {
+      actif: f.actif !== false,
+      nom: String(f.nom ?? ''),
+      role: fBilingue(f.role),
+      accroche: fBilingue(f.accroche),
+      photo: String(f.photo ?? ''),
+      localisation: String(f.localisation ?? ''),
+      email: String(f.email ?? ''),
+      telephone: String(f.telephone ?? ''),
+      whatsapp: String(f.whatsapp ?? ''),
+      linkedin: String(f.linkedin ?? ''),
+      github: String(f.github ?? ''),
+      cvLien: String(f.cvLien ?? ''),
+      bio: fLignesN(f.bio),
+      citation: fBilingue(f.citation),
+      chiffres: liste(f.chiffres).map((c) => ({ valeur: String(c?.valeur ?? ''), libelle: fBilingue(c?.libelle) })),
+      expertises: liste(f.expertises).map((e) => ({ icone: String(e?.icone ?? '★'), titre: fBilingue(e?.titre), texte: fBilingue(e?.texte), competences: fLignesN(e?.competences) })),
+      experiences: liste(f.experiences).map((e) => ({ periode: fBilingue(e?.periode), poste: fBilingue(e?.poste), entreprise: String(e?.entreprise ?? ''), lieu: fBilingue(e?.lieu), points: fLignesN(e?.points) })),
+      projets: liste(f.projets).map((p) => ({ nom: String(p?.nom ?? ''), lien: String(p?.lien ?? ''), description: fBilingue(p?.description) })),
+      formations: liste(f.formations).map((x) => ({ periode: fBilingue(x?.periode), titre: fBilingue(x?.titre), etablissement: String(x?.etablissement ?? '') })),
+      certifications: liste(f.certifications).map((x) => ({ titre: fBilingue(x?.titre), organisation: String(x?.organisation ?? '') })),
+      langues: liste(f.langues).map((x) => ({ langue: fBilingue(x?.langue), niveau: fBilingue(x?.niveau) })),
+      references: liste(f.references).map((x) => ({ nom: String(x?.nom ?? ''), poste: fBilingue(x?.poste), organisation: String(x?.organisation ?? '') }))
+    };
+  }
+
+  function fChamp(liste, index, cle, valeur, libelle, options = {}) {
+    const idc = `f-${liste}-${index}-${cle.replace('.', '-')}`;
+    const zone = options.rows
+      ? `<textarea id="${idc}" data-cle="${cle}" rows="${options.rows}">${echapper(valeur)}</textarea>`
+      : `<input id="${idc}" data-cle="${cle}" value="${echapper(valeur)}">`;
+    return `<div class="champ"><label for="${idc}">${libelle}</label>${zone}</div>`;
+  }
+
+  function fPanneau(liste, index, titre, corps) {
+    return `<div class="panneau" data-f-liste="${liste}" data-f-index="${index}">
+      <h2>${echapper(titre)}</h2>${corps}
+      <button class="btn btn--fantome btn--petit" type="button" data-retirer-f="${liste}:${index}">Retirer</button>
+    </div>`;
+  }
+
+  function remplirFondateur() {
+    const F = (etat.contenu.fondateur = normaliserFondateur(etat.contenu.fondateur));
+    const poser = (id, valeur) => { const el = $(id); if (el) el.value = valeur ?? ''; };
+    const cases = (zone, items, vide) => { $(zone).innerHTML = items || vide; };
+
+    $('#f-actif').checked = F.actif !== false;
+    poser('#f-nom', F.nom); poser('#f-localisation', F.localisation);
+    poser('#f-role-fr', F.role.fr); poser('#f-role-en', F.role.en);
+    poser('#f-accroche-fr', F.accroche.fr); poser('#f-accroche-en', F.accroche.en);
+    poser('#f-photo', F.photo); poser('#f-email', F.email); poser('#f-telephone', F.telephone);
+    poser('#f-whatsapp', F.whatsapp); poser('#f-linkedin', F.linkedin); poser('#f-github', F.github);
+    poser('#f-cvlien', F.cvLien);
+    poser('#f-bio-fr', F.bio.fr.join('\n')); poser('#f-bio-en', F.bio.en.join('\n'));
+    poser('#f-citation-fr', F.citation.fr); poser('#f-citation-en', F.citation.en);
+
+    cases('#zones-f-chiffres', F.chiffres.map((c, i) => fPanneau('chiffres', i, c.valeur || `Chiffre ${i + 1}`,
+      `<div class="grille-2">${fChamp('chiffres', i, 'valeur', c.valeur, 'Valeur')}
+        ${fChamp('chiffres', i, 'libelle.fr', c.libelle.fr, 'Libellé (FR)')}
+        ${fChamp('chiffres', i, 'libelle.en', c.libelle.en, 'Label (EN)')}</div>`)).join(''), '<p>Aucun chiffre.</p>');
+
+    cases('#zones-f-expertises', F.expertises.map((e, i) => fPanneau('expertises', i, fBilingue(e.titre).fr || `Expertise ${i + 1}`,
+      `<div class="grille-2">${fChamp('expertises', i, 'icone', e.icone, 'Icône (emoji)')}
+        ${fChamp('expertises', i, 'titre.fr', e.titre.fr, 'Titre (FR)')}
+        ${fChamp('expertises', i, 'titre.en', e.titre.en, 'Title (EN)')}</div>
+       <div class="grille-2">${fChamp('expertises', i, 'texte.fr', e.texte.fr, 'Texte (FR)', { rows: 2 })}
+        ${fChamp('expertises', i, 'texte.en', e.texte.en, 'Text (EN)', { rows: 2 })}</div>
+       <div class="grille-2">${fChamp('expertises', i, 'competences.fr', e.competences.fr.join('\n'), 'Compétences (FR) — une par ligne', { rows: 3 })}
+        ${fChamp('expertises', i, 'competences.en', e.competences.en.join('\n'), 'Skills (EN) — one per line', { rows: 3 })}</div>`)).join(''), '<p>Aucune expertise.</p>');
+
+    cases('#zones-f-experiences', F.experiences.map((e, i) => fPanneau('experiences', i, fBilingue(e.poste).fr || `Expérience ${i + 1}`,
+      `<div class="grille-2">${fChamp('experiences', i, 'poste.fr', e.poste.fr, 'Poste (FR)')}
+        ${fChamp('experiences', i, 'poste.en', e.poste.en, 'Position (EN)')}
+        ${fChamp('experiences', i, 'entreprise', e.entreprise, 'Entreprise')}
+        ${fChamp('experiences', i, 'lieu.fr', e.lieu.fr, 'Lieu (FR)')}
+        ${fChamp('experiences', i, 'lieu.en', e.lieu.en, 'Location (EN)')}
+        ${fChamp('experiences', i, 'periode.fr', e.periode.fr, 'Période (FR)')}
+        ${fChamp('experiences', i, 'periode.en', e.periode.en, 'Period (EN)')}</div>
+       <div class="grille-2">${fChamp('experiences', i, 'points.fr', e.points.fr.join('\n'), 'Réalisations (FR) — une par ligne', { rows: 3 })}
+        ${fChamp('experiences', i, 'points.en', e.points.en.join('\n'), 'Highlights (EN) — one per line', { rows: 3 })}</div>`)).join(''), '<p>Aucune expérience.</p>');
+
+    cases('#zones-f-projets', F.projets.map((p, i) => fPanneau('projets', i, p.nom || `Projet ${i + 1}`,
+      `<div class="grille-2">${fChamp('projets', i, 'nom', p.nom, 'Nom')}
+        ${fChamp('projets', i, 'lien', p.lien, 'Lien (optionnel)')}</div>
+       <div class="grille-2">${fChamp('projets', i, 'description.fr', p.description.fr, 'Description (FR)', { rows: 2 })}
+        ${fChamp('projets', i, 'description.en', p.description.en, 'Description (EN)', { rows: 2 })}</div>`)).join(''), '<p>Aucun projet.</p>');
+
+    cases('#zones-f-formations', F.formations.map((x, i) => fPanneau('formations', i, fBilingue(x.titre).fr || `Formation ${i + 1}`,
+      `<div class="grille-2">${fChamp('formations', i, 'titre.fr', x.titre.fr, 'Diplôme (FR)')}
+        ${fChamp('formations', i, 'titre.en', x.titre.en, 'Degree (EN)')}
+        ${fChamp('formations', i, 'etablissement', x.etablissement, 'Établissement')}
+        ${fChamp('formations', i, 'periode.fr', x.periode.fr, 'Période (FR)')}
+        ${fChamp('formations', i, 'periode.en', x.periode.en, 'Period (EN)')}</div>`)).join(''), '<p>Aucune formation.</p>');
+
+    cases('#zones-f-certifications', F.certifications.map((x, i) => fPanneau('certifications', i, fBilingue(x.titre).fr || `Certification ${i + 1}`,
+      `<div class="grille-2">${fChamp('certifications', i, 'titre.fr', x.titre.fr, 'Titre (FR)')}
+        ${fChamp('certifications', i, 'titre.en', x.titre.en, 'Title (EN)')}
+        ${fChamp('certifications', i, 'organisation', x.organisation, 'Organisation')}</div>`)).join(''), '<p>Aucune certification.</p>');
+
+    cases('#zones-f-langues', F.langues.map((x, i) => fPanneau('langues', i, fBilingue(x.langue).fr || `Langue ${i + 1}`,
+      `<div class="grille-2">${fChamp('langues', i, 'langue.fr', x.langue.fr, 'Langue (FR)')}
+        ${fChamp('langues', i, 'langue.en', x.langue.en, 'Language (EN)')}
+        ${fChamp('langues', i, 'niveau.fr', x.niveau.fr, 'Niveau (FR)')}
+        ${fChamp('langues', i, 'niveau.en', x.niveau.en, 'Level (EN)')}</div>`)).join(''), '<p>Aucune langue.</p>');
+
+    cases('#zones-f-references', F.references.map((x, i) => fPanneau('references', i, x.nom || `Référence ${i + 1}`,
+      `<div class="grille-2">${fChamp('references', i, 'nom', x.nom, 'Nom')}
+        ${fChamp('references', i, 'poste.fr', x.poste.fr, 'Poste (FR)')}
+        ${fChamp('references', i, 'poste.en', x.poste.en, 'Position (EN)')}
+        ${fChamp('references', i, 'organisation', x.organisation, 'Organisation')}</div>`)).join(''), '<p>Aucune référence.</p>');
+
+    $$('#vue-fondateur [data-retirer-f]').forEach((bouton) => {
+      bouton.addEventListener('click', () => {
+        if (!confirm('Retirer cet élément ? Enregistrez ensuite pour confirmer la suppression.')) return;
+        collecterFondateur();
+        const [liste, index] = bouton.dataset.retirerF.split(':');
+        etat.contenu.fondateur[liste].splice(Number(index), 1);
+        remplirFondateur();
+      });
+    });
+  }
+
+  function collecterFondateur() {
+    const F = (etat.contenu.fondateur = normaliserFondateur(etat.contenu.fondateur));
+    const lire = (id) => ($(id)?.value || '').trim();
+    F.actif = $('#f-actif').checked;
+    F.nom = lire('#f-nom'); F.localisation = lire('#f-localisation');
+    F.role = { fr: lire('#f-role-fr'), en: lire('#f-role-en') };
+    F.accroche = { fr: lire('#f-accroche-fr'), en: lire('#f-accroche-en') };
+    F.photo = lire('#f-photo'); F.email = lire('#f-email'); F.telephone = lire('#f-telephone');
+    F.whatsapp = lire('#f-whatsapp'); F.linkedin = lire('#f-linkedin'); F.github = lire('#f-github');
+    F.cvLien = lire('#f-cvlien');
+    F.bio = { fr: fTexteEnLignes($('#f-bio-fr')?.value), en: fTexteEnLignes($('#f-bio-en')?.value) };
+    F.citation = { fr: lire('#f-citation-fr'), en: lire('#f-citation-en') };
+
+    $$('#vue-fondateur [data-f-liste]').forEach((panneau) => {
+      const liste = panneau.dataset.fListe;
+      const cible = F[liste]?.[Number(panneau.dataset.fIndex)];
+      if (!cible) return;
+      panneau.querySelectorAll('[data-cle]').forEach((champ) => {
+        const [tete, sous] = champ.dataset.cle.split('.');
+        if (!sous) cible[tete] = champ.value.trim();
+        else if (F_LIGNES.has(tete)) cible[tete][sous] = fTexteEnLignes(champ.value);
+        else cible[tete][sous] = champ.value.trim();
+      });
+    });
+    return F;
+  }
+
+  async function enregistrerFondateur() {
+    const F = collecterFondateur();
+    if (!F.nom) throw new Error('Le nom du fondateur est requis.');
+    await api('/api/admin/fondateur', { method: 'PUT', body: { fondateur: F } });
+    toast('Portfolio enregistré — partagez fondateur.php?lang=fr ou ?lang=en sur la page publique ✔');
+    await chargerEtat();
+  }
+
   /* ------------------------------- messages ------------------------------ */
 
   function remplirMessages() {
@@ -930,6 +1122,32 @@
       remplirApproche();
     });
     $('#enregistrer-approche').addEventListener('click', () => enregistrerApproche().catch((e) => toast(e.message)));
+
+    // Fondateur — portfolio bilingue
+    $('#enregistrer-fondateur').addEventListener('click', () => enregistrerFondateur().catch((e) => toast(e.message)));
+    $('#f-photo-fichier').addEventListener('change', async (e) => {
+      const fichier = e.target.files[0];
+      if (!fichier) return;
+      try {
+        $('#f-photo').value = await televerser(fichier);
+        toast('Photo téléversée ✔');
+      } catch (err) { toast(err.message); }
+    });
+    const ajouterF = (bouton, liste) => {
+      $(bouton).addEventListener('click', () => {
+        collecterFondateur();
+        etat.contenu.fondateur[liste].push(structuredClone(F_MODELES[liste]));
+        remplirFondateur();
+      });
+    };
+    ajouterF('#ajouter-f-chiffres', 'chiffres');
+    ajouterF('#ajouter-f-expertises', 'expertises');
+    ajouterF('#ajouter-f-experiences', 'experiences');
+    ajouterF('#ajouter-f-projets', 'projets');
+    ajouterF('#ajouter-f-formations', 'formations');
+    ajouterF('#ajouter-f-certifications', 'certifications');
+    ajouterF('#ajouter-f-langues', 'langues');
+    ajouterF('#ajouter-f-references', 'references');
 
     // Réglages
     $('#enregistrer-reglages').addEventListener('click', () => enregistrerReglages().catch((e) => toast(e.message)));

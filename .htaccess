@@ -14,6 +14,7 @@ DirectoryIndex index.php index.html
 
     # Adresses sans extension
     RewriteRule ^a-propos/?$ a-propos.php [L,QSA]
+    RewriteRule ^fondateur/?$ fondateur.php [L,QSA]
     RewriteRule ^admin/?$ admin/index.php [L,QSA]
     RewriteRule ^opportunites/?$ opportunites.php [L,QSA]
     RewriteRule ^travailler-avec-nous/?$ travailler-avec-nous.php [L,QSA]

@@ -409,6 +409,591 @@
         "boutonLien": "#contact"
       }
     },
+    "fondateur": {
+      "actif": true,
+      "nom": "Fabrice Habimana Nzarubara",
+      "role": {
+        "fr": "Fondateur de LK-TECH · Ingénieur civil & hydraulicien · Développeur full-stack & data",
+        "en": "Founder of LK-TECH · Civil & hydraulic engineer · Full-stack & data developer"
+      },
+      "accroche": {
+        "fr": "Du plan au terrain, du terrain au code.",
+        "en": "From blueprint to field, from field to code."
+      },
+      "photo": "",
+      "localisation": "Goma, Nord-Kivu, RDC",
+      "email": "fabricenzarubara@gmail.com",
+      "telephone": "+243 976 459 970",
+      "whatsapp": "https://wa.me/243976459970",
+      "linkedin": "https://www.linkedin.com/in/fabrice-nzarubara-964314338",
+      "github": "https://github.com/fhabrice",
+      "cvLien": "",
+      "bio": {
+        "fr": [
+          "Je suis Fabrice, ingénieur basé à Goma. Depuis plus de dix ans, je travaille à l'intersection du génie civil, de l'hydraulique et du secteur WASH, des infrastructures télécoms et du développement logiciel — principalement en RDC et au Kenya, en contextes humanitaires et dans des zones d'accès difficile.",
+          "Sur le terrain, je supervise des chantiers : ponts, réseaux hydrauliques, route RN2 sur 116 km, fibre optique. Au bureau, je conçois des plateformes web et des outils de données qui aident les équipes à mieux travailler. Et j'aime transmettre : je forme des étudiants et j'encadre des équipes techniques.",
+          "Ce qui me motive : voir un projet passer du plan au terrain, un réseau d'eau fonctionner dans un quartier, un étudiant défendre son mémoire, ou une équipe déployer un outil qu'elle s'approprie vraiment."
+        ],
+        "en": [
+          "I'm Fabrice, an engineer based in Goma. For more than ten years, I have worked at the intersection of civil engineering, hydraulics and the WASH sector, telecommunications infrastructure and software development — mainly in the DRC and Kenya, in humanitarian settings and hard-to-access areas.",
+          "In the field, I supervise construction sites: bridges, water networks, 116 km of the RN2 road, fibre optics. In the office, I design web platforms and data tools that help teams work better. And I love passing on knowledge: I train students and mentor technical teams.",
+          "What motivates me: seeing a project move from blueprint to the field, a water network running in a neighbourhood, a student defending their thesis, or a team deploying a tool they truly make their own."
+        ]
+      },
+      "citation": {
+        "fr": "Si vous cherchez quelqu'un qui peut aussi bien lire un plan de pont qu'ouvrir un ticket sur un serveur ou expliquer la prévention du choléra à une communauté, parlons-en.",
+        "en": "If you are looking for someone who can read a bridge blueprint as easily as open a server ticket or explain cholera prevention to a community, let's talk."
+      },
+      "chiffres": [
+        {
+          "valeur": "10+",
+          "libelle": {
+            "fr": "Ans d'expérience — terrain, humanitaire & digital",
+            "en": "Years of experience — field, humanitarian & digital"
+          }
+        },
+        {
+          "valeur": "70 km+",
+          "libelle": {
+            "fr": "De fibre optique supervisée chez LK-TECH",
+            "en": "Of fibre optics supervised at LK-TECH"
+          }
+        },
+        {
+          "valeur": "116 km",
+          "libelle": {
+            "fr": "De route RN2 suivie — ponts & hydraulique",
+            "en": "Of the RN2 road monitored — bridges & hydraulics"
+          }
+        },
+        {
+          "valeur": "35 km",
+          "libelle": {
+            "fr": "De fibre déployée pour des sites humanitaires",
+            "en": "Of fibre deployed for humanitarian sites"
+          }
+        }
+      ],
+      "expertises": [
+        {
+          "icone": "🏗️",
+          "titre": {
+            "fr": "Génie civil, hydraulique & WASH",
+            "en": "Civil engineering, hydraulics & WASH"
+          },
+          "texte": {
+            "fr": "Conception et suivi de chantiers : ponts, ouvrages d'art, réseaux d'eau et d'assainissement. Lecture de plans, notes de calcul et contrôle qualité sur le terrain, selon les normes SPHERE.",
+            "en": "Design and supervision of works: bridges, structures, water and sanitation networks. Blueprint reading, calculation notes and on-site quality control, to SPHERE standards."
+          },
+          "competences": {
+            "fr": [
+              "EPANET",
+              "AutoCAD",
+              "Normes SPHERE",
+              "Notes de calcul",
+              "Contrôle qualité"
+            ],
+            "en": [
+              "EPANET",
+              "AutoCAD",
+              "SPHERE standards",
+              "Calculation notes",
+              "Quality control"
+            ]
+          }
+        },
+        {
+          "icone": "📡",
+          "titre": {
+            "fr": "Télécoms & fibre optique",
+            "en": "Telecoms & fibre optics"
+          },
+          "texte": {
+            "fr": "Supervision de pose de fibre, recette et tests OTDR, boîtiers ODF/ODB. Réseaux LAN/Wi-Fi, administration de réseaux et interconnexion de sites humanitaires.",
+            "en": "Fibre deployment supervision, OTDR testing and acceptance, ODF/ODB boxes. LAN/Wi-Fi networks, network administration and interconnection of humanitarian sites."
+          },
+          "competences": {
+            "fr": [
+              "Fibre optique",
+              "Tests OTDR",
+              "ODF / ODB",
+              "LAN / Wi-Fi",
+              "Interconnexion de sites"
+            ],
+            "en": [
+              "Fibre optics",
+              "OTDR testing",
+              "ODF / ODB",
+              "LAN / Wi-Fi",
+              "Site interconnection"
+            ]
+          }
+        },
+        {
+          "icone": "💻",
+          "titre": {
+            "fr": "Développement & données",
+            "en": "Development & data"
+          },
+          "texte": {
+            "fr": "Plateformes web et mobiles, bases de données et tableaux de bord qui aident les équipes à décider et à travailler mieux, du cadrage fonctionnel à la mise en production.",
+            "en": "Web and mobile platforms, databases and dashboards that help teams make decisions and work better, from functional scoping to production release."
+          },
+          "competences": {
+            "fr": [
+              "PHP — Symfony, Laravel",
+              "Python — Django",
+              "React · Flutter",
+              "MySQL · PostgreSQL",
+              "Linux · Git · CI/CD",
+              "Power BI · Tableau",
+              "ArcGIS · QGIS",
+              "KoBo / ODK"
+            ],
+            "en": [
+              "PHP — Symfony, Laravel",
+              "Python — Django",
+              "React · Flutter",
+              "MySQL · PostgreSQL",
+              "Linux · Git · CI/CD",
+              "Power BI · Tableau",
+              "ArcGIS · QGIS",
+              "KoBo / ODK"
+            ]
+          }
+        },
+        {
+          "icone": "🎓",
+          "titre": {
+            "fr": "Formation & encadrement",
+            "en": "Training & mentoring"
+          },
+          "texte": {
+            "fr": "Enseignement universitaire à UNITECH, mentorat de développeurs et d'équipes terrain, formation du personnel (IT, collecte de données, outils numériques).",
+            "en": "University teaching at UNITECH, mentoring of developers and field teams, staff training (IT, data collection, digital tools)."
+          },
+          "competences": {
+            "fr": [
+              "Enseignement universitaire",
+              "Mentorat",
+              "Formation IT & terrain",
+              "Encadrement de mémoires"
+            ],
+            "en": [
+              "University teaching",
+              "Mentoring",
+              "IT & field training",
+              "Thesis supervision"
+            ]
+          }
+        }
+      ],
+      "experiences": [
+        {
+          "periode": {
+            "fr": "Depuis 02/2024",
+            "en": "Since 02/2024"
+          },
+          "poste": {
+            "fr": "Directeur technique & ingénieur civil / Coordinateur",
+            "en": "Technical Director & Civil Engineer / Coordinator"
+          },
+          "entreprise": "LK-TECH (Linksmartech)",
+          "lieu": {
+            "fr": "Goma",
+            "en": "Goma"
+          },
+          "points": {
+            "fr": [
+              "Direction technique de chantiers de fibre optique à Bukavu, Walungu, Kitutu et Goma–Matebe (plus de 70 km cumulés) : génie civil (tranchées, chambres, poteaux), tirage et pose de câbles, recette OTDR et rapports techniques.",
+              "Organisation et suivi quotidien des équipes de terrain : planning des travaux, coordination des sous-traitants, contrôle qualité, respect des délais et de la sécurité.",
+              "Études et projets hydrauliques et d'assainissement : schémas directeurs, notes de calcul, dimensionnement des ouvrages et des réseaux.",
+              "Architecture de plateformes web et mobiles (Lito Finance, SmartTalent RDC, SmartHealth) : cadrage fonctionnel, choix techniques, encadrement des développeurs et revues de code."
+            ],
+            "en": [
+              "Technical direction of fibre-optic works in Bukavu, Walungu, Kitutu and Goma–Matebe (over 70 km combined): civil works (trenches, chambers, poles), cable pulling and installation, OTDR acceptance and technical reports.",
+              "Daily organisation and monitoring of field teams: work planning, subcontractor coordination, quality control, deadlines and site safety.",
+              "Hydraulic and sanitation studies and projects: master plans, calculation notes, sizing of structures and networks.",
+              "Architecture of web and mobile platforms (Lito Finance, SmartTalent RDC, SmartHealth): functional scoping, technical choices, developer supervision and code reviews."
+            ]
+          }
+        },
+        {
+          "periode": {
+            "fr": "Depuis 09/2025",
+            "en": "Since 09/2025"
+          },
+          "poste": {
+            "fr": "Assistant systèmes d'information",
+            "en": "Information Systems Assistant"
+          },
+          "entreprise": "Un Jour Nouveau",
+          "lieu": {
+            "fr": "Goma",
+            "en": "Goma"
+          },
+          "points": {
+            "fr": [
+              "Administration des serveurs (physiques et virtualisés), du réseau local et du Wi-Fi : disponibilité, mises à jour, supervision et sécurité.",
+              "Gestion des sauvegardes (automatisation, vérification des restaurations) et sécurisation des accès et des postes de travail.",
+              "Support informatique de proximité : diagnostic et résolution des incidents, gestion du parc, assistance aux utilisateurs.",
+              "Formation et accompagnement du personnel sur les outils numériques et les bonnes pratiques de sécurité."
+            ],
+            "en": [
+              "Administration of servers (physical and virtualised), the local network and Wi-Fi: availability, updates, monitoring and security.",
+              "Backup management (automation, restore checks) and securing access and workstations.",
+              "Hands-on IT support: incident diagnosis and resolution, equipment management, user assistance.",
+              "Staff training and coaching on digital tools and security best practices."
+            ]
+          }
+        },
+        {
+          "periode": {
+            "fr": "2024 – présent",
+            "en": "2024 – present"
+          },
+          "poste": {
+            "fr": "Enseignant / Conférencier",
+            "en": "Lecturer"
+          },
+          "entreprise": "UNITECH",
+          "lieu": {
+            "fr": "Goma",
+            "en": "Goma"
+          },
+          "points": {
+            "fr": [
+              "Cours sur les systèmes d'eau potable et d'assainissement en contextes urbains et d'urgence : conception, exploitation et gestion intégrée des services.",
+              "Préparation des contenus de cours, évaluations et examens ; accompagnement pédagogique des étudiants.",
+              "Encadrement de projets de recherche appliquée : choix des sujets, suivi méthodologique, relecture et soutenance des mémoires.",
+              "Partage de mon expérience de terrain humanitaire avec les étudiants pour rapprocher théorie et pratique."
+            ],
+            "en": [
+              "Courses on drinking-water and sanitation systems in urban and emergency settings: design, operation and integrated service management.",
+              "Course content, assessments and exams; academic support for students.",
+              "Supervision of applied research projects: topic selection, methodological follow-up, proofreading and thesis defences.",
+              "Sharing my humanitarian field experience with students to bridge theory and practice."
+            ]
+          }
+        },
+        {
+          "periode": {
+            "fr": "2023 – 2024",
+            "en": "2023 – 2024"
+          },
+          "poste": {
+            "fr": "Ingénieur hydraulicien — Conducteur de travaux",
+            "en": "Hydraulic Engineer — Works Supervisor"
+          },
+          "entreprise": "MACON SARL / ICOPTE",
+          "lieu": {
+            "fr": "RN2, Kasengesi–Nyamukubi (116 km)",
+            "en": "RN2 road, Kasengesi–Nyamukubi (116 km)"
+          },
+          "points": {
+            "fr": [
+              "Supervision des ponts, ouvrages d'art et réseaux hydrauliques le long d'un tronçon de 116 km de la RN2 : organisation des travaux, suivi des équipes et contrôle qualité.",
+              "Conduite des travaux hydrauliques : implantation, suivi d'exécution, vérification de la conformité aux plans et aux normes.",
+              "Contrôle qualité des matériaux et des ouvrages ; traçabilité dans les rapports de chantier et les procès-verbaux.",
+              "Pose de fourreaux pour les futurs câbles optiques le long du tracé routier, en anticipation des infrastructures télécoms."
+            ],
+            "en": [
+              "Supervision of bridges, structures and hydraulic networks along a 116 km stretch of the RN2: work organisation, team follow-up and quality control.",
+              "Supervision of hydraulic works: setting-out, execution monitoring, compliance checks against plans and standards.",
+              "Quality control of materials and structures; traceability in site reports and official records.",
+              "Installation of ducts for future fibre-optic cables along the road route, in anticipation of telecom infrastructure."
+            ]
+          }
+        },
+        {
+          "periode": {
+            "fr": "2021 – 2023",
+            "en": "2021 – 2023"
+          },
+          "poste": {
+            "fr": "Développeur full-stack & administrateur de bases de données",
+            "en": "Full-stack Developer & Database Engineer"
+          },
+          "entreprise": "Grecom-RDC",
+          "lieu": {
+            "fr": "Goma",
+            "en": "Goma"
+          },
+          "points": {
+            "fr": [
+              "Conception et développement de Nyukitech, une plateforme agritech connectée à des capteurs IoT pour le suivi des exploitations.",
+              "Modélisation et administration des bases MySQL et PostgreSQL : schémas, indexation, optimisation des requêtes et migrations.",
+              "Tableaux de bord de suivi (indicateurs, cartographie, rapports automatisés) pour la prise de décision.",
+              "Digitalisation de la collecte de données terrain et formation des équipes et des agents de collecte."
+            ],
+            "en": [
+              "Design and development of Nyukitech, an agritech platform connected to IoT sensors for farm monitoring.",
+              "Modelling and administration of MySQL and PostgreSQL databases: schemas, indexing, query optimisation and migrations.",
+              "Monitoring dashboards (indicators, mapping, automated reports) to support decision-making.",
+              "Digitalisation of field data collection, and training of teams and data collectors."
+            ]
+          }
+        },
+        {
+          "periode": {
+            "fr": "2020 – 2023",
+            "en": "2020 – 2023"
+          },
+          "poste": {
+            "fr": "Ingénieur télécoms & développeur PHP",
+            "en": "Telecoms Engineer & PHP Developer"
+          },
+          "entreprise": "TechPlus SARL",
+          "lieu": {
+            "fr": "Goma",
+            "en": "Goma"
+          },
+          "points": {
+            "fr": [
+              "Interconnexion de clients humanitaires : déploiement de 35 km de fibre optique et liaisons haut débit entre sites.",
+              "Mise en service des liaisons et tests OTDR (localisation de défauts, procès-verbaux de recette).",
+              "Développement d'applications web sur mesure en PHP/MVC pour les besoins métiers des clients.",
+              "Migrations de bases de données, administration et sécurisation de serveurs Linux (Apache, sauvegardes, supervision)."
+            ],
+            "en": [
+              "Interconnection of humanitarian clients: deployment of 35 km of fibre optics and high-speed links between sites.",
+              "Commissioning of links and OTDR testing (fault location, acceptance reports).",
+              "Development of custom web applications in PHP/MVC for clients' business needs.",
+              "Database migrations, administration and securing of Linux servers (Apache, backups, monitoring)."
+            ]
+          }
+        },
+        {
+          "periode": {
+            "fr": "2019 – 2020",
+            "en": "2019 – 2020"
+          },
+          "poste": {
+            "fr": "Chargé de cartographie & suivi terrain — Projet FARM",
+            "en": "Mapping & Field Monitoring Officer — FARM Project"
+          },
+          "entreprise": "Mercy Corps (CARG-Bwisha)",
+          "lieu": {
+            "fr": "Rutshuru",
+            "en": "Rutshuru"
+          },
+          "points": {
+            "fr": [
+              "Numérisation et gestion des polygones de champs sous ArcGIS : calage, topologie et mise à jour de la base cartographique.",
+              "Production de cartes thématiques (occupation du sol, aménagements, infrastructures) pour les partenaires du projet.",
+              "Suivi cartographique des aménagements de collines : planification, vérification terrain et cartographie de l'avancement.",
+              "Rapports d'avancement et restitutions aux équipes du projet et aux structures communautaires (CARG-Bwisha)."
+            ],
+            "en": [
+              "Digitisation and management of farm polygons in ArcGIS: georeferencing, topology and updating of the mapping database.",
+              "Production of thematic maps (land use, developments, infrastructure) for project partners.",
+              "Map-based monitoring of hillside developments: planning, field verification and progress mapping.",
+              "Progress reports and presentations to project teams and community structures (CARG-Bwisha)."
+            ]
+          }
+        },
+        {
+          "periode": {
+            "fr": "2015 – 2018",
+            "en": "2015 – 2018"
+          },
+          "poste": {
+            "fr": "Technicien WASH & support IT",
+            "en": "WASH Technician & IT Support"
+          },
+          "entreprise": "Danish Refugee Council",
+          "lieu": {
+            "fr": "Kenya : Nairobi, Dadaab, Kakuma, Mombasa/Kwale",
+            "en": "Kenya: Nairobi, Dadaab, Kakuma, Mombasa/Kwale"
+          },
+          "points": {
+            "fr": [
+              "Mise en œuvre des activités WASH communautaires dans les camps de réfugiés : promotion de l'hygiène, sensibilisation et prévention du choléra.",
+              "Suivi de la qualité de l'eau (tests de chlore résiduel, traçabilité) et accompagnement des comités de points d'eau.",
+              "Déploiement et administration des outils KoBo/ODK pour la collecte mobile de données ; formation des utilisateurs.",
+              "Administration des réseaux et serveurs des bureaux terrain au Kenya : disponibilité, sauvegardes, sécurité."
+            ],
+            "en": [
+              "Implementation of community WASH activities in refugee camps: hygiene promotion, awareness-raising and cholera prevention.",
+              "Water-quality monitoring (residual chlorine testing, traceability) and support to water-point committees.",
+              "Deployment and administration of KoBo/ODK tools for mobile data collection; user training.",
+              "Administration of networks and servers at field offices across Kenya: availability, backups, security."
+            ]
+          }
+        }
+      ],
+      "projets": [
+        {
+          "nom": "Nyukitech",
+          "lien": "",
+          "description": {
+            "fr": "Plateforme agritech connectée à des capteurs IoT pour le suivi des exploitations (Grecom-RDC).",
+            "en": "Agritech platform connected to IoT sensors for farm monitoring (Grecom-RDC)."
+          }
+        },
+        {
+          "nom": "Lito Finance",
+          "lien": "",
+          "description": {
+            "fr": "Plateforme web et mobile conçue et encadrée chez LK-TECH : cadrage fonctionnel, architecture technique et mise en production.",
+            "en": "Web and mobile platform designed and led at LK-TECH: functional scoping, technical architecture and production release."
+          }
+        },
+        {
+          "nom": "SmartTalent RDC",
+          "lien": "",
+          "description": {
+            "fr": "Plateforme web conçue et développée sous ma direction technique chez LK-TECH, de l'idée à la recette avec le client.",
+            "en": "Web platform designed and built under my technical direction at LK-TECH, from idea to client acceptance."
+          }
+        },
+        {
+          "nom": "SmartHealth",
+          "lien": "",
+          "description": {
+            "fr": "Plateforme numérique de santé architecturée chez LK-TECH : choix techniques, encadrement des développeurs et revues de code.",
+            "en": "Digital health platform architected at LK-TECH: technical choices, developer supervision and code reviews."
+          }
+        }
+      ],
+      "formations": [
+        {
+          "periode": {
+            "fr": "2023 – 2025",
+            "en": "2023 – 2025"
+          },
+          "titre": {
+            "fr": "Master of Science — Génie civil, hydraulique et environnement",
+            "en": "MSc — Civil Engineering, Hydraulics and Environment"
+          },
+          "etablissement": "UNITECH, RDC"
+        },
+        {
+          "periode": {
+            "fr": "2021 – 2022",
+            "en": "2021 – 2022"
+          },
+          "titre": {
+            "fr": "Bachelor of Science — Génie civil, bâtiment et construction",
+            "en": "BSc — Civil Engineering, Building and Construction"
+          },
+          "etablissement": "UNITECH, RDC"
+        },
+        {
+          "periode": {
+            "fr": "2017",
+            "en": "2017"
+          },
+          "titre": {
+            "fr": "Licence — Informatique de communication / Management & IT",
+            "en": "Bachelor — Communication IT / Management & IT"
+          },
+          "etablissement": "Institute of Advanced Technology (IAT), Kenya"
+        },
+        {
+          "periode": {
+            "fr": "2010 – 2013",
+            "en": "2010 – 2013"
+          },
+          "titre": {
+            "fr": "Graduat — Génie civil, bâtiment et construction",
+            "en": "Civil Engineering Graduate Diploma — Building and Construction"
+          },
+          "etablissement": "ULPGL, Goma"
+        }
+      ],
+      "certifications": [
+        {
+          "titre": {
+            "fr": "Spécialisation WASH",
+            "en": "WASH Specialization"
+          },
+          "organisation": "INPP"
+        },
+        {
+          "titre": {
+            "fr": "ICDL — Microsoft Office",
+            "en": "ICDL — Microsoft Office"
+          },
+          "organisation": "ICDL"
+        },
+        {
+          "titre": {
+            "fr": "Logistique & IT, gestion de l'information et traitement des données",
+            "en": "Logistics & IT, Information Management and Data Processing"
+          },
+          "organisation": "INPP"
+        }
+      ],
+      "langues": [
+        {
+          "langue": {
+            "fr": "Français",
+            "en": "French"
+          },
+          "niveau": {
+            "fr": "Langue maternelle",
+            "en": "Native language"
+          }
+        },
+        {
+          "langue": {
+            "fr": "Anglais",
+            "en": "English"
+          },
+          "niveau": {
+            "fr": "Niveau professionnel",
+            "en": "Professional level"
+          }
+        },
+        {
+          "langue": {
+            "fr": "Swahili",
+            "en": "Swahili"
+          },
+          "niveau": {
+            "fr": "Courant",
+            "en": "Fluent"
+          }
+        },
+        {
+          "langue": {
+            "fr": "Lingala",
+            "en": "Lingala"
+          },
+          "niveau": {
+            "fr": "Bien",
+            "en": "Good working knowledge"
+          }
+        }
+      ],
+      "references": [
+        {
+          "nom": "Rosemary W. Kamau",
+          "poste": {
+            "fr": "Superviseur de projet",
+            "en": "Project Supervisor"
+          },
+          "organisation": "Danish Refugee Council"
+        },
+        {
+          "nom": "Deo Bisimwa",
+          "poste": {
+            "fr": "Directeur technique",
+            "en": "Technical Director"
+          },
+          "organisation": "ICOPTE & MACON SARL"
+        },
+        {
+          "nom": "Deborah Florence",
+          "poste": {
+            "fr": "Directrice",
+            "en": "Director"
+          },
+          "organisation": "Grecom-RDC"
+        }
+      ]
+    },
     "vedetteDevis": {
       "icone": "btp",
       "image": "/assets/img/vedette-construction.jpg",

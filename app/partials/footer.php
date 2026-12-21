@@ -31,6 +31,7 @@ if (str_starts_with($footerLogo, '/') && !str_starts_with($footerLogo, '//')
             <a href="<?= $footerBase ?>/opportunites.php">Appels à projets &amp; Emplois</a>
             <a href="<?= $footerBase ?>/#services">Services</a>
             <a href="<?= $footerBase ?>/a-propos">À propos</a>
+            <a href="<?= $footerBase ?>/fondateur.php">Le fondateur</a>
             <a href="<?= $footerBase ?>/travailler-avec-nous.php">Travailler avec nous</a>
             <a href="<?= $footerBase ?>/#contact">Contact</a>
             <a href="<?= $footerBase ?>/admin/">🔒 Espace admin</a>

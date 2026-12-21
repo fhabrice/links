@@ -169,7 +169,7 @@
       if (!lien || lien.getAttribute('href').startsWith('#')) return;
       const url = new URL(lien.href, window.location.href);
       if (url.origin === window.location.origin && !url.pathname.includes('/admin') &&
-          /\/(?:(?:a-propos|travailler-avec-nous|opportunites)(?:\.html|\.php)?|index\.(?:html|php))?$/.test(url.pathname)) {
+          /\/(?:(?:a-propos|travailler-avec-nous|opportunites|fondateur)(?:\.html|\.php)?|index\.(?:html|php))?$/.test(url.pathname)) {
         lien.href = lienLocalLangue(lien.href);
       }
     });
