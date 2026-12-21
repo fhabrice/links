@@ -130,6 +130,7 @@ $polesRecrutement = [
         <a class="nav__lien" href="<?= $base ?>/#logiciels">Logiciels</a>
         <a class="nav__lien" href="<?= $base ?>/opportunites.php">Opportunités</a>
         <a class="nav__lien" href="<?= $base ?>/a-propos">À propos</a>
+        <a class="nav__lien" href="<?= $base ?>/fondateur.php">Fondateur</a>
         <a class="nav__lien nav__lien--actif" href="#candidature" aria-current="page">Travailler avec nous</a>
         <a class="nav__lien" href="<?= $base ?>/#contact">Contact</a>
       </nav>

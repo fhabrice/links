@@ -11,6 +11,8 @@ import GradientText from './components/reactbits/GradientText';
 import RotatingText from './components/reactbits/RotatingText';
 import StarBorder from './components/reactbits/StarBorder';
 import ReactBitsAccueil from './components/reactbits/ReactBitsAccueil';
+import { enLangue, lignesEnLangue, initiales } from '../lib/fondateur';
+import '../assets/css/fondateur.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,6 +44,8 @@ export default async function Accueil() {
   const logiciels = contenu.logiciels || {};
   const logicielsPublies = (logiciels.items || []).filter((l) => l.actif !== false);
   const tw = contenu.travaillerAvecNous || {};
+  const fondateur = contenu.fondateur || {};
+  const fondateurBioFr = lignesEnLangue(fondateur.bio, 'fr');
 
   return (
     <>
@@ -358,6 +362,40 @@ export default async function Accueil() {
         </div>
       </section>
 
+      {fondateur.actif !== false && fondateur.nom && (
+        <section className="fo-teaser" id="fondateur" aria-labelledby="fondateur-titre">
+          <div className="conteneur">
+            <div className="fo-teaser__grille">
+              {fondateur.photo ? (
+                <div className="fo-avatar fo-avatar--petit">
+                  <img src={fondateur.photo} alt={fondateur.nom} width="104" height="104" loading="lazy" />
+                </div>
+              ) : (
+                <div className="fo-avatar fo-avatar--petit" aria-hidden="true">
+                  {initiales(fondateur.nom)}
+                </div>
+              )}
+              <div>
+                <h2 id="fondateur-titre">Le fondateur</h2>
+                <p className="fo-teaser__role">
+                  {fondateur.nom}
+                  {enLangue(fondateur.role, 'fr') ? ` — ${enLangue(fondateur.role, 'fr')}` : ''}
+                </p>
+                {fondateurBioFr[0] && <p className="fo-teaser__texte">{fondateurBioFr[0]}</p>}
+              </div>
+              <div style={{ display: 'grid', gap: '.5rem', justifyItems: 'start' }}>
+                <Link className="fo-btn fo-btn--vert" href="/fondateur">
+                  Découvrir son portfolio ↗
+                </Link>
+                <Link className="fo-btn fo-btn--fantome fo-btn--petit" href="/fondateur?lang=en" lang="en">
+                  🇬🇧 English version
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section contact" id="contact">
         <div className="conteneur">
           <h2>Votre projet commence ici.</h2>
@@ -499,3 +537,4 @@ export default async function Accueil() {
     </>
   );
 }
+

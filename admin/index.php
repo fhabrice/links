@@ -59,6 +59,7 @@ $reglages = lk_store()->reglages();
         <button data-vue="apropos">ℹ️ À propos</button>
         <button data-vue="produits">🛍️ Produits</button>
         <button data-vue="logiciels">💻 Nos logiciels</button>
+        <button data-vue="fondateur">👤 Fondateur</button>
         <button data-vue="services">🧰 Services</button>
         <button data-vue="approche">🧭 Approche</button>
         <button data-vue="candidatures">📄 Candidatures</button>
@@ -332,12 +333,201 @@ $reglages = lk_store()->reglages();
           <div id="zones-logiciels"></div>
         </section>
 
+        <!-- ------------------------------ FONDATEUR ----------------------------- -->
+        <section class="vue" id="vue-fondateur">
+          <h2 class="admin-titre">Portfolio du fondateur</h2>
+          <p class="admin-sous-titre">
+            Page publique bilingue partageable :
+            <a href="<?= $base ?>/fondateur.php?lang=fr" target="_blank" rel="noopener">fondateur.php?lang=fr</a> (français) ·
+            <a href="<?= $base ?>/fondateur.php?lang=en" target="_blank" rel="noopener">fondateur.php?lang=en</a> (anglais).
+            Chaque texte existe en FR et en EN ; le nom, la photo et les coordonnées sont communs.
+          </p>
+
+          <div class="panneau">
+            <h3>En-tête &amp; coordonnées</h3>
+            <div class="formulaire" style="border:0;padding:0;box-shadow:none">
+              <div class="champ"><label><input id="f-actif" type="checkbox"> Publier la page portfolio (visible par les visiteurs)</label></div>
+              <div class="grille-2">
+                <div class="champ"><label for="f-nom">Nom complet *</label><input id="f-nom" type="text" placeholder="Fabrice Habimana Nzarubara"></div>
+                <div class="champ"><label for="f-localisation">Localisation</label><input id="f-localisation" type="text" placeholder="Goma, Nord-Kivu, RDC"></div>
+                <div class="champ"><label for="f-role-fr">Titre / rôle (FR)</label><input id="f-role-fr" type="text"></div>
+                <div class="champ"><label for="f-role-en">Title / role (EN)</label><input id="f-role-en" type="text"></div>
+                <div class="champ"><label for="f-accroche-fr">Accroche (FR)</label><input id="f-accroche-fr" type="text"></div>
+                <div class="champ"><label for="f-accroche-en">Tagline (EN)</label><input id="f-accroche-en" type="text"></div>
+              </div>
+              <div class="grille-2">
+                <div class="champ"><label for="f-photo">Photo (URL — vide = initiales)</label><input id="f-photo" type="text" placeholder="https://… ou /uploads/…"></div>
+                <div class="champ"><label for="f-photo-fichier">… ou téléverser une photo</label><input id="f-photo-fichier" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div>
+                <div class="champ"><label for="f-email">E-mail public</label><input id="f-email" type="email"></div>
+                <div class="champ"><label for="f-telephone">Téléphone public</label><input id="f-telephone" type="text"></div>
+                <div class="champ"><label for="f-whatsapp">WhatsApp (lien)</label><input id="f-whatsapp" type="text" placeholder="https://wa.me/243…"></div>
+                <div class="champ"><label for="f-cvlien">Lien vers mon CV (PDF)</label><input id="f-cvlien" type="text" placeholder="https://… (Drive, Dropbox…) ou /uploads/…"></div>
+                <div class="champ"><label for="f-linkedin">LinkedIn (URL)</label><input id="f-linkedin" type="text"></div>
+                <div class="champ"><label for="f-github">GitHub (URL)</label><input id="f-github" type="text"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panneau">
+            <h3>Présentation</h3>
+            <div class="formulaire" style="border:0;padding:0;box-shadow:none">
+              <div class="champ"><label for="f-bio-fr">Biographie (FR) — un paragraphe par ligne</label><textarea id="f-bio-fr" rows="6"></textarea></div>
+              <div class="champ"><label for="f-bio-en">Biography (EN) — one paragraph per line</label><textarea id="f-bio-en" rows="6"></textarea></div>
+              <div class="grille-2">
+                <div class="champ"><label for="f-citation-fr">Phrase signature (FR)</label><textarea id="f-citation-fr" rows="2"></textarea></div>
+                <div class="champ"><label for="f-citation-en">Signature line (EN)</label><textarea id="f-citation-en" rows="2"></textarea></div>
+              </div>
+            </div>
+            <h3 style="margin-top:1.2rem">Chiffres clés</h3>
+            <div id="zones-f-chiffres"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-chiffres" type="button">+ Ajouter un chiffre</button>
+          </div>
+
+          <div class="panneau">
+            <h3>Expertises</h3>
+            <div id="zones-f-expertises"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-expertises" type="button">+ Ajouter une expertise</button>
+          </div>
+
+          <div class="panneau">
+            <h3>Parcours professionnel</h3>
+            <div id="zones-f-experiences"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-experiences" type="button">+ Ajouter une expérience</button>
+          </div>
+
+          <div class="panneau">
+            <h3>Projets &amp; plateformes</h3>
+            <div id="zones-f-projets"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-projets" type="button">+ Ajouter un projet</button>
+          </div>
+
+          <div class="panneau">
+            <h3>Formation, certifications, langues &amp; références</h3>
+            <div id="zones-f-formations"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-formations" type="button">+ Ajouter une formation</button>
+            <div id="zones-f-certifications" style="margin-top:1rem"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-certifications" type="button">+ Ajouter une certification</button>
+            <div id="zones-f-langues" style="margin-top:1rem"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-langues" type="button">+ Ajouter une langue</button>
+            <div id="zones-f-references" style="margin-top:1rem"></div>
+            <button class="btn btn--petit btn--fantome" id="ajouter-f-references" type="button">+ Ajouter une référence</button>
+          </div>
+
+          <div class="barre-actions">
+            <button class="btn" id="enregistrer-fondateur">Enregistrer le portfolio</button>
+            <a class="btn btn--fantome" href="<?= $base ?>/fondateur.php?lang=fr" target="_blank" rel="noopener">Voir la page FR</a>
+            <a class="btn btn--fantome" href="<?= $base ?>/fondateur.php?lang=en" target="_blank" rel="noopener">Voir la page EN</a>
+          </div>
+        </section>
+
         <section class="vue" id="vue-services">
           <h2 class="admin-titre">Services</h2>
           <p class="admin-sous-titre">Les piliers d'expertise présentés sur le site.</p>
           <div class="barre-actions"><button class="btn" id="ajouter-service">+ Ajouter un service</button></div>
           <div id="zones-services"></div>
           <div class="barre-actions"><button class="btn" id="enregistrer-services">Enregistrer les services</button></div>
+        </section>
+
+        <!-- ------------------------------ APPROCHE ----------------------------- -->
+        <section class="vue" id="vue-approche">
+          <h2 class="admin-titre">Notre approche</h2>
+          <p class="admin-sous-titre">Les étapes de votre méthode de travail.</p>
+          <div class="panneau">
+            <div class="grille-2">
+              <div class="champ"><label for="a-titre">Titre de la section</label><input id="a-titre" type="text"></div>
+              <div class="champ"><label for="a-soustitre">Sous-titre</label><input id="a-soustitre" type="text"></div>
+            </div>
+          </div>
+          <div id="zones-etapes"></div>
+          <div class="barre-actions">
+            <button class="btn" id="enregistrer-approche">Enregistrer l'approche</button>
+            <button class="btn btn--fantome" id="ajouter-etape">+ Ajouter une étape</button>
+          </div>
+        </section>
+
+        <!-- ------------------------------ MESSAGES ----------------------------- -->
+        <section class="vue" id="vue-candidatures">
+          <h2 class="admin-titre">Candidatures — Travailler avec nous</h2>
+          <p>Les dossiers sont conservés ici, indépendamment des notifications par e-mail.</p>
+          <p id="candidatures-email-info" class="note"></p>
+          <div class="barre-actions"><button class="btn" id="actualiser-candidatures" type="button">Actualiser les candidatures</button></div>
+          <p id="candidatures-retour" role="status"></p>
+          <div class="champ"><label for="recherche-candidatures">Rechercher par nom, e-mail ou domaine</label><input id="recherche-candidatures" type="search"></div>
+          <div id="liste-candidatures"></div>
+        </section>
+
+        <section class="vue" id="vue-messages">
+          <h2 class="admin-titre">Messages reçus</h2>
+          <p class="admin-sous-titre">Les demandes envoyées depuis le formulaire de contact.</p>
+          <div id="liste-messages"></div>
+        </section>
+
+        <!-- ------------------------------ RÉGLAGES ----------------------------- -->
+        <section class="vue" id="vue-reglages">
+          <h2 class="admin-titre">Réglages</h2>
+          <p class="admin-sous-titre">Affichage général et modules du site.</p>
+          <div class="panneau">
+            <div class="champ" style="margin-bottom:1rem"><label for="r-devise">Devise affichée</label><input id="r-devise" type="text"></div>
+            <div class="champ" style="margin-bottom:1rem"><label><input type="checkbox" id="r-portail"> Afficher le bouton « Portail Client »</label></div>
+            <div class="champ"><label><input type="checkbox" id="r-maintenance"> Afficher le bandeau de maintenance</label></div>
+            <div class="barre-actions" style="margin:1.25rem 0 0"><button class="btn" id="enregistrer-reglages">Enregistrer les réglages</button></div>
+          </div>
+        </section>
+
+        <!-- ------------------------------ SÉCURITÉ ----------------------------- -->
+        <section class="vue" id="vue-securite">
+          <h2 class="admin-titre">Sécurité</h2>
+          <p class="admin-sous-titre">Modifiez le mot de passe d'accès à l'administration.</p>
+          <div class="panneau" style="max-width:520px">
+            <div class="alerte alerte--succes" id="mdp-succes"></div>
+            <div class="alerte alerte--erreur" id="mdp-erreur"></div>
+            <div class="champ" style="margin-bottom:1rem"><label for="mdp-actuel">Mot de passe actuel</label><input id="mdp-actuel" type="password" autocomplete="current-password"></div>
+            <div class="champ" style="margin-bottom:1.25rem"><label for="mdp-nouveau">Nouveau mot de passe</label><input id="mdp-nouveau" type="password" autocomplete="new-password"></div>
+            <button class="btn" id="enregistrer-mdp">Changer le mot de passe</button>
+          </div>
+        </section>
+
+        <!-- ------------------------------ SYSTÈME ------------------------------ -->
+        <section class="vue" id="vue-systeme">
+          <h2 class="admin-titre">Stockage &amp; sauvegarde</h2>
+          <p class="admin-sous-titre">Où sont enregistrées vos données — sans aucune configuration de votre part.</p>
+
+          <div class="panneau">
+            <h3>Mode de stockage actif</h3>
+            <p class="note note--succes" id="info-stockage">Détection en cours…</p>
+            <p style="font-size:.86rem;color:var(--ardoise-700);margin:1rem 0 0">
+              <strong>Aucune coordonnée MySQL n'est demandée.</strong> Le site fonctionne immédiatement :
+              il crée un espace de stockage local et y range votre contenu, vos images et vos messages.
+              Si votre hébergeur fournit <em>déjà</em> un accès MySQL (variables d'environnement <code>MYSQL_HOST</code>,
+              <code>MYSQL_USER</code>, <code>MYSQL_PASSWORD</code>, <code>MYSQL_DATABASE</code>), le site l'utilisera
+              automatiquement, sans que vous ayez quoi que ce soit à saisir.
+            </p>
+          </div>
+
+          <div class="panneau">
+            <h3>Sauvegarde &amp; maintenance</h3>
+            <div class="barre-actions">
+              <a class="btn" href="<?= $base ?>/api/admin/export" id="bouton-export" download>⬇️ Exporter mes données (JSON)</a>
+              <button class="btn btn--fantome" id="bouton-reinitialiser">Réinitialiser le contenu</button>
+            </div>
+            <p style="font-size:.82rem;color:var(--ardoise-500);margin:0">
+              L'export contient tout le contenu (textes, produits, services) et les messages reçus.
+              La réinitialisation restaure le contenu d'origine du site.
+            </p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>window.LK_BASE = "<?= $base ?>";</script>
+  <script>window.LK_LOGICIELS_EXEMPLES = <?= json_encode(json_decode((string) file_get_contents(__DIR__ . '/../lib/logiciels-exemples.json'), true), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;</script>
+  <script src="<?= $base ?>/assets/js/admin.js?v=20261126-navigation"></script>
+</body>
+</html>
+class="btn" id="enregistrer-services">Enregistrer les services</button></div>
         </section>
 
         <!-- ------------------------------ APPROCHE ----------------------------- -->

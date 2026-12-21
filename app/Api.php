@@ -262,6 +262,23 @@ final class Api
             return $this->reponse(['ok' => true, 'contenu' => $enregistre]);
         }
 
+        if ($chemin === '/api/admin/fondateur' && $methode === 'PUT') {
+            $brut = $corps['fondateur'] ?? null;
+            if (!is_array($brut)) {
+                return $this->reponse(['erreur' => 'Données du fondateur invalides.'], 400);
+            }
+            $fondateur = $this->assainirFondateur($brut);
+            if ($fondateur['nom'] === '') {
+                return $this->reponse(['erreur' => 'Le nom du fondateur est requis.'], 400);
+            }
+            $contenu = $this->store->contenu();
+            $contenu['fondateur'] = $fondateur;
+            $enregistre = $this->store->ecrireContenu($contenu);
+            $this->store->journaliser('fondateur-modifie', ['utilisateur' => $utilisateur['identifiant'] ?? '']);
+
+            return $this->reponse(['ok' => true, 'fondateur' => $enregistre['fondateur'] ?? $fondateur]);
+        }
+
         if ($chemin === '/api/admin/reglages' && $methode === 'PUT') {
             $enregistre = $this->store->ecrireReglages($corps['reglages'] ?? $corps);
             $this->store->journaliser('reglages-modifies', ['utilisateur' => $utilisateur['identifiant'] ?? '']);
@@ -479,6 +496,179 @@ final class Api
         }
 
         return $this->reponse(['erreur' => 'Route API inconnue.'], 404);
+    }
+
+    /* ------------------- portfolio du fondateur (FR/EN) ------------------- */
+
+    /** Nettoie un champ bilingue {fr, en} envoyé par l'espace admin. */
+    private function fondateurBilingue($valeur, int $max): array
+    {
+        if (is_string($valeur)) {
+            return ['fr' => nettoyer($valeur, $max), 'en' => ''];
+        }
+        if (!is_array($valeur)) {
+            return ['fr' => '', 'en' => ''];
+        }
+        return [
+            'fr' => nettoyer($valeur['fr'] ?? '', $max),
+            'en' => nettoyer($valeur['en'] ?? '', $max),
+        ];
+    }
+
+    /** Nettoie une liste bilingue {fr: [...], en: [...]} (paragraphes, puces). */
+    private function fondateurLignes($valeur, int $maxItems, int $maxLen): array
+    {
+        $lignes = static function ($liste) use ($maxItems, $maxLen): array {
+            if (!is_array($liste)) {
+                return [];
+            }
+            $sortie = [];
+            foreach ($liste as $item) {
+                $propre = nettoyer(is_scalar($item) ? $item : '', $maxLen);
+                if ($propre !== '') {
+                    $sortie[] = $propre;
+                }
+                if (count($sortie) >= $maxItems) {
+                    break;
+                }
+            }
+            return $sortie;
+        };
+        if (is_array($valeur) && array_is_list($valeur)) {
+            return ['fr' => $lignes($valeur), 'en' => []];
+        }
+        $objet = is_array($valeur) ? $valeur : [];
+        return ['fr' => $lignes($objet['fr'] ?? []), 'en' => $lignes($objet['en'] ?? [])];
+    }
+
+
+    /** URL publique uniquement : https://… ou chemin du site commençant par « / ». */
+    private function fondateurUrl($valeur, int $max = 500): string
+    {
+        $url = nettoyer(is_scalar($valeur) ? $valeur : '', $max);
+        if ($url === '') {
+            return '';
+        }
+        if (str_starts_with($url, '/') && !str_starts_with($url, '//')) {
+            return $url;
+        }
+        return preg_match('#^https?://[^\s]+$#i', $url) === 1 ? $url : '';
+    }
+
+    /**
+     * Ramène le portfolio envoyé par l'admin à la forme canonique
+     * (même contrat que la version Node.js, lib/fondateur.js).
+     */
+    private function assainirFondateur($brut): array
+    {
+        $f = is_array($brut) ? $brut : [];
+        $liste = static fn ($valeur): array => is_array($valeur) ? array_slice(array_values($valeur), 0, 12) : [];
+        $email = strtolower(nettoyer($f['email'] ?? '', 160));
+
+        $chiffres = [];
+        foreach (array_slice($liste($f['chiffres'] ?? []), 0, 8) as $c) {
+            $c = is_array($c) ? $c : [];
+            $item = [
+                'valeur' => nettoyer($c['valeur'] ?? '', 24),
+                'libelle' => $this->fondateurBilingue($c['libelle'] ?? null, 140),
+            ];
+            if ($item['valeur'] !== '' || $item['libelle']['fr'] !== '' || $item['libelle']['en'] !== '') {
+                $chiffres[] = $item;
+            }
+        }
+
+        $expertises = [];
+        foreach (array_slice($liste($f['expertises'] ?? []), 0, 8) as $e) {
+            $e = is_array($e) ? $e : [];
+            $item = [
+                'icone' => nettoyer($e['icone'] ?? '', 8) ?: '★',
+                'titre' => $this->fondateurBilingue($e['titre'] ?? null, 120),
+                'texte' => $this->fondateurBilingue($e['texte'] ?? null, 700),
+                'competences' => $this->fondateurLignes($e['competences'] ?? null, 12, 90),
+            ];
+            if ($item['titre']['fr'] !== '' || $item['titre']['en'] !== '') {
+                $expertises[] = $item;
+            }
+        }
+
+        $experiences = [];
+        foreach ($liste($f['experiences'] ?? []) as $e) {
+            $e = is_array($e) ? $e : [];
+            $item = [
+                'periode' => $this->fondateurBilingue($e['periode'] ?? null, 60),
+                'poste' => $this->fondateurBilingue($e['poste'] ?? null, 180),
+                'entreprise' => nettoyer($e['entreprise'] ?? '', 180),
+                'lieu' => $this->fondateurBilingue($e['lieu'] ?? null, 180),
+                'points' => $this->fondateurLignes($e['points'] ?? null, 8, 700),
+            ];
+            if ($item['poste']['fr'] !== '' || $item['poste']['en'] !== '' || $item['entreprise'] !== '') {
+                $experiences[] = $item;
+            }
+        }
+
+        $projets = [];
+        foreach ($liste($f['projets'] ?? []) as $p) {
+            $p = is_array($p) ? $p : [];
+            $item = [
+                'nom' => nettoyer($p['nom'] ?? '', 120),
+                'lien' => $this->fondateurUrl($p['lien'] ?? '', 400),
+                'description' => $this->fondateurBilingue($p['description'] ?? null, 500),
+            ];
+            if ($item['nom'] !== '') {
+                $projets[] = $item;
+            }
+        }
+
+        $map = function (array $items, callable $fabrique, callable $garder): array {
+            $sortie = [];
+            foreach ($items as $item) {
+                $item = is_array($item) ? $item : [];
+                $propre = $fabrique($item);
+                if ($garder($propre)) {
+                    $sortie[] = $propre;
+                }
+            }
+            return $sortie;
+        };
+
+        return [
+            'actif' => ($f['actif'] ?? true) !== false,
+            'nom' => nettoyer($f['nom'] ?? '', 120),
+            'role' => $this->fondateurBilingue($f['role'] ?? null, 220),
+            'accroche' => $this->fondateurBilingue($f['accroche'] ?? null, 180),
+            'photo' => $this->fondateurUrl($f['photo'] ?? ''),
+            'localisation' => nettoyer($f['localisation'] ?? '', 160),
+            'email' => email_valide($email) ? $email : '',
+            'telephone' => nettoyer($f['telephone'] ?? '', 40),
+            'whatsapp' => $this->fondateurUrl($f['whatsapp'] ?? '', 300),
+            'linkedin' => $this->fondateurUrl($f['linkedin'] ?? '', 400),
+            'github' => $this->fondateurUrl($f['github'] ?? '', 400),
+            'cvLien' => $this->fondateurUrl($f['cvLien'] ?? ''),
+            'bio' => $this->fondateurLignes($f['bio'] ?? null, 6, 1500),
+            'citation' => $this->fondateurBilingue($f['citation'] ?? null, 600),
+            'chiffres' => $chiffres,
+            'expertises' => $expertises,
+            'experiences' => $experiences,
+            'projets' => $projets,
+            'formations' => $map($liste($f['formations'] ?? []), fn (array $x): array => [
+                'periode' => $this->fondateurBilingue($x['periode'] ?? null, 60),
+                'titre' => $this->fondateurBilingue($x['titre'] ?? null, 260),
+                'etablissement' => nettoyer($x['etablissement'] ?? '', 180),
+            ], static fn (array $x): bool => $x['titre']['fr'] !== '' || $x['titre']['en'] !== ''),
+            'certifications' => $map($liste($f['certifications'] ?? []), fn (array $x): array => [
+                'titre' => $this->fondateurBilingue($x['titre'] ?? null, 260),
+                'organisation' => nettoyer($x['organisation'] ?? '', 140),
+            ], static fn (array $x): bool => $x['titre']['fr'] !== '' || $x['titre']['en'] !== ''),
+            'langues' => $map($liste($f['langues'] ?? []), fn (array $x): array => [
+                'langue' => $this->fondateurBilingue($x['langue'] ?? null, 80),
+                'niveau' => $this->fondateurBilingue($x['niveau'] ?? null, 100),
+            ], static fn (array $x): bool => $x['langue']['fr'] !== '' || $x['langue']['en'] !== ''),
+            'references' => $map($liste($f['references'] ?? []), fn (array $x): array => [
+                'nom' => nettoyer($x['nom'] ?? '', 120),
+                'poste' => $this->fondateurBilingue($x['poste'] ?? null, 180),
+                'organisation' => nettoyer($x['organisation'] ?? '', 180),
+            ], static fn (array $x): bool => $x['nom'] !== ''),
+        ];
     }
 
     /**

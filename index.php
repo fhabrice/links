@@ -18,6 +18,27 @@ $annoncesVitrine = lk_store()->listerAnnonces(['limit'=>6]);
 require_once __DIR__ . '/app/UtilisateurAuth.php';
 $utilisateurConnecte = null;
 try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisateur(); } catch (Throwable $e) {}
+
+// Aperçu « Le fondateur » (renvoie vers le portfolio bilingue /fondateur.php)
+$fondateurAccueil = $contenu['fondateur'] ?? [];
+$fondateurNom = trim((string) ($fondateurAccueil['nom'] ?? ''));
+$fondateurVisible = ($fondateurAccueil['actif'] ?? true) !== false && $fondateurNom !== '';
+$fondateurRoleFr = is_array($fondateurAccueil['role'] ?? null)
+    ? (string) ($fondateurAccueil['role']['fr'] ?? $fondateurAccueil['role']['en'] ?? '')
+    : (string) ($fondateurAccueil['role'] ?? '');
+$fondateurBioBrute = $fondateurAccueil['bio'] ?? [];
+$fondateurBioFr = is_array($fondateurBioBrute) && array_is_list($fondateurBioBrute)
+    ? $fondateurBioBrute
+    : (array) ($fondateurBioBrute['fr'] ?? $fondateurBioBrute['en'] ?? []);
+$fondateurBio0 = trim((string) ($fondateurBioFr[0] ?? ''));
+$fondateurMots = array_values(array_filter(preg_split('/\s+/u', $fondateurNom) ?: []));
+$fondateurInitiales = $fondateurMots === [] ? 'F'
+    : strtoupper(mb_substr($fondateurMots[0], 0, 1) . mb_substr($fondateurMots[count($fondateurMots) - 1], 0, 1));
+$fondateurPhoto = trim((string) ($fondateurAccueil['photo'] ?? ''));
+if ($fondateurPhoto !== '' && str_starts_with($fondateurPhoto, '/') && !str_starts_with($fondateurPhoto, '//')
+    && $base !== '' && !str_starts_with($fondateurPhoto, $base . '/')) {
+    $fondateurPhoto = $base . $fondateurPhoto;
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -50,6 +71,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
     "knowsAbout": ["Informatique", "Développement logiciel", "Réseaux", "Génie Civil", "Architecture", "BTP", "Énergie renouvelable", "Énergie solaire"]
   }
   </script>
+  <?php if ($fondateurVisible): ?><link rel="stylesheet" href="<?= e(asset_url('assets/css/fondateur.css')) ?>"><?php endif; ?>
   <link rel="stylesheet" href="<?= e(asset_url('assets/css/responsive.css')) ?>">
 </head>
 <body>
@@ -99,6 +121,7 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
         <a class="nav__lien" href="#logiciels">Logiciels</a>
         <a class="nav__lien" href="<?= $base ?>/opportunites.php">Opportunités</a>
         <a class="nav__lien" href="<?= $base ?>/a-propos">À propos</a>
+        <a class="nav__lien" href="<?= $base ?>/fondateur.php">Fondateur</a>
         <a class="nav__lien" href="<?= $base ?>/travailler-avec-nous.php">Travailler avec nous</a>
         <a class="nav__lien" href="#contact">Contact</a>
         <a class="nav__lien" href="<?= $base ?>/admin/">🔒 Admin</a>
@@ -224,6 +247,30 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
       </div>
     </div>
   </section>
+
+  <?php if ($fondateurVisible): ?>
+  <!-- ============================ LE FONDATEUR ============================ -->
+  <section class="fo-teaser" id="fondateur" aria-labelledby="fondateur-titre">
+    <div class="conteneur">
+      <div class="fo-teaser__grille">
+        <?php if ($fondateurPhoto !== ''): ?>
+          <div class="fo-avatar fo-avatar--petit"><img src="<?= e($fondateurPhoto) ?>" alt="<?= e($fondateurNom) ?>" width="104" height="104" loading="lazy"></div>
+        <?php else: ?>
+          <div class="fo-avatar fo-avatar--petit" aria-hidden="true"><?= e($fondateurInitiales) ?></div>
+        <?php endif; ?>
+        <div>
+          <h2 id="fondateur-titre">Le fondateur</h2>
+          <p class="fo-teaser__role"><?= e($fondateurNom) ?><?= $fondateurRoleFr !== '' ? ' — ' . e($fondateurRoleFr) : '' ?></p>
+          <?php if ($fondateurBio0 !== ''): ?><p class="fo-teaser__texte"><?= e($fondateurBio0) ?></p><?php endif; ?>
+        </div>
+        <div style="display:grid;gap:.5rem;justify-items:start">
+          <a class="fo-btn fo-btn--vert" href="<?= $base ?>/fondateur.php">Découvrir son portfolio ↗</a>
+          <a class="fo-btn fo-btn--fantome fo-btn--petit" href="<?= $base ?>/fondateur.php?lang=en" lang="en">🇬🇧 English version</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <?php endif; ?>
 
   <section class="section section--gris" id="collaborations" aria-labelledby="collaborations-titre">
     <div class="conteneur">
@@ -845,3 +892,4 @@ try { $ua = new UtilisateurAuth(lk_store()); $utilisateurConnecte = $ua->utilisa
   <script src="<?= e(asset_url('assets/js/reactbits-ui.js')) ?>"></script>
 </body>
 </html>
+html>

@@ -16,13 +16,15 @@ export default function MenuNavigation() {
   const burgerRef = useRef(null);
 
   const surPageRecrutement = pathname.startsWith('/travailler-avec-nous');
-  const prefixe = surPageRecrutement ? '/' : '';
+  const surPageFondateur = pathname.startsWith('/fondateur');
+  const prefixe = surPageRecrutement || surPageFondateur ? '/' : '';
 
   const liens = [
     ...(surPageRecrutement ? [{ href: '/', label: 'Accueil', actif: false }] : []),
     { href: `${prefixe}#specialites`, label: 'Spécialités', actif: false },
     { href: `${prefixe}#logiciels`, label: 'Logiciels', actif: false },
     { href: `${prefixe}#apropos`, label: 'À propos', actif: false },
+    { href: '/fondateur', label: 'Fondateur', actif: surPageFondateur },
     {
       href: surPageRecrutement ? '#candidature' : '/travailler-avec-nous',
       label: 'Travailler avec nous',

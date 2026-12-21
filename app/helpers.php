@@ -23,7 +23,7 @@ function base_url(): string
 
     $script = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
     $script = (string) preg_replace('#/(?:api/index|admin/(?:index|connexion))\.php$#', '', $script);
-    $script = (string) preg_replace('#/(index|a-propos|opportunites|travailler-avec-nous|inscription|connexion|mon-espace|verifier-email)\.php$#', '', $script);
+    $script = (string) preg_replace('#/(index|a-propos|opportunites|travailler-avec-nous|inscription|connexion|mon-espace|verifier-email|fondateur)\.php$#', '', $script);
 
     $base = rtrim($script, '/');
     return $base;
@@ -187,8 +187,16 @@ function contenu_public(array $contenu): array
     unset($tw['emailDestination']);
     if (isset($tw['googleForm'])) $tw['googleForm'] = ['actionUrl' => $tw['googleForm']['actionUrl'] ?? ''];
     if (isset($contenu['travaillerAvecNous'])) $contenu['travaillerAvecNous'] = $tw;
+    $contenuBrutFondateur = $contenu['fondateur'] ?? null;
     array_walk_recursive($contenu, static function (&$valeur) use ($privees): void {
         if (is_string($valeur)) $valeur = str_ireplace($privees, 'notre équipe de recrutement', $valeur);
     });
+    // La section « fondateur » est publiée volontairement dans l'espace
+    // admin (portfolio partageable) : ses coordonnées choisies par
+    // l'administrateur ne doivent pas être masquées comme les textes
+    // de recrutement ci-dessus.
+    if (isset($contenuBrutFondateur)) {
+        $contenu['fondateur'] = $contenuBrutFondateur;
+    }
     return $contenu;
 }

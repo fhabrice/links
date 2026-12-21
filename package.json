@@ -14,7 +14,9 @@
     "test:confidentialite": "node tests/confidentialite-recrutement.cjs",
     "test:candidatures": "node tests/cv.cjs && node tests/candidatures-php.mjs",
     "test:candidatures:next": "node tests/candidatures-next.mjs",
-    "test:admin-navigation": "node tests/admin-navigation.mjs"
+    "test:admin-navigation": "node tests/admin-navigation.mjs",
+    "test:fondateur": "node tests/fondateur.cjs",
+    "test:fondateur:next": "node tests/fondateur-next.mjs"
   },
   "engines": {
     "node": ">=18"

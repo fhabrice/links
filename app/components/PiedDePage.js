@@ -26,6 +26,7 @@ export default function PiedDePage({ contenu, maintenance = false }) {
                 <Link href="/#logiciels">Nos logiciels</Link>
                 <Link href="/#collaborations">Investir &amp; collaborer</Link>
                 <Link href="/#apropos">À propos</Link>
+                <Link href="/fondateur">Le fondateur</Link>
                 <Link href="/travailler-avec-nous">Travailler avec nous</Link>
                 <Link href="/#contact">Contact</Link>
                 <Link href="/admin">🔒 Admin</Link>

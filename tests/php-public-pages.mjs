@@ -20,7 +20,7 @@ function copy(relative) {
     php.writeFile(dest, fs.readFileSync(source));
   }
 }
-const pages = ['index.php', 'a-propos.php', 'travailler-avec-nous.php',
+const pages = ['index.php', 'a-propos.php', 'travailler-avec-nous.php', 'fondateur.php',
   'opportunites.php', 'connexion.php', 'inscription.php', 'verifier-email.php', 'mon-espace.php'];
 const defaults = JSON.parse(fs.readFileSync(path.join(root, 'app/defaults.json')));
 try {
@@ -117,7 +117,9 @@ try {
   assert.ok(html.includes('Nous vous recontacterons après examen de votre profil.'));
   const apiSite = await php.run({code: `<?php require '/site/app/bootstrap.php'; $api = new Api(lk_store(), lk_auth(), LK_RACINE); echo json_encode($api->traiter('GET', '/api/site'));`});
   assert.equal(apiSite.exitCode, 0, apiSite.errors);
-  assert.ok(!apiSite.text.includes(destination));
+  // La destination de recrutement reste absente ; la même adresse peut
+  // figurer dans contenu.fondateur, publiée volontairement dans l'admin.
+  assert.ok(!JSON.stringify(JSON.parse(apiSite.text).corps.contenu.travaillerAvecNous).includes(destination));
   const publicData = JSON.parse(apiSite.text).corps.contenu.travaillerAvecNous;
   assert.equal(publicData.emailDestination, undefined);
   assert.equal(publicData.googleForm.gmailDestination, undefined);
@@ -136,7 +138,37 @@ try {
 
   const fallback = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/site.json')));
   assert.deepEqual(fallback.contenu.logiciels, defaults.contenu.logiciels);
-  console.log('OK : 8 pages PHP complètes, footer unique, racine/sous-dossier, échantillons SSR, édition/masquage/suppression et secours synchronisé.');
+  assert.deepEqual(fallback.contenu.fondateur, defaults.contenu.fondateur, 'secours synchronisé pour le fondateur');
+
+  // Portfolio du fondateur : FR par défaut, EN via ?lang=en, e-mail public conservé.
+  html = await render('fondateur.php');
+  assert.ok(html.includes('Fabrice Habimana Nzarubara'), 'fondateur : nom sans JavaScript');
+  assert.ok(html.includes('Qui je suis'), 'fondateur FR par défaut');
+  assert.ok(html.includes('fabricenzarubara@gmail.com'), 'fondateur : e-mail public conservé');
+  assert.ok(html.includes('fondateur.php?lang=en'), 'fondateur : lien vers la version EN');
+  assert.ok(html.includes('fondateur-portrait.jpg'), 'fondateur : portrait affiché sans JavaScript');
+  const fondateurEn = await php.run({
+    code: `<?php $_GET['lang'] = 'en'; require '/site/fondateur.php';`,
+    $_SERVER: { SCRIPT_NAME: '/fondateur.php', REQUEST_URI: '/fondateur.php?lang=en' }
+  });
+  assert.equal(fondateurEn.exitCode, 0, fondateurEn.errors);
+  assert.equal(fondateurEn.errors, '', 'fondateur EN : erreur PHP');
+  assert.ok(fondateurEn.text.includes('Who I am'), 'fondateur EN : section traduite');
+  assert.ok(fondateurEn.text.includes('My professional experience'), 'fondateur EN : parcours traduit');
+  assert.ok(fondateurEn.text.includes('<html lang="en">'), 'fondateur EN : attribut lang');
+  // Nettoyage serveur du portfolio (même contrat que la version Node.js).
+  const assaini = await php.run({code: `<?php require '/site/app/bootstrap.php'; $api = new Api(lk_store(), lk_auth(), LK_RACINE); $m = new ReflectionMethod($api, 'assainirFondateur'); $m->setAccessible(true); echo json_encode($m->invoke($api, ['nom' => '  Fabrice Test  ', 'photo' => 'javascript:alert(1)', 'whatsapp' => 'https://wa.me/243976459970', 'email' => 'Pas Un Email', 'bio' => ['Para FR'], 'experiences' => [['poste' => ['fr' => 'Poste', 'en' => 'Job'], 'entreprise' => 'Boîte', 'points' => ['Point FR']], ['poste' => ['fr' => '', 'en' => ''], 'entreprise' => '']], 'chiffres' => 'pas une liste']));`});
+  assert.equal(assaini.exitCode, 0, assaini.errors);
+  const nettoye = JSON.parse(assaini.text);
+  assert.equal(nettoye.nom, 'Fabrice Test', 'fondateur PHP : nom nettoyé');
+  assert.equal(nettoye.photo, '', 'fondateur PHP : photo javascript: rejetée');
+  assert.equal(nettoye.whatsapp, 'https://wa.me/243976459970');
+  assert.equal(nettoye.email, '', 'fondateur PHP : e-mail invalide rejeté');
+  assert.deepEqual(nettoye.bio, {fr: ['Para FR'], en: []}, 'fondateur PHP : bio liste convertie');
+  assert.equal(nettoye.experiences.length, 1, 'fondateur PHP : expérience vide retirée');
+  assert.deepEqual(nettoye.experiences[0].points, {fr: ['Point FR'], en: []});
+  assert.deepEqual(nettoye.chiffres, [], 'fondateur PHP : chiffres non-liste ignoré');
+  console.log('OK : 9 pages PHP complètes, footer unique, racine/sous-dossier, échantillons SSR, édition/masquage/suppression et secours synchronisé.');
 } finally {
   php.exit();
 }

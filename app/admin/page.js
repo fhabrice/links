@@ -7,6 +7,7 @@ import OngletCandidatures from './OngletCandidatures';
 import OngletProduits from './OngletProduits';
 import OngletContenu from './OngletContenu';
 import OngletLogiciels from './OngletLogiciels';
+import OngletFondateur from './OngletFondateur';
 import OngletReglages from './OngletReglages';
 
 const ONGLETS = [
@@ -14,6 +15,7 @@ const ONGLETS = [
   ['messages', '📨 Messages'],
   ['produits', '🛒 Produits'],
   ['logiciels', '🧩 Logiciels'],
+  ['fondateur', '👤 Fondateur'],
   ['contenu', '📝 Contenu du site'],
   ['reglages', '⚙️ Réglages & sécurité']
 ];
@@ -175,6 +177,9 @@ export default function Admin() {
               logiciels={etat?.contenu?.logiciels}
               rafraichir={chargerEtat}
             />
+          )}
+          {onglet === 'fondateur' && etat?.contenu && (
+            <OngletFondateur fondateur={etat.contenu.fondateur} rafraichir={chargerEtat} />
           )}
           {onglet === 'contenu' && etat?.contenu && (
             <OngletContenu contenu={etat.contenu} sauvegarder={sauvegarderContenu} />
